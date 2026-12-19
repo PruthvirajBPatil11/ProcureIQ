@@ -16,13 +16,15 @@ flowchart TD
     J[Live replay] --> B
 ```
 
-Phase 0 establishes typed configuration and the ports for sourcing, forecasting and allocation.
-All pipeline nodes above are future implementations. API currently exposes liveness only.
+Phase 0 established the typed core. Phase 1 implements local benchmark adapters, validated
+synthetic observations, event simulation, integrity manifests and chronological replay preview.
+The forecasting, optimization and production integration nodes remain future implementations.
+API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
 |---|---|---|---|
-| Data | Contracts and proposed mapping | Parquet/DuckDB | PostgreSQL and object storage |
-| Streaming | Reserved interface | Python replay | Kafka/Flink if throughput warrants |
+| Data | gzip CSV, typed observations, proposed mapping | Parquet/DuckDB | PostgreSQL and object storage |
+| Streaming | Offline SQLite-ordered replay preview | Python replay | Kafka/Flink if throughput warrants |
 | Features | Reserved package | Point-in-time functions | Shared feature store |
 | ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
 | Optimization | Allocator port | HiGHS scenario MILP | Scaled solver and async workers |

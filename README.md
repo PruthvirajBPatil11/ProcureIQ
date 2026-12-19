@@ -2,11 +2,12 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 0 only.** This repository defines the engineering foundation, not a working
-forecaster or procurement optimizer. No forecasts or allocation results are claimed.
+**Status: Phase 1 — data engineering.** Engineered configuration, dataset generation,
+local benchmark adapters, checksums and observable replay are implemented. No forecasts or
+allocation results are claimed. External benchmark files are not bundled.
 
 ## Quick start
-Requires Python 3.12 and, for Make targets, GNU Make. No external datasets are required yet.
+Requires Python 3.12 and, for Make targets, GNU Make. The default synthetic demo works without external files.
 
 ```bash
 python -m venv .venv
@@ -50,3 +51,26 @@ and eventual supplier data. See [architecture](docs/ARCHITECTURE.md),
 
 Production features are gated by evidence. Real supplier data, licenses, authentication, access
 controls, financial/business review and deployment verification are prerequisites to a real pilot.
+
+## Phase 1 commands (Windows, macOS, Linux)
+After updating the source, refresh the editable package:
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq generate-world --days 7 --out data/synthetic/smoke-v1
+procure-iq verify-world data/synthetic/smoke-v1
+procure-iq replay-preview data/synthetic/smoke-v1 --limit 5
+procure-iq generate-world --out data/synthetic/world-v1
+procure-iq verify-world data/synthetic/world-v1
+```
+
+Output paths must not already exist. Full history uses 24 calendar months, and compression/runtime
+vary by hardware. The local dataset is git-ignored; regenerate it instead of committing it.
+
+Optional licensed local benchmark calibration:
+```powershell
+procure-iq calibrate --hotel data/raw/hotel_bookings.csv --flight data/raw/Clean_Dataset.csv --license-reviewed --out data/interim/calibration.json
+procure-iq generate-world --calibration data/interim/calibration.json --out data/synthetic/calibrated-v1
+```
+Only attest after reviewing rights to the actual files. Run with either --hotel or --flight if
+only one file is available. See [dataset contract](docs/PHASE_01_DATA_CONTRACT.md).

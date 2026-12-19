@@ -1,0 +1,56 @@
+# Synthetic assumptions, not TBO data or estimates. Monetary amounts are in budget.currency.
+as_of: 2026-12-19
+cities: [Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Kolkata, Pune, Goa, Jaipur,
+         Ahmedabad, Kochi, Lucknow, Chandigarh, Indore, Bhubaneswar]
+hotels_per_city: 3
+hotel_rate_plans: [RO, BB]
+routes:
+  - [Bengaluru, Delhi]
+  - [Delhi, Bengaluru]
+  - [Mumbai, Delhi]
+  - [Delhi, Mumbai]
+  - [Bengaluru, Mumbai]
+  - [Mumbai, Bengaluru]
+  - [Hyderabad, Delhi]
+  - [Chennai, Mumbai]
+  - [Kolkata, Delhi]
+  - [Pune, Bengaluru]
+  - [Goa, Mumbai]
+  - [Kochi, Bengaluru]
+departure_hours: [7, 13, 19]
+hotel_capacity: 45
+flight_capacity: 120
+hotel_base_price: 84
+flight_base_price: 125
+tier_price_factors: [0.75, 1.0, 1.55]
+rate_plan_price_factors: [1.0, 1.15]
+base_demand_ratio: 1.1
+season_amplitude: 0.18
+weekend_hotel_multiplier: 1.18
+weekend_flight_multiplier: 1.08
+lead_days: [45, 30, 14, 7, 3, 0]
+lead_weights: [0.12, 0.15, 0.2, 0.2, 0.18, 0.15]
+agent_share: 0.7
+cancel_agent_probability: 0.045
+cancel_direct_probability: 0.025
+scarcity_price_gain: 0.45
+hotel_lead_gain: 0.15
+flight_lead_gain: 0.66
+flight_calibration_max_gain: 2.0
+lead_decay_days: 10
+price_elasticity: 0.9
+supplier_cost_share: 0.75
+search_multiplier: 3.0
+scheduled_announcement_days: 60
+surprise_announcement_days: 2
+event_every_days: 21
+event_duration_days: 3
+event_demand_multiplier: 2.8
+event_price_multiplier: 1.35
+weather_demand_multiplier: 0.35
+weather_price_multiplier: 0.9
+weather_every_n_events: 4
+max_event_multiplier: 5.0
+# Currency-independent illustrative per-unit contracts, terms are not official.
+prebuy_salvage_share: 0.0
+allotment_release_days: 7

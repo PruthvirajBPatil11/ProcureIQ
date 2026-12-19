@@ -15,3 +15,13 @@ canonical_to_proposed_tbo:
   sold_out_flag: is_sold_out
   channel: sales_channel
   agent_id: agency_id
+# Additional fields required for Phase 1; confirm actual schema and timestamp semantics.
+extended_proposed_tbo:
+  record_id: booking_event_id
+  currency: currency_code
+  observed_at: observed_at
+  capacity: available_capacity
+  searches: search_count
+  market_price: market_unit_quote
+  supplier_price: supplier_unit_quote
+# Simulator oracle fields intentionally have no proposed production mapping.

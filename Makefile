@@ -16,3 +16,9 @@ check: test config
 	$(PYTHON) -m compileall -q src tests
 health:
 	$(PYTHON) -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000
+
+.PHONY: data data-smoke
+data:
+	$(PYTHON) -m procure_iq.core.cli generate-world --config $(CONFIG)
+data-smoke:
+	$(PYTHON) -m procure_iq.core.cli generate-world --config $(CONFIG) --days 7 --out data/synthetic/smoke-v1
