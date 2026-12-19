@@ -2,9 +2,9 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 1 — data engineering.** Engineered configuration, dataset generation,
-local benchmark adapters, checksums and observable replay are implemented. No forecasts or
-allocation results are claimed. External benchmark files are not bundled.
+**Status: Phase 2 — baseline backtesting.** Phase 1 data tools plus point-in-time
+historical procurement policies, realized synthetic contribution accounting and verified reports.
+No learned forecasts, optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
 
 ## Quick start
 Requires Python 3.12 and, for Make targets, GNU Make. The default synthetic demo works without external files.
@@ -74,3 +74,18 @@ procure-iq generate-world --calibration data/interim/calibration.json --out data
 ```
 Only attest after reviewing rights to the actual files. Run with either --hotel or --flight if
 only one file is available. See [dataset contract](docs/PHASE_01_DATA_CONTRACT.md).
+
+## Phase 2 — Compare baseline strategies
+Keep your existing Phase 1 full world (730 days); there is no need to regenerate it for this phase.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq backtest --dataset data/synthetic/world-v1 --eval-days 7 --out data/processed/backtests/smoke-v1
+procure-iq verify-backtest data/processed/backtests/smoke-v1
+procure-iq backtest --dataset data/synthetic/world-v1 --out data/processed/backtests/baseline-v1
+procure-iq verify-backtest data/processed/backtests/baseline-v1
+```
+Expected 67 automated tests; short evaluation still needs the full world for comparison history.
+If output exists select a different --out instead of overwriting. Results: backtest.json,
+metrics.csv, daily.csv, trades.csv. See [Phase 2](docs/PHASE_02.md) and
+[accounting assumptions](docs/BACKTEST_SPEC.md). Results describe only synthetic conditions.

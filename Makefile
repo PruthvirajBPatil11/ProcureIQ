@@ -22,3 +22,7 @@ data:
 	$(PYTHON) -m procure_iq.core.cli generate-world --config $(CONFIG)
 data-smoke:
 	$(PYTHON) -m procure_iq.core.cli generate-world --config $(CONFIG) --days 7 --out data/synthetic/smoke-v1
+
+.PHONY: backtest
+backtest:
+	$(PYTHON) -m procure_iq.core.cli backtest --config $(CONFIG)

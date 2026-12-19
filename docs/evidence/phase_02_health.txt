@@ -1,0 +1,8 @@
+HTTP 200
+{
+  "status": "ok",
+  "service": "procure-iq",
+  "version": "0.3.0",
+  "phase": 2,
+  "planner_available": false
+}

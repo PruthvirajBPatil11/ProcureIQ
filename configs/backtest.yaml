@@ -1,0 +1,13 @@
+# Scenario assumptions only, not actual TBO contract terms, margins or revenue.
+evaluation_days: 365
+decision_lead_days: 14
+comparison_lag_days: 364  # same weekday approximately one year earlier
+growth_multiplier: 1.05
+addressable_share: 0.35  # share of net incremental post-decision demand accessible to TBO
+sale_quote_multiplier: 0.95
+commission_rate: 0.10
+prebuy_discount: 0.10
+hot_occupancy_threshold: 0.45
+hot_event_signal: true
+random_seed: 42
+policies: [no_prebuy, last_year_same, buy_all_hot, random, oracle_reference]

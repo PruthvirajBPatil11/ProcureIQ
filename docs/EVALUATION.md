@@ -1,7 +1,9 @@
-
-# Evaluation plan
-Walk-forward splits; compare identical simulated worlds with no pre-buy, last-year, buy-all-hot,
-random and proposed strategies. Report forecast pinball loss, WAPE and interval coverage;
-measure incremental procurement profit using consistently defined baseline economics, ROI,
-sell-through, unsold cost, drawdown, regret and scenario uncertainty. Stress and ablation tests
-must use multiple seeds. No model or strategy results exist in Phase 0.
+# Evaluation plan and measured baseline checkpoint
+Phase 2 implemented no-prebuy, prior-year, buy-all-hot, random and separate hindsight greedy
+baseline comparison on 365 service dates. See PHASE_02.md and BACKTEST_SPEC.md. Compare only
+identical currency, market history, decision timing, assumptions and budget/constraints.
+Report incremental contribution, ROI on cumulative spend, sell-through, unsold cost,
+realized drawdown and reference gap. Hindsight greedy is not an exact oracle or upper bound.
+No ML predictions yet: later forecast tests must compare walk-forward pinball loss, WAPE and
+interval coverage. After optimization evaluate risk/profit, stress scenarios, ablations and
+multiple seeds; no cherry-picked comparisons. Real data evaluation needed for a business pilot.

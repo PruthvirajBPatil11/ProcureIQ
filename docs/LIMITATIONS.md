@@ -1,7 +1,9 @@
-# Limitations after Phase 1
-The generator operates on explicit synthetic assumptions. Raw external benchmarks have not been
-acquired; only adapter behavior on authored fixtures is verified. No TBO data, trained models,
-optimizer, dashboard, authenticated API, audit trail, supplier integrations or real deployment.
-Replay preview is offline and batch-ordered, not a low-latency streaming service. Booking records
-are cohorts with checkpoint quotes, not a financial ledger. No claims of real-world accuracy or
-guaranteed losses. Docker build, hosted CI and security review remain unverified locally.
+# Limitations after Phase 2
+The generator operates on explicit synthetic assumptions; benchmark raw files not acquired.
+No TBO data, trained ML forecasts, actual optimization, dashboard, authenticated API, supplier
+integrations, or deployment. Backtest is a single-seed, price-taking contribution proxy with
+estimated market share, fixed revolving budget and grouped checkpoint quotes (not actual cash ledger).
+Individual cancellation accounting is unavailable, stop-loss/CVaR not enforced, no mark-to-market.
+Hindsight greedy comparator has future information and is not an upper bound. Repeated small fixture
+outputs tested; multi-seed/stress evaluation pending. Docker and hosted CI/security review unverified
+locally. Do not use the baseline figures for real capital decisions.

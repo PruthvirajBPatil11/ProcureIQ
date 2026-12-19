@@ -41,6 +41,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     replay.add_argument("--since", type=datetime.fromisoformat)
     replay.add_argument("--until", type=datetime.fromisoformat)
     replay.add_argument("--limit", type=int, default=5)
+    backtest = commands.add_parser("backtest", help="run walk-forward baseline comparison")
+    backtest.add_argument("--config", default="configs/default.yaml")
+    backtest.add_argument("--settings", default="configs/backtest.yaml")
+    backtest.add_argument("--dataset", type=Path, default=Path("data/synthetic/world-v1"))
+    backtest.add_argument("--out", type=Path, default=Path("data/processed/backtests/baseline-v1"))
+    backtest.add_argument("--eval-days", type=int)
+    backtest.add_argument("--risk-profile", type=Path)
+    verify_bt = commands.add_parser("verify-backtest", help="verify backtest evidence hashes")
+    verify_bt.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -86,6 +95,29 @@ def main(argv: Sequence[str] | None = None) -> int:
             with args.out.open("x", encoding="utf-8") as handle:
                 handle.write(results.model_dump_json(indent=2))
             emit({"status": "summarized", "path": str(args.out), **results.model_dump(mode="json")})
+        elif args.command == "backtest":
+            from procure_iq.pipelines.backtest import run_backtest
+            from procure_iq.simulate.settings import BacktestSettings, load_backtest_settings
+
+            config = load_config(args.config, args.risk_profile)
+            settings = load_backtest_settings(args.settings)
+            if args.eval_days is not None:
+                settings = BacktestSettings.model_validate(
+                    settings.model_dump() | {"evaluation_days": args.eval_days}
+                )
+            result = run_backtest(args.dataset, args.out, config, settings)
+            emit({
+                "status": result["status"], "run_id": result["run_id"],
+                "path": str(args.out), "currency": result["currency"],
+                "candidate_count": result["candidate_count"],
+                "evaluation_start": result["evaluation_start"],
+                "evaluation_end_inclusive": result["evaluation_end_inclusive"],
+                "stop_loss_enforced": False, "metrics": result["metrics"],
+            })
+        elif args.command == "verify-backtest":
+            from procure_iq.pipelines.backtest import verify_backtest
+
+            emit(verify_backtest(args.output))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

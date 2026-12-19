@@ -18,7 +18,9 @@ flowchart TD
 
 Phase 0 established the typed core. Phase 1 implements local benchmark adapters, validated
 synthetic observations, event simulation, integrity manifests and chronological replay preview.
-The forecasting, optimization and production integration nodes remain future implementations.
+Phase 2 implements an offline historical market adapter and constrained baseline backtest
+with separate decision/outcome boundaries and verified accounting reports. The feature, forecasting,
+optimization and production integration nodes remain future implementations.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |

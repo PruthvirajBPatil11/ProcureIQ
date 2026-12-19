@@ -1,5 +1,5 @@
 # Demonstration
-Phase 1: generate a 7-day smoke world; verify checksums; preview chronological events.
-Inspect the full manifest plus data-quality reconciliation. Explain that source files are
-not yet supplied and only synthetic history is generated.
-Planned final demo: budget, plan, risk, event, stop-loss replay, backtests and playbook.
+Phase 2: verify the Phase 1 full world; run backtest (7-day smoke and 365-day comparison),
+verify report checksums, inspect metrics.csv, daily.csv and trades.csv. Contrast same-market
+incremental contribution vs no-prebuy; show limitations, losses and hindsight reference label.
+Planned final demo: varying budget, optimized plan, risk, event, stop-loss replay, playbook.
