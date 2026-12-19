@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "feature_set_id": "898bfe1c882c26ca762cd28b3d4c92bbcf01159092c53effabe4d6f852a5f095",
+  "path": "data/processed/features-v1",
+  "rows": 459900,
+  "feature_count": 56,
+  "counts_by_split": {
+    "train": 346500,
+    "validation": 44226,
+    "test": 44226,
+    "purged": 24948
+  },
+  "counts_by_lead": {
+    "14": 91980,
+    "3": 91980,
+    "30": 91980,
+    "45": 91980,
+    "7": 91980
+  },
+  "prior_year_available_rows": 230580,
+  "known_event_rows": 3834
+}

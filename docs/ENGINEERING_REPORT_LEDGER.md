@@ -7,7 +7,8 @@ This living record feeds the final PDF. Do not upgrade a claim without linked ev
 | 0 | PHASE_00.md, ADRs, evidence/phase_00_* | Typed interfaces, configuration validation, CI/container definitions and liveness checks |
 | 1 | PHASE_01.md, PHASE_01_DATA_CONTRACT.md, ADR 0003, evidence/phase_01_* | Validated synthetic data, reproducible ingestion, point-in-time events, integrity evidence |
 | 2 | PHASE_02.md, BACKTEST_SPEC.md, ADR 0004, evidence/phase_02_* | Reproducible chronological policy comparison; explicit synthetic financial accounting and report integrity |
-| 3–14 | Pending | Pending |
+| 3 | PHASE_03.md, FEATURE_SPEC.md, ADR 0005, evidence/phase_03_* | Cutoff-safe features, physically separate targets, purged splits and feature provenance |
+| 4–14 | Pending | Pending |
 
 Final report sections: executive summary; problem analysis; solution and architecture; technologies
 and alternatives; data engineering; ML experiments; mathematical optimization; risk management;
@@ -41,3 +42,10 @@ See PHASE_02.md, BACKTEST_SPEC.md, ADR 0004 and evidence/phase_02_*.
 Four deployable-in-simulation comparison policies and an evaluation-only hindsight comparator;
 365-day synthetic evaluation, 45,990 candidates, all 67 local unittest methods passed, 3/3
 report files verified. No genuine strategy optimization yet.
+
+## Phase 2 Windows validation (user-reported)
+67 tests and 3 subtests passed (2.19s). Seven-day and 365-day reports generated; 3/3 report
+files verified. Five full incremental contributions match local results:
+0.00, 172776.97, -255145.01, -275603.40, 294121.12 USD (last is hindsight greedy only).
+45,990 candidates. Windows run ID 5c89421223f5eb1ad7ea08cf9eed3ef9bd04a0e90cbcb7f1dc640f2b36c4f71a
+differs from local because its source dataset identity differs. Metrics reproduced, not byte identity.

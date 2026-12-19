@@ -2,8 +2,8 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 2 — baseline backtesting.** Phase 1 data tools plus point-in-time
-historical procurement policies, realized synthetic contribution accounting and verified reports.
+**Status: Phase 3 — feature engineering.** Earlier data and backtest tools plus cutoff-safe
+feature/target tables, chronological purged splits and verified feature artifacts.
 No learned forecasts, optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
 
 ## Quick start
@@ -89,3 +89,17 @@ Expected 67 automated tests; short evaluation still needs the full world for com
 If output exists select a different --out instead of overwriting. Results: backtest.json,
 metrics.csv, daily.csv, trades.csv. See [Phase 2](docs/PHASE_02.md) and
 [accounting assumptions](docs/BACKTEST_SPEC.md). Results describe only synthetic conditions.
+
+## Phase 3 — Feature engineering
+Keep the existing generated 730-day world and backtest results.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq build-features --dataset data/synthetic/world-v1 --out data/processed/features-v1
+procure-iq verify-features data/processed/features-v1 --deep
+procure-iq preview-features data/processed/features-v1 --limit 2
+```
+Expected 85 automated tests. Full feature generation can take a few minutes. If output already
+exists, select a new --out instead of overwriting it. Two compressed CSVs plus feature_manifest.json
+are generated. See [feature contract](docs/FEATURE_SPEC.md) and [Phase 3](docs/PHASE_03.md).
+A `--days 7` preview is allowed but still scans the earlier history and is not training-ready.

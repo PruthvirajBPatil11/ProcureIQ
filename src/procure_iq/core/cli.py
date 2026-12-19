@@ -50,6 +50,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     backtest.add_argument("--risk-profile", type=Path)
     verify_bt = commands.add_parser("verify-backtest", help="verify backtest evidence hashes")
     verify_bt.add_argument("output", type=Path)
+    features = commands.add_parser("build-features", help="build point-in-time feature and label tables")
+    features.add_argument("--config", default="configs/default.yaml")
+    features.add_argument("--settings", default="configs/features.yaml")
+    features.add_argument("--dataset", type=Path, default=Path("data/synthetic/world-v1"))
+    features.add_argument("--out", type=Path, default=Path("data/processed/features-v1"))
+    features.add_argument("--days", type=int, help="output last N service dates for preview")
+    verify_ft = commands.add_parser("verify-features", help="verify feature artifact hashes")
+    verify_ft.add_argument("output", type=Path)
+    verify_ft.add_argument("--deep", action="store_true", help="stream and audit paired rows and splits")
+    preview_ft = commands.add_parser("preview-features", help="show observed feature rows only")
+    preview_ft.add_argument("output", type=Path)
+    preview_ft.add_argument("--limit", type=int, default=2)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -118,6 +130,37 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.pipelines.backtest import verify_backtest
 
             emit(verify_backtest(args.output))
+        elif args.command == "build-features":
+            from procure_iq.features.settings import load_feature_settings
+            from procure_iq.features.storage import build_features
+
+            result = build_features(
+                args.dataset, args.out, load_config(args.config),
+                load_feature_settings(args.settings), limit_days=args.days,
+            )
+            emit({
+                "status": result["status"], "feature_set_id": result["feature_set_id"],
+                "path": str(args.out), "rows": result["rows"],
+                "feature_count": result["feature_count"],
+                "counts_by_split": result["counts_by_split"],
+                "counts_by_lead": result["counts_by_lead"],
+                "prior_year_available_rows": result["prior_year_available_rows"],
+                "known_event_rows": result["known_event_rows"],
+            })
+        elif args.command == "verify-features":
+            from procure_iq.features.storage import verify_features
+
+            emit(verify_features(args.output, deep=args.deep))
+        elif args.command == "preview-features":
+            from itertools import islice
+            from procure_iq.features.storage import verify_features
+            from procure_iq.simulate.market import read_rows
+
+            if args.limit <= 0:
+                raise ValueError("limit must be positive")
+            verify_features(args.output)
+            for row in islice(read_rows(args.output / "features.csv.gz"), args.limit):
+                print(json.dumps(row))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

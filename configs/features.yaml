@@ -1,0 +1,6 @@
+# Point-in-time configuration; never calculate features from oracle outcomes.
+comparison_lag_days: 364
+rolling_windows_days: [7, 28]
+validation_days: 90
+test_days: 90
+# Positive checkpoint leads from the world manifest are used automatically.

@@ -26,3 +26,7 @@ data-smoke:
 .PHONY: backtest
 backtest:
 	$(PYTHON) -m procure_iq.core.cli backtest --config $(CONFIG)
+
+.PHONY: features
+features:
+	$(PYTHON) -m procure_iq.core.cli build-features --config $(CONFIG)
