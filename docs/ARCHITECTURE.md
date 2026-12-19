@@ -20,7 +20,9 @@ Phase 0 established the typed core. Phase 1 implements local benchmark adapters,
 synthetic observations, event simulation, integrity manifests and chronological replay preview.
 Phase 2 implements an offline historical market adapter and constrained baseline backtest
 with separate decision/outcome boundaries and verified accounting reports. Phase 3 implements point-in-time input features, separate labels and purged chronological splits.
-Forecasting, optimization and production integration nodes remain future implementations.
+Phase 4 implements offline probabilistic forecasts, validation-based model selection, separate
+interval calibration and model artifact integrity validation. Ranking, optimization and production
+integration nodes remain future implementations.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |

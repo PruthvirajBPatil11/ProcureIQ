@@ -8,7 +8,8 @@ This living record feeds the final PDF. Do not upgrade a claim without linked ev
 | 1 | PHASE_01.md, PHASE_01_DATA_CONTRACT.md, ADR 0003, evidence/phase_01_* | Validated synthetic data, reproducible ingestion, point-in-time events, integrity evidence |
 | 2 | PHASE_02.md, BACKTEST_SPEC.md, ADR 0004, evidence/phase_02_* | Reproducible chronological policy comparison; explicit synthetic financial accounting and report integrity |
 | 3 | PHASE_03.md, FEATURE_SPEC.md, ADR 0005, evidence/phase_03_* | Cutoff-safe features, physically separate targets, purged splits and feature provenance |
-| 4–14 | Pending | Pending |
+| 4 | PHASE_04.md, FORECAST_SPEC.md, MODEL_CHOICES.md, ADR 0006, evidence/phase_04_* | Reproducible trained models, held-out evaluation, interval calibration and artifact integrity |
+| 5–14 | Pending | Pending |
 
 Final report sections: executive summary; problem analysis; solution and architecture; technologies
 and alternatives; data engineering; ML experiments; mathematical optimization; risk management;
@@ -49,3 +50,21 @@ files verified. Five full incremental contributions match local results:
 0.00, 172776.97, -255145.01, -275603.40, 294121.12 USD (last is hindsight greedy only).
 45,990 candidates. Windows run ID 5c89421223f5eb1ad7ea08cf9eed3ef9bd04a0e90cbcb7f1dc640f2b36c4f71a
 differs from local because its source dataset identity differs. Metrics reproduced, not byte identity.
+
+## Phase 3 Windows validation (user-reported)
+85 tests and 3 subtests passed (4.35 s). 459,900 feature/label rows with 56 features;
+346,500 train, 44,226 validation, 44,226 test and 24,948 purged. Both files and all rows
+passed deep verification. Windows feature-set ID
+915507e0af49bd270dcdde7f7b4c5f0febb506c053f87d74d0e1d226a203d021 differs from local
+due to source identity and platform differences; row counts matched. Preview showed only
+observed features.
+
+## Phase 4 local evidence
+PHASE_04.md, FORECAST_SPEC.md, MODEL_CHOICES.md, ADR 0006, evidence/phase_04_*.
+Three learned tasks with train-only encoding, simple baselines, model selection and disjoint
+validation maturity cohorts for interval calibration; held-out synthetic evaluation with
+44,226 cutoff predictions, two training-only expanding-window demand diagnostics, locally
+serializable models and a hash-verifiable artifact directory. All 100 unittest methods,
+configuration and compilation passed; HTTP liveness 200. Price MAE improved, but intervals
+over-cover; cancellation model improvement is small. No ranking, optimization, financial
+return improvement, real data validation or serving readiness claimed.

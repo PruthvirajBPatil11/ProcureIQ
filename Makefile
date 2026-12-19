@@ -30,3 +30,7 @@ backtest:
 .PHONY: features
 features:
 	$(PYTHON) -m procure_iq.core.cli build-features --config $(CONFIG)
+
+.PHONY: forecasts
+forecasts:
+	$(PYTHON) -m procure_iq.core.cli train-forecasts --config $(CONFIG)

@@ -3,7 +3,7 @@
 schema_version: 1
 project:
   name: ProcureIQ
-  phase: 3
+  phase: 4
 data:
   source: synthetic_v1
   seed: 42
@@ -11,8 +11,8 @@ data:
   horizon_days: 180
 forecast:
   demand: gbm_quantile
-  price: rule_f1_f5
-  cancellation: logistic
+  price: select_quantile
+  cancellation: select_aggregate
   quantiles: [0.1, 0.5, 0.9]
 optimize:
   method: cvar_milp

@@ -1,0 +1,614 @@
+{
+  "calibration": {
+    "demand": {
+      "by_lead": {
+        "3": 0.0,
+        "7": 0.0,
+        "14": 0.0,
+        "30": 0.22764196618376076,
+        "45": 0.356542228848852
+      },
+      "coverage": 0.8,
+      "pooled": 0.0
+    },
+    "price": {
+      "by_lead": {
+        "3": 0.0,
+        "7": 0.0,
+        "14": 0.0,
+        "30": 0.0,
+        "45": 0.0
+      },
+      "coverage": 0.8,
+      "pooled": 0.0
+    }
+  },
+  "cancellation_eligible_rows": {
+    "calibration": 27720,
+    "selection": 16506,
+    "test": 44226,
+    "train": 346500
+  },
+  "candidate_selection": {
+    "cancellation": {
+      "group_rate": {
+        "exposure_units": 788465.0,
+        "observed_share": 0.06138636464319913,
+        "predicted_share": 0.0626821584129163,
+        "rows": 16506,
+        "weighted_brier": 0.0571598397007664,
+        "weighted_mae": 0.026588749582966347
+      },
+      "hist_gradient_boosting": {
+        "exposure_units": 788465.0,
+        "observed_share": 0.06138636464319913,
+        "predicted_share": 0.06193647918329614,
+        "rows": 16506,
+        "weighted_brier": 0.05715057340987312,
+        "weighted_mae": 0.026443827068987645
+      }
+    },
+    "demand": {
+      "event_adjusted": {
+        "interval_coverage": 0.7379134860050891,
+        "mae": 4.223779231786555,
+        "mean_interval_width": 10.765209620732055,
+        "mean_pinball_loss": 1.3337726685215319,
+        "pinball_by_quantile": {
+          "0.1": 0.9657188295131819,
+          "0.5": 2.1118896158932774,
+          "0.9": 0.9237095601581357
+        },
+        "rows": 16506,
+        "wape": 0.3295394708848458
+      },
+      "hist_gradient_boosting": {
+        "interval_coverage": 0.8441172906821762,
+        "mae": 3.0221435071707745,
+        "mean_interval_width": 11.11917037818029,
+        "mean_pinball_loss": 0.957757185323043,
+        "pinball_by_quantile": {
+          "0.1": 0.6246195927290277,
+          "0.5": 1.5110717535853908,
+          "0.9": 0.7375802096547103
+        },
+        "rows": 16506,
+        "wape": 0.2357877904214898
+      },
+      "seasonal": {
+        "interval_coverage": 0.7373076457045923,
+        "mae": 4.230582818369078,
+        "mean_interval_width": 10.770386526111716,
+        "mean_pinball_loss": 1.3357890060180135,
+        "pinball_by_quantile": {
+          "0.1": 0.9671998061311041,
+          "0.5": 2.115291409184539,
+          "0.9": 0.9248758027383974
+        },
+        "rows": 16506,
+        "wape": 0.3300702870566881
+      }
+    },
+    "price": {
+      "current_quote": {
+        "interval_coverage": 0.7799040155519106,
+        "mae": 4.669884218373723,
+        "mean_interval_width": 15.569851367798767,
+        "mean_pinball_loss": 1.4542778242699235,
+        "pinball_by_quantile": {
+          "0.1": 0.8280321595591673,
+          "0.5": 2.3349421091868447,
+          "0.9": 1.1998592040637575
+        },
+        "rows": 16461,
+        "wape": 0.027929555503297326
+      },
+      "hist_gradient_boosting": {
+        "interval_coverage": 0.8844541643885547,
+        "mae": 2.200015480757562,
+        "mean_interval_width": 26.69786050044957,
+        "mean_pinball_loss": 1.3133655017524286,
+        "pinball_by_quantile": {
+          "0.1": 1.5978212276601016,
+          "0.5": 1.1000077403787836,
+          "0.9": 1.2422675372184009
+        },
+        "rows": 16461,
+        "wape": 0.013157811115781777
+      }
+    }
+  },
+  "counts": {
+    "calibration": 27720,
+    "selection": 16506,
+    "test": 44226,
+    "train": 346500
+  },
+  "held_out_test": {
+    "cancellation": {
+      "by_lead_and_type": {
+        "flight:14": {
+          "exposure_units": 287990.0,
+          "observed_share": 0.08269731587711067,
+          "predicted_share": 0.0831419775781156,
+          "rows": 2736,
+          "weighted_brier": 0.07584763861498607,
+          "weighted_mae": 0.02158373077649925
+        },
+        "flight:3": {
+          "exposure_units": 308861.0,
+          "observed_share": 0.03421603893115608,
+          "predicted_share": 0.034497094055207546,
+          "rows": 3132,
+          "weighted_brier": 0.03304556621823952,
+          "weighted_mae": 0.014528413146859827
+        },
+        "flight:30": {
+          "exposure_units": 234661.0,
+          "observed_share": 0.09588299717390449,
+          "predicted_share": 0.09594842020784712,
+          "rows": 2160,
+          "weighted_brier": 0.08666121793670675,
+          "weighted_mae": 0.02257645354795918
+        },
+        "flight:45": {
+          "exposure_units": 178575.0,
+          "observed_share": 0.10173876522439257,
+          "predicted_share": 0.10129294568614948,
+          "rows": 1620,
+          "weighted_brier": 0.0913788755153917,
+          "weighted_mae": 0.023183686604446325
+        },
+        "flight:7": {
+          "exposure_units": 304759.0,
+          "observed_share": 0.061904652526569855,
+          "predicted_share": 0.06264645461862171,
+          "rows": 2988,
+          "weighted_brier": 0.05807026154208162,
+          "weighted_mae": 0.01918809475116966
+        },
+        "hotel:14": {
+          "exposure_units": 304120.0,
+          "observed_share": 0.081944627120849,
+          "predicted_share": 0.08167812698955124,
+          "rows": 6840,
+          "weighted_brier": 0.0752010936535543,
+          "weighted_mae": 0.031047586105505863
+        },
+        "hotel:3": {
+          "exposure_units": 328093.0,
+          "observed_share": 0.03439878326829222,
+          "predicted_share": 0.03473804243248132,
+          "rows": 7830,
+          "weighted_brier": 0.033213690028400064,
+          "weighted_mae": 0.022499448919638156
+        },
+        "hotel:30": {
+          "exposure_units": 245611.0,
+          "observed_share": 0.09406337663963993,
+          "predicted_share": 0.0933325121846642,
+          "rows": 5400,
+          "weighted_brier": 0.08517035955317982,
+          "weighted_mae": 0.032579122411816354
+        },
+        "hotel:45": {
+          "exposure_units": 186850.0,
+          "observed_share": 0.09942734813990152,
+          "predicted_share": 0.09864545447128803,
+          "rows": 4050,
+          "weighted_brier": 0.0895009977205342,
+          "weighted_mae": 0.03314372379997684
+        },
+        "hotel:7": {
+          "exposure_units": 323222.0,
+          "observed_share": 0.06221729956401421,
+          "predicted_share": 0.06197991924162839,
+          "rows": 7470,
+          "weighted_brier": 0.058337288270362664,
+          "weighted_mae": 0.027939151358410835
+        }
+      },
+      "fixed_baseline": {
+        "exposure_units": 2702742.0,
+        "observed_share": 0.07100788754427048,
+        "predicted_share": 0.0708227238595508,
+        "rows": 44226,
+        "weighted_brier": 0.06538229912717143,
+        "weighted_mae": 0.024627184460620986
+      },
+      "selected": {
+        "exposure_units": 2702742.0,
+        "observed_share": 0.07100788754427048,
+        "predicted_share": 0.07100959128701483,
+        "rows": 44226,
+        "weighted_brier": 0.06536567051727439,
+        "weighted_mae": 0.0244337384022724
+      }
+    },
+    "demand": {
+      "by_lead_and_type": {
+        "flight:14": {
+          "interval_coverage": 0.8066520467836257,
+          "mae": 5.305750003320408,
+          "mean_interval_width": 17.77344507309235,
+          "mean_pinball_loss": 1.6737018149623835,
+          "pinball_by_quantile": {
+            "0.1": 1.1474422320337456,
+            "0.5": 2.6528750016602065,
+            "0.9": 1.2207882111931987
+          },
+          "rows": 2736,
+          "wape": 0.14564887435370064
+        },
+        "flight:3": {
+          "interval_coverage": 0.8010855683269477,
+          "mae": 2.848160761530002,
+          "mean_interval_width": 9.676850460850998,
+          "mean_pinball_loss": 0.9144039022319342,
+          "pinball_by_quantile": {
+            "0.1": 0.6077147772825037,
+            "0.5": 1.424080380765002,
+            "0.9": 0.7114165486482972
+          },
+          "rows": 3132,
+          "wape": 0.38483345578567585
+        },
+        "flight:30": {
+          "interval_coverage": 0.8347222222222223,
+          "mae": 6.376686050880454,
+          "mean_interval_width": 22.490885657929983,
+          "mean_pinball_loss": 2.0151266347993504,
+          "pinball_by_quantile": {
+            "0.1": 1.460684971624822,
+            "0.5": 3.18834302544023,
+            "0.9": 1.396351907332999
+          },
+          "rows": 2160,
+          "wape": 0.10755783996237471
+        },
+        "flight:45": {
+          "interval_coverage": 0.8574074074074074,
+          "mae": 7.032697843464502,
+          "mean_interval_width": 27.497476915016072,
+          "mean_pinball_loss": 2.2875266348132004,
+          "pinball_by_quantile": {
+            "0.1": 1.8294503337442247,
+            "0.5": 3.516348921732252,
+            "0.9": 1.5167806489631248
+          },
+          "rows": 1620,
+          "wape": 0.0871802032889702
+        },
+        "flight:7": {
+          "interval_coverage": 0.7831325301204819,
+          "mae": 4.379404807084952,
+          "mean_interval_width": 13.363926392827212,
+          "mean_pinball_loss": 1.3824014965086915,
+          "pinball_by_quantile": {
+            "0.1": 0.9438238088504848,
+            "0.5": 2.1897024035424755,
+            "0.9": 1.0136782771331139
+          },
+          "rows": 2988,
+          "wape": 0.2275767228446928
+        },
+        "hotel:14": {
+          "interval_coverage": 0.7820175438596492,
+          "mae": 2.5541124641855903,
+          "mean_interval_width": 7.966179867772406,
+          "mean_pinball_loss": 0.7720658910492242,
+          "pinball_by_quantile": {
+            "0.1": 0.6318506087733613,
+            "0.5": 1.2770562320927912,
+            "0.9": 0.4072908322815203
+          },
+          "rows": 6840,
+          "wape": 0.15300918096490046
+        },
+        "hotel:3": {
+          "interval_coverage": 0.8961685823754789,
+          "mae": 1.444569834599206,
+          "mean_interval_width": 5.241096815690354,
+          "mean_pinball_loss": 0.44149930264130316,
+          "pinball_by_quantile": {
+            "0.1": 0.2996230239170382,
+            "0.5": 0.7222849172996028,
+            "0.9": 0.30258996670726857
+          },
+          "rows": 7830,
+          "wape": 0.4367680350971843
+        },
+        "hotel:30": {
+          "interval_coverage": 0.8824074074074074,
+          "mae": 2.7562974613012856,
+          "mean_interval_width": 8.856155218881778,
+          "mean_pinball_loss": 0.8256137416426143,
+          "pinball_by_quantile": {
+            "0.1": 0.7152808189808411,
+            "0.5": 1.3781487306506448,
+            "0.9": 0.3834116752963574
+          },
+          "rows": 5400,
+          "wape": 0.10537498790090438
+        },
+        "hotel:45": {
+          "interval_coverage": 0.9281481481481482,
+          "mae": 2.8073629436758956,
+          "mean_interval_width": 9.833538234920477,
+          "mean_pinball_loss": 0.8447933826182962,
+          "pinball_by_quantile": {
+            "0.1": 0.7850445062832199,
+            "0.5": 1.4036814718379498,
+            "0.9": 0.3456541697337186
+          },
+          "rows": 4050,
+          "wape": 0.0815467586757757
+        },
+        "hotel:7": {
+          "interval_coverage": 0.7769745649263722,
+          "mae": 2.1129485151456,
+          "mean_interval_width": 6.938034314952746,
+          "mean_pinball_loss": 0.6506635720003121,
+          "pinball_by_quantile": {
+            "0.1": 0.5082659761459886,
+            "0.5": 1.0564742575728026,
+            "0.9": 0.3872504822821455
+          },
+          "rows": 7470,
+          "wape": 0.23904232092168032
+        }
+      },
+      "calibrated": {
+        "interval_coverage": 0.8353005019671687,
+        "mae": 2.99615403009709,
+        "mean_interval_width": 10.107093605053448,
+        "mean_pinball_loss": 0.9295504468058154,
+        "pinball_by_quantile": {
+          "0.1": 0.7119861440227033,
+          "0.5": 1.4980770150485394,
+          "0.9": 0.5785881813462037
+        },
+        "rows": 44226,
+        "wape": 0.143117648793049
+      },
+      "fixed_baseline": {
+        "interval_coverage": 0.7728259394926061,
+        "mae": 4.409668520779632,
+        "mean_interval_width": 10.5896531452087,
+        "mean_pinball_loss": 1.3798353909464989,
+        "pinball_by_quantile": {
+          "0.1": 0.9878103378103432,
+          "0.5": 2.204834260389816,
+          "0.9": 0.9468615746393373
+        },
+        "rows": 44226,
+        "wape": 0.21063716494917736
+      },
+      "raw": {
+        "interval_coverage": 0.8184099850766517,
+        "mae": 2.99615403009709,
+        "mean_interval_width": 9.990490656453867,
+        "mean_pinball_loss": 0.9291035950076371,
+        "pinball_by_quantile": {
+          "0.1": 0.7093811405418895,
+          "0.5": 1.4980770150485394,
+          "0.9": 0.5798526294324824
+        },
+        "rows": 44226,
+        "wape": 0.143117648793049
+      }
+    },
+    "price": {
+      "by_lead_and_type": {
+        "flight:14": {
+          "interval_coverage": 0.9155701754385965,
+          "mae": 4.039873906554859,
+          "mean_interval_width": 39.570628361058226,
+          "mean_pinball_loss": 2.042580014172541,
+          "pinball_by_quantile": {
+            "0.1": 3.4305992670389167,
+            "0.5": 2.0199369532774285,
+            "0.9": 0.6772038222012776
+          },
+          "rows": 2736,
+          "wape": 0.017395598013844785
+        },
+        "flight:3": {
+          "interval_coverage": 0.9057809006707123,
+          "mae": 3.6388855334261585,
+          "mean_interval_width": 79.16075777324544,
+          "mean_pinball_loss": 3.269811201372637,
+          "pinball_by_quantile": {
+            "0.1": 7.611174612089328,
+            "0.5": 1.8194427667130801,
+            "0.9": 0.37881622531550446
+          },
+          "rows": 3131,
+          "wape": 0.013275896646202824
+        },
+        "flight:30": {
+          "interval_coverage": 0.8657407407407407,
+          "mae": 3.7664197488024262,
+          "mean_interval_width": 21.666464430030338,
+          "mean_pinball_loss": 1.4428108922554568,
+          "pinball_by_quantile": {
+            "0.1": 1.680668151812756,
+            "0.5": 1.883209874401211,
+            "0.9": 0.7645546505524036
+          },
+          "rows": 2160,
+          "wape": 0.01791927792168749
+        },
+        "flight:45": {
+          "interval_coverage": 0.8469135802469135,
+          "mae": 3.4917045839039305,
+          "mean_interval_width": 13.11453267924535,
+          "mean_pinball_loss": 1.1212412439383919,
+          "pinball_by_quantile": {
+            "0.1": 0.8784488554626245,
+            "0.5": 1.7458522919519674,
+            "0.9": 0.7394225844005836
+          },
+          "rows": 1620,
+          "wape": 0.018114628097416367
+        },
+        "flight:7": {
+          "interval_coverage": 0.8801874163319946,
+          "mae": 4.179470628341297,
+          "mean_interval_width": 59.790924835328525,
+          "mean_pinball_loss": 2.7537866964779405,
+          "pinball_by_quantile": {
+            "0.1": 5.549340061676875,
+            "0.5": 2.0897353141706483,
+            "0.9": 0.6222847135862988
+          },
+          "rows": 2988,
+          "wape": 0.016488421105355637
+        },
+        "hotel:14": {
+          "interval_coverage": 0.8719298245614036,
+          "mae": 2.047696783910867,
+          "mean_interval_width": 18.750242184685696,
+          "mean_pinball_loss": 1.0145904525475702,
+          "pinball_by_quantile": {
+            "0.1": 0.6621016065107312,
+            "0.5": 1.0238483919554326,
+            "0.9": 1.357821359176547
+          },
+          "rows": 6840,
+          "wape": 0.014497303927264423
+        },
+        "hotel:3": {
+          "interval_coverage": 0.8939952594153279,
+          "mae": 1.8583598421383807,
+          "mean_interval_width": 20.718231325224536,
+          "mean_pinball_loss": 1.0331528880732412,
+          "pinball_by_quantile": {
+            "0.1": 1.0675549918922167,
+            "0.5": 0.9291799210691923,
+            "0.9": 1.1027237512583143
+          },
+          "rows": 7594,
+          "wape": 0.011990783289228157
+        },
+        "hotel:30": {
+          "interval_coverage": 0.8611111111111112,
+          "mae": 1.9726267726052185,
+          "mean_interval_width": 20.302496092807512,
+          "mean_pinball_loss": 1.0641020296248003,
+          "pinball_by_quantile": {
+            "0.1": 0.5406866458811125,
+            "0.5": 0.9863133863026103,
+            "0.9": 1.6653060566906774
+          },
+          "rows": 5400,
+          "wape": 0.014741973469199754
+        },
+        "hotel:45": {
+          "interval_coverage": 0.8918518518518519,
+          "mae": 1.817520415111119,
+          "mean_interval_width": 22.123644903931872,
+          "mean_pinball_loss": 1.0840983990675133,
+          "pinball_by_quantile": {
+            "0.1": 0.4953114047874854,
+            "0.5": 0.9087602075555616,
+            "0.9": 1.8482235848594926
+          },
+          "rows": 4050,
+          "wape": 0.014191248580524302
+        },
+        "hotel:7": {
+          "interval_coverage": 0.8720525187566989,
+          "mae": 1.906098027072036,
+          "mean_interval_width": 18.365363823386023,
+          "mean_pinball_loss": 0.9777780039113292,
+          "pinball_by_quantile": {
+            "0.1": 0.8166816045982593,
+            "0.5": 0.9530490135360182,
+            "0.9": 1.1636033935997097
+          },
+          "rows": 7464,
+          "wape": 0.012834066392592634
+        }
+      },
+      "calibrated": {
+        "interval_coverage": 0.8807266443853307,
+        "mae": 2.4801768980014067,
+        "mean_interval_width": 27.845239816927776,
+        "mean_pinball_loss": 1.3916267877736213,
+        "pinball_by_quantile": {
+          "0.1": 1.7849779217870063,
+          "0.5": 1.2400884490007074,
+          "0.9": 1.1498139925331503
+        },
+        "rows": 43983,
+        "wape": 0.014525111286281842
+      },
+      "fixed_baseline": {
+        "interval_coverage": 0.8092444808221358,
+        "mae": 5.334737310714079,
+        "mean_interval_width": 16.787939056828293,
+        "mean_pinball_loss": 1.6347314581421557,
+        "pinball_by_quantile": {
+          "0.1": 0.9554630347199712,
+          "0.5": 2.66736865535703,
+          "0.9": 1.2813626843494659
+        },
+        "rows": 43983,
+        "wape": 0.03124279287644504
+      },
+      "raw": {
+        "interval_coverage": 0.8807266443853307,
+        "mae": 2.4801768980014067,
+        "mean_interval_width": 27.845239816927776,
+        "mean_pinball_loss": 1.3916267877736213,
+        "pinball_by_quantile": {
+          "0.1": 1.7849779217870063,
+          "0.5": 1.2400884490007074,
+          "0.9": 1.1498139925331503
+        },
+        "rows": 43983,
+        "wape": 0.014525111286281842
+      }
+    }
+  },
+  "price_eligible_rows": {
+    "calibration": 27679,
+    "selection": 16461,
+    "test": 43983,
+    "train": 345293
+  },
+  "provenance": "synthetic_not_tbo",
+  "purged_rows_excluded": 24948,
+  "selected_models": {
+    "cancellation": "hist_gradient_boosting",
+    "demand": "hist_gradient_boosting",
+    "price": "hist_gradient_boosting"
+  },
+  "selection_metric": {
+    "cancellation": "weighted_brier",
+    "demand": "mean_pinball_loss",
+    "price": "mean_pinball_loss"
+  },
+  "validation_calibration_boundary": "2026-08-07T00:00:00+00:00",
+  "walk_forward_training_only": [
+    {
+      "end_exclusive": "2026-05-08T00:00:00+00:00",
+      "evaluation_rows": 15876,
+      "gbm_median_mae": 3.113994331044884,
+      "latest_training_label": "2026-03-23T00:00:00+00:00",
+      "seasonal_median_mae": 4.208994708994709,
+      "start": "2026-03-24T00:00:00+00:00",
+      "train_rows": 289800
+    },
+    {
+      "end_exclusive": "2026-06-22T00:00:00+00:00",
+      "evaluation_rows": 15876,
+      "gbm_median_mae": 3.0924027557781173,
+      "latest_training_label": "2026-05-07T00:00:00+00:00",
+      "seasonal_median_mae": 4.22008062484253,
+      "start": "2026-05-08T00:00:00+00:00",
+      "train_rows": 318150
+    }
+  ]
+}

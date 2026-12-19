@@ -2,9 +2,9 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 3 — feature engineering.** Earlier data and backtest tools plus cutoff-safe
-feature/target tables, chronological purged splits and verified feature artifacts.
-No learned forecasts, optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
+**Status: Phase 4 — offline probabilistic forecasts.** Includes all earlier phases, train-only
+preprocessing, model comparison, calibrated intervals and checksummed model artifacts.
+No optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
 
 ## Quick start
 Requires Python 3.12 and, for Make targets, GNU Make. The default synthetic demo works without external files.
@@ -103,3 +103,21 @@ Expected 85 automated tests. Full feature generation can take a few minutes. If 
 exists, select a new --out instead of overwriting it. Two compressed CSVs plus feature_manifest.json
 are generated. See [feature contract](docs/FEATURE_SPEC.md) and [Phase 3](docs/PHASE_03.md).
 A `--days 7` preview is allowed but still scans the earlier history and is not training-ready.
+
+## Phase 4 — Probabilistic forecasting
+Keep the existing verified full Phase 3 features. Do not rebuild the world or features.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq train-forecasts --features data/processed/features-v1 --out data/models/forecast-v1
+procure-iq verify-forecasts data/models/forecast-v1
+procure-iq forecast-preview data/models/forecast-v1 --limit 2
+Get-Content data/models/forecast-v1/metrics.json
+```
+The training command performs a deep feature/label audit, fits candidates, selects on validation,
+calibrates intervals separately and evaluates locked models on the held-out test set. Runtime
+depends on CPU and memory (four CPU threads configured); a longer wait during fitting is normal.
+The output directory must not exist. See [Phase 4](docs/PHASE_04.md),
+[forecast contract](docs/FORECAST_SPEC.md), and [model choices](docs/MODEL_CHOICES.md).
+Model artifacts and predictions are generated locally and intentionally git-ignored.
+Never load an untrusted joblib artifact; hashes detect corruption but do not establish trust.

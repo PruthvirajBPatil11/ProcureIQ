@@ -62,6 +62,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     preview_ft = commands.add_parser("preview-features", help="show observed feature rows only")
     preview_ft.add_argument("output", type=Path)
     preview_ft.add_argument("--limit", type=int, default=2)
+    train = commands.add_parser("train-forecasts", help="fit, select, calibrate and evaluate offline")
+    train.add_argument("--config", default="configs/default.yaml")
+    train.add_argument("--settings", default="configs/forecast.yaml")
+    train.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    train.add_argument("--out", type=Path, default=Path("data/models/forecast-v1"))
+    verify_fc = commands.add_parser("verify-forecasts", help="verify forecast artifact hashes")
+    verify_fc.add_argument("output", type=Path)
+    preview_fc = commands.add_parser("forecast-preview", help="preview saved held-out predictions")
+    preview_fc.add_argument("output", type=Path)
+    preview_fc.add_argument("--limit", type=int, default=2)
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -71,7 +81,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "currency": config.budget.currency, "budget": str(config.budget.amount),
                 "stop_loss_target": str(config.stop_loss_amount),
                 "config_hash": config.fingerprint,
-                "note": "Configuration validated; models and optimizer are not implemented yet.",
+                "note": "Configuration validated; artifact training is offline; optimizer is not implemented yet.",
             })
         elif args.command == "generate-world":
             from procure_iq.data.simulator.settings import load_simulator_settings
@@ -160,6 +170,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise ValueError("limit must be positive")
             verify_features(args.output)
             for row in islice(read_rows(args.output / "features.csv.gz"), args.limit):
+                print(json.dumps(row))
+        elif args.command == "train-forecasts":
+            from procure_iq.forecast.settings import load_forecast_settings
+            from procure_iq.pipelines.train import train_forecasts
+
+            result = train_forecasts(
+                args.features, args.out, load_config(args.config),
+                load_forecast_settings(args.settings),
+                progress=lambda message: print(message, file=sys.stderr, flush=True),
+            )
+            emit({k: result[k] for k in (
+                "status", "forecast_id", "feature_set_id", "selected_models", "counts",
+                "test_prediction_rows",
+            )} | {"path": str(args.out)})
+        elif args.command == "verify-forecasts":
+            from procure_iq.pipelines.train import verify_forecasts
+
+            emit(verify_forecasts(args.output))
+        elif args.command == "forecast-preview":
+            from itertools import islice
+            from procure_iq.pipelines.train import verify_forecasts
+            from procure_iq.simulate.market import read_rows
+
+            if args.limit <= 0:
+                raise ValueError("limit must be positive")
+            verify_forecasts(args.output)
+            for row in islice(read_rows(args.output / "test_predictions.csv.gz"), args.limit):
                 print(json.dumps(row))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
