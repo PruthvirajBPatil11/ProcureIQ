@@ -30,7 +30,10 @@ JSON, CSV, PDF and a manifest; verification reconciles JSON/CSV against that ori
 Phase 8 replays verified held-out snapshots with a fixed-holdings MILP, cash/settlement ledger,
 proposed position review alerts and latched simulated risk freeze. Maturity-only outcomes are
 separate from allocation inputs. Real inventory feeds, governed approval and production integration remain future.
-API currently exposes liveness only.
+Phase 9 integrates the local same-origin HTTP application and browser dashboard. It verifies
+source artifacts, indexes cutoff-safe opportunities, publishes new simulation plans with
+atomic local storage, and serves verified replay journals. Liveness is independent of
+artifact readiness; there is no order execution or authenticated multi-user service.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
 |---|---|---|---|
@@ -42,8 +45,8 @@ API currently exposes liveness only.
 | Optimization | Allocator port | SciPy/HiGHS scenario MILP (Phase 6) | Scaled solver and async workers |
 | Playbook | Reserved package | Pydantic and ReportLab verified draft (Phase 7) | Governed approval and audited order workflow |
 | Portfolio state | Reserved | Rolling fixed holdings, virtual settlements and risk freeze | Transactional state and access-controlled orders |
-| Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
-| UI | Reserved package | Dashboard | Next.js enterprise workspace |
+| Serving | FastAPI liveness, Docker definition | Versioned API and verified local artifacts (Phase 9) | Authenticated autoscaled service |
+| UI | Reserved package | Bundled HTML/CSS/JS dashboard (Phase 9) | Next.js enterprise workspace |
 | Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |
 
 Modular monolith first; do not introduce distributed infrastructure without a measured need.

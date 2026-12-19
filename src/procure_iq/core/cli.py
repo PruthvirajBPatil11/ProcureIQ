@@ -150,7 +150,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "currency": config.budget.currency, "budget": str(config.budget.amount),
                 "stop_loss_target": str(config.stop_loss_amount),
                 "config_hash": config.fingerprint,
-                "note": "Configuration validated; optimizer, playbook and historical replay run offline on verified artifacts; API not ready.",
+                "note": "Configuration validated; optimizer, playbook and historical replay use verified artifacts; check API readiness at /api/v1/status.",
             })
         elif args.command == "generate-world":
             from procure_iq.data.simulator.settings import load_simulator_settings

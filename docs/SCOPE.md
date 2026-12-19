@@ -19,3 +19,9 @@ Phase 8 adds chronological simulated purchases, held exposures, mature-only sett
 risk refresh and a run-latched freeze for new commitments. It never places orders or
 assumes early release of prepaid inventory; real-time external event and supplier integration
 remain future stages.
+
+Phase 9 exposes the historical decision workflow via a local browser dashboard; it
+supports budget/risk/cutoff simulation, ranked opportunity and forecast inspection,
+review-only playbook export, and playback of saved historical journals. It does not
+connect to inventory sellers or execute/refund/approve actual orders. Production
+deployment and security controls are explicitly future gates.

@@ -1,0 +1,120 @@
+{
+  "health": {
+    "status": 200,
+    "seconds": 0.016
+  },
+  "status": {
+    "status": 200,
+    "seconds": 3.345,
+    "candidates": 44226,
+    "cutoffs": 87
+  },
+  "dashboard": {
+    "status": 200,
+    "seconds": 0.006
+  },
+  "javascript": {
+    "status": 200,
+    "seconds": 0.013
+  },
+  "opportunities": {
+    "status": 200,
+    "seconds": 0.009
+  },
+  "forecast": {
+    "status": 200,
+    "seconds": 0.006
+  },
+  "default_plan": {
+    "status": 200,
+    "seconds": 0.417
+  },
+  "default_pdf": {
+    "status": 200,
+    "seconds": 0.011
+  },
+  "generated_plan": {
+    "status": 201,
+    "seconds": 3.945,
+    "run_id": "a20e0b8e782340c38c1d2869d851acad",
+    "budget": "5000",
+    "capital_used": "4990.98",
+    "positions": 6,
+    "expected_incremental_profit": "4617.392",
+    "execution_authorized": false,
+    "restart_verified": true
+  },
+  "generated_pdf": {
+    "status": 200,
+    "seconds": 0.006
+  },
+  "replay_standard": {
+    "status": 200,
+    "seconds": 10.844,
+    "incremental_profit": "42996.48",
+    "freeze_day": null,
+    "days": 90
+  },
+  "replay_small": {
+    "status": 200,
+    "seconds": 22.83,
+    "incremental_profit": "11382.51",
+    "freeze_day": null,
+    "days": 90
+  },
+  "replay_stress": {
+    "status": 200,
+    "seconds": 13.459,
+    "incremental_profit": "-4324.42",
+    "freeze_day": "2026-09-21",
+    "days": 90
+  },
+  "replay_greedy": {
+    "status": 200,
+    "seconds": 25.149,
+    "incremental_profit": "10370.96",
+    "freeze_day": null,
+    "days": 90
+  },
+  "invalid_budget": {
+    "status": 422,
+    "seconds": 0.005,
+    "error": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "budget"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "input": "-1",
+          "ctx": {
+            "ge": 1
+          }
+        }
+      ]
+    }
+  },
+  "origin_block": {
+    "status": 403,
+    "seconds": 0.007,
+    "error": {
+      "detail": "Cross-origin simulation requests are refused."
+    }
+  },
+  "unknown_cutoff": {
+    "status": 404,
+    "seconds": 0.011,
+    "error": {
+      "detail": "Choose an available decision cutoff."
+    }
+  },
+  "invalid_run": {
+    "status": 404,
+    "seconds": 0.006,
+    "error": {
+      "detail": "Unknown plan."
+    }
+  }
+}

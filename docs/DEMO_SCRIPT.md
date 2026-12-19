@@ -30,3 +30,13 @@ are zero, let outstanding pre-buy contracts settle, and show the realized loss e
 target. Explain that a freeze protects against *new* commitments and does not guarantee an
 actual maximum loss. Show position review alerts and observation age; no early release terms.
 Verify each artifact and decision reconstruction before displaying the evidence.
+
+Phase 9: start Uvicorn and open http://127.0.0.1:8000. The Planner tab shows the verified
+default playbook; switch budget to 5000, balanced, 2026-09-20, and simulate. Show the
+independently recomputed quantities, capital used, unspent capital, modeled CVaR cap and
+downloadable PDF. Open Opportunities, filter hotels and inspect a row's historical P10,
+P50, P90 and remaining demand; describe the recorded screening profile. Market Replay:
+select standard and stress, wait for verification, use the day slider or Play, show
+freeze event on 2026-09-21 and all later new purchases zero. Contrast modeled tail-risk
+target with realized proxy loss. Data & Evidence: show readiness and ranking ID, API
+schema, saved run evidence. No real orders; all outputs are drafts or simulated journals.

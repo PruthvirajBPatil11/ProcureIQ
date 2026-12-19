@@ -319,3 +319,90 @@ class RankingPipelineTests(unittest.TestCase):
         path.write_text(json.dumps(manifest),encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"lineage"):
             load_sources(self.out,bad,"USD")
+
+    def dashboard_workspace(self, name):
+        from fastapi.testclient import TestClient
+        from procure_iq.api.main import create_app
+
+        root = self.root/name
+        shutil.copytree(ROOT/"configs",root/"configs")
+        shutil.copytree(self.out,root/"data/processed/opportunities/ranking-v1")
+        shutil.copytree(self.features,root/"data/processed/features-v1")
+        return root,TestClient(create_app(root,test_mode=True))
+
+    def test_dashboard_verified_opportunity_filters_and_asof_history(self):
+        root, client = self.dashboard_workspace("dashboard-rank")
+        status = client.get("/api/v1/status").json()
+        self.assertTrue(status["planner_available"])
+        snapshot = status["ranking"]["cutoffs"][0]
+        result = client.get("/api/v1/opportunities",params={"as_of":snapshot,"limit":2,"disposition":"all"})
+        self.assertEqual(result.status_code,200)
+        page=result.json()
+        self.assertEqual(len(page["rows"]),2)
+        row=page["rows"][0]
+        filters={"as_of":snapshot,"product_type":row["product_type"],"city":row["city"],"disposition":"all","limit":100}
+        data=client.get("/api/v1/opportunities",params=filters).json()
+        self.assertTrue(all(r["product_type"]==row["product_type"] and r["city"]==row["city"] for r in data["rows"]))
+        forecast=client.get("/api/v1/forecasts",params={"row_id":row["row_id"]}).json()
+        self.assertEqual(forecast["selected"],row)
+        self.assertTrue(all(r["observed_at"]<=row["observed_at"] and r["product_id"]==row["product_id"]
+                            and r["service_date"]==row["service_date"] for r in forecast["history"]))
+        # Modify a ranking file AFTER the verified cache was populated.
+        with (root/"data/processed/opportunities/ranking-v1/daily_summary.csv").open("ab") as handle:
+            handle.write(b"tampered")
+        self.assertEqual(client.get("/api/v1/opportunities",params={"as_of":snapshot}).status_code,409)
+        self.assertFalse(client.get("/api/v1/status").json()["planner_available"])
+
+    def test_dashboard_generates_real_plan_and_pdf_persists_after_restart(self):
+        from decimal import Decimal
+        from fastapi.testclient import TestClient
+        from procure_iq.api.main import create_app
+        from procure_iq.playbook.storage import verify_playbook
+
+        root, client=self.dashboard_workspace("dashboard-plan")
+        first=client.get("/api/v1/status").json()["ranking"]["cutoffs"][0]
+        body={"budget":"5000","risk_profile":"conservative","as_of":first}
+        with patch("joblib.load",side_effect=AssertionError("no pickle load")):
+            response=client.post("/api/v1/plans",json=body)
+        self.assertEqual(response.status_code,201,response.text)
+        result=response.json()
+        pb=result["playbook"]
+        self.assertEqual(Decimal(pb["budget"]),Decimal(5000))
+        self.assertEqual(pb["risk_profile"],"conservative")
+        self.assertEqual(Decimal(pb["risk"]["stop_loss_target"]),Decimal(250))
+        self.assertFalse(result["execution_authorized"])
+        self.assertLessEqual(Decimal(pb["capital_used"]),Decimal(5000))
+        run=root/"data/processed/dashboard/runs"/result["run_id"]
+        self.assertEqual(verify_playbook(run/"playbook",run/"plan")["playbook_id"],result["playbook_id"])
+        pdf=client.get(result["download_url"])
+        self.assertEqual(pdf.status_code,200)
+        self.assertTrue(pdf.content.startswith(b"%PDF-"))
+        restarted=TestClient(create_app(root,test_mode=True))
+        self.assertIn(result["run_id"],restarted.get("/api/v1/status").json()["saved_runs"])
+        self.assertEqual(restarted.get("/api/v1/plans/"+result["run_id"]).json(),result)
+        with (run/"playbook"/"playbook.pdf").open("ab") as handle:
+            handle.write(b"tampered")
+        self.assertEqual(client.get(result["download_url"]).status_code,409)
+
+    def test_dashboard_replay_semantic_verification_and_tamper(self):
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.replay import run_live_replay
+        from procure_iq.simulate.replay_settings import ReplaySettings
+
+        root,client=self.dashboard_workspace("dashboard-replay")
+        path=root/"data/processed/replays/replay-v1"
+        run=run_live_replay(root/"data/processed/opportunities/ranking-v1",root/"data/processed/features-v1",
+                            path,self.config,self.settings,self.economics,
+                            load_optimizer_settings(ROOT/"configs/optimizer.yaml"),ReplaySettings(),days=3)
+        with patch("procure_iq.simulate.replay.allocate",side_effect=AssertionError("no new solve during replay read")):
+            response=client.get("/api/v1/replays/standard")
+        self.assertEqual(response.status_code,200,response.text)
+        data=response.json()
+        self.assertTrue(data["semantic_reconciled"])
+        self.assertEqual(data["replay_id"],run["replay_id"])
+        self.assertEqual(data["summary"]["days"],len(data["daily"]))
+        self.assertEqual(data["summary"]["terminal_open_positions"],0)
+        self.assertFalse(data["execution_authorized"])
+        with (path/"summary.json").open("ab") as handle:
+            handle.write(b"tampered")
+        self.assertEqual(client.get("/api/v1/replays/standard").status_code,409)

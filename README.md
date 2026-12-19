@@ -2,10 +2,11 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 8 — rolling synthetic portfolio replay.** Includes all earlier phases,
-verified forecasts, risk-aware allocation, approval-only playbooks, chronological holdings,
-revolving cash accounting, modeled risk monitoring and a simulated stop-loss freeze.
-Real supplier connectivity, approval and API serving remain pending.
+**Status: Phase 9 — backend API and interactive decision dashboard.** Includes all earlier
+phases, verified forecasts and rankings, budget-sensitive optimization, human-review
+playbooks, rolling cash/holdings replay and simulated risk freeze. A same-origin FastAPI
+application serves the dashboard and versioned artifact/plan endpoints. Real supplier
+connectivity, approval, authentication and public deployment remain pending.
 External benchmark files are not bundled.
 
 ## Quick start
@@ -27,15 +28,21 @@ procure-iq validate-config --risk-profile configs/risk_profiles/conservative.yam
 
 The CLI reports a policy target, not a measured risk or profit result.
 
-## Health endpoint
+## Phase 9 dashboard (local)
 ```bash
-python -m uvicorn procure_iq.api.main:app --port 8000
+python -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000
 # in another terminal:
 curl http://127.0.0.1:8000/health
 ```
-The response reports process liveness, with `planner_available: false`.
+Open **http://127.0.0.1:8000** in a browser. No Node server or CDN dependency is required
+for the dashboard. `/docs` exposes OpenAPI documentation (Swagger assets may require
+internet); `/api/v1/status` checks ranking readiness. `/health` is process liveness only,
+with `planner_available: false`. Preserve the Phase 5 ranking, Phase 7 default playbook and
+Phase 8 replay artifacts in `data/`; missing artifacts are reported, never fabricated.
+See [Phase 9](docs/PHASE_09.md) and [API specification](docs/API_SPEC.md).
 
-Docker (requires Docker Engine and Compose):
+Optional Docker definition (not verified in this phase; requires Docker Engine and Compose,
+and existing data readable by the container user):
 ```bash
 docker compose up --build
 ```

@@ -1,0 +1,9 @@
+{
+  "status": "valid",
+  "phase": 9,
+  "currency": "USD",
+  "budget": "1000000",
+  "stop_loss_target": "100000",
+  "config_hash": "7289d272ba9df9024c618e15e086c2c64415c743ed8ce77a46580e06d3e0e85b",
+  "note": "Configuration validated; optimizer, playbook and historical replay use verified artifacts; check API readiness at /api/v1/status."
+}

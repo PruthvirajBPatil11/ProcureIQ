@@ -53,3 +53,7 @@ playbook:
 .PHONY: live-replay
 live-replay:
 	$(PYTHON) -m procure_iq.core.cli live-replay --config $(CONFIG)
+
+.PHONY: dashboard
+dashboard:
+	$(PYTHON) -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000

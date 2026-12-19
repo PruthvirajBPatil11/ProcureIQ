@@ -35,3 +35,10 @@ against the zero no-prebuy reference; also compare distinct portfolio-policy run
 starting budget. Stress overlay is deliberate scenario analysis, not a fitted probability or
 actual trade performance. Review the worst drawdown, capital usage, freeze day and
 post-freeze purchase count as well as profit. See PHASE_08.md and evidence/phase_08_*.
+
+Phase 9 evaluates integration rather than model accuracy: 198 cumulative local unittest
+methods, runtime API checks against the full existing synthetic artifacts, actual new
+$5k plan & verified PDF, restart persistence, source tamper rejection, bounded validation,
+and semantic reconstruction of all four saved replay variants. DOM-logic smoke uses
+captured actual API payloads, not a browser rendering test. Timings are one local sample,
+not load/latency guarantees. See PHASE_09.md and evidence/phase_09_*.

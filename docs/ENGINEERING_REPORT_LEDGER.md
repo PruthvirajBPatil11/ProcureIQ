@@ -118,3 +118,31 @@ Severe $5k stress: 6 purchases before 2026-09-21 freeze; mark CVaR $4,423.112 vs
 $500 limit; no further buys; runoff realized incremental loss $4,324.42. This shows
 control activation but not a maximum-loss guarantee. No real orders, labels are proxies.
 188 local test methods passed. Four independently verified decision journals.
+
+## Phase 8 Windows validation (user-reported)
+188 tests and 3 subtests passed (15.17 seconds). All three requested 90-day replays
+(default, $5k normal, $5k severe stress) completed and semantic verification of all
+five files succeeded. Default: 30 purchases; 609 units bought, 571 sold; incremental
+contribution $42,996.48; ending cash $1,054,101.69 (matches local amounts).
+Small normal: 15 purchases, 164 bought/161 sold, incremental contribution $11,340.61
+(local $11,382.51). Stress: 6 purchases, 62 bought/8 sold, incremental loss $4,328.60
+(local $4,324.42); ending cash $744.98; freeze on 2026-09-21 with committed capital
+$4,990.98 and CVaR $4,423.112 vs $500 target; 89 frozen days; no subsequent buys.
+All three runs ended with no open positions. Counts and control behavior reproduced;
+small dollar differences and artifact identities mean exact cross-platform reproducibility
+is not established. Cause not isolated; compare per-trade inputs/solver selections before
+attributing differences. User Git terminal confirms commit 02272c3 pushed main -> main.
+
+## Phase 9 local evidence
+See PHASE_09.md, API_SPEC.md, ADR 0011, and evidence/phase_09_*. Same-origin local
+FastAPI application, typed planning requests/read models, cutoff-filtered ranking with
+forecast detail, actual optimizer invocation and verified human-review PDF, 20-run cap,
+atomic persisted output, restart recovery, and historical replay with timeline/risk.
+Full-data API verified 44,226 candidates/87 cutoffs; a new balanced $5k plan at
+2026-09-20 used $4,990.98 across 6 positions; modeled expected incremental profit
+$4,617.392. No execution authorization. Standard/small/stress/greedy replay journals
+reconciled; stress freeze 2026-09-21. 198 cumulative local unittest methods passed.
+Cold replay reads took 10.844–25.149 s in one measured run. Actual payload DOM-logic
+smoke and local socket serving passed; wheel includes assets. Browser rendering,
+Windows Phase 9 pytest, Docker runtime, hosted CI, and Ruff not verified. No claims of
+commercial returns or public-service readiness.

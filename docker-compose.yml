@@ -1,4 +1,3 @@
-
 services:
   api:
     build: .
@@ -8,4 +7,11 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
-      PROCURE_IQ_CONFIG: configs/default.yaml
+      PROCURE_IQ_ROOT: /app
+      PROCURE_IQ_RUNS_DIR: /app/dashboard-runs
+    volumes:
+      - ./data:/app/data:ro
+      - dashboard-runs:/app/dashboard-runs
+
+volumes:
+  dashboard-runs:

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ProcureIQ · Decision workspace</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#planner" aria-label="ProcureIQ planner"><span class="brand-mark">P<span>Q</span></span><span>Procure<span class="brand-accent">IQ</span><small>DECISION WORKSPACE</small></span></a>
+    <div class="nav-group">Workspace</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-button active" data-page="planner"><span class="nav-icon">▦</span>Portfolio planner</button>
+      <button class="nav-button" data-page="opportunities"><span class="nav-icon">⌕</span>Opportunities</button>
+      <button class="nav-button" data-page="replay"><span class="nav-icon">◷</span>Market replay</button>
+      <button class="nav-button" data-page="sources"><span class="nav-icon">▤</span>Data &amp; evidence</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mode-dot"></div><div><strong>Simulation workspace</strong><small>Local · No order execution</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Portfolio planner</strong></div>
+      <div class="top-right"><span class="pill neutral" id="connection"><span class="dot"></span>Connecting</span><span class="pill amber">Synthetic data</span></div>
+    </header>
+    <div class="content">
+      <div id="global-error" class="notification error hidden" role="alert"></div>
+      <section class="page" id="page-planner" aria-labelledby="planner-title">
+        <div class="page-heading"><div><h1 id="planner-title">Portfolio planner</h1><p>Allocate travel inventory against capital, concentration and downside constraints.</p></div><a id="download" class="button secondary disabled" aria-disabled="true">Download playbook ↓</a></div>
+        <form id="plan-form" class="panel controls">
+          <div class="control-heading"><div><h2>Planning inputs</h2><p>Generate a fresh, approval-only proposal from a historical forecast cutoff.</p></div><span id="policy-limit" class="pill neutral">Risk target —</span></div>
+          <div class="form-grid">
+            <label>Budget (<span id="budget-currency">USD</span>)<input id="budget" type="number" value="1000000" min="1" max="10000000" step="0.01" required></label>
+            <label>Risk profile<select id="profile"><option value="conservative">Conservative · 5%</option><option value="balanced" selected>Balanced · 10%</option><option value="aggressive">Aggressive · 20%</option></select></label>
+            <label>Decision cutoff (UTC)<select id="plan-cutoff" required disabled><option>Loading cutoffs…</option></select></label>
+            <button class="button primary" id="generate" type="submit" disabled>Generate plan <span>↗</span></button>
+          </div>
+          <div class="controls-foot"><div class="saved-control"><label for="saved-plan">Saved plan</label><select id="saved-plan"><option value="default">Original Phase 7 draft</option></select><button class="button subtle" id="load-plan" type="button">Open</button></div><span id="plan-message" role="status">Checking source artifacts…</span></div>
+        </form>
+        <div id="plan-empty" class="panel empty">A verified plan will appear here. Generate a plan once the source ranking is ready.</div>
+        <div id="plan-results" class="hidden">
+          <div class="result-meta"><div><span class="pill green">Verified draft</span><strong id="plan-context"></strong></div><span id="plan-id" class="code"></span></div>
+          <div class="metrics four" id="plan-metrics"></div>
+          <div class="two-col portfolio-grid">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Capital allocation</h2><p>Proposed inventory mix and available budget</p></div><span class="pill neutral" id="position-count"></span></div>
+              <div class="allocation"><div class="donut" id="allocation-donut"><div><span>Committed</span><strong id="allocation-total">—</strong></div></div><div class="legend" id="allocation-legend"></div></div>
+              <div class="meter-label"><span>Budget utilization</span><strong id="allocation-share"></strong></div><div class="meter"><div id="allocation-bar"></div></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>Downside controls</h2><p>Modeled CVaR and inherited policy limits</p></div><span class="pill green" id="risk-status">Within modeled limit</span></div>
+              <div class="risk-value" id="risk-value"></div>
+              <div class="meter-label"><span>Tail-loss estimate / target</span><strong id="risk-ratio"></strong></div><div class="meter risk"><div id="risk-bar"></div></div>
+              <div class="risk-rows" id="risk-rows"></div>
+              <p class="fine-print">Modeled tail loss is not a guaranteed maximum loss. This draft cannot authorize a purchase.</p>
+            </article>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-head"><div><h2>Proposed positions</h2><p>Click a position to inspect the review conditions and acquisition ceiling.</p></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Inventory</th><th>Service</th><th class="num">Units</th><th class="num">Committed</th><th class="num">Est. contribution</th><th class="num">Unit ceiling</th><th></th></tr></thead><tbody id="positions"></tbody></table></div>
+            <div id="position-detail" class="detail hidden" aria-live="polite"></div>
+          </article>
+          <article class="panel" id="hotel-inquiries"><div class="panel-head"><div><h2>Hotel contract inquiries</h2><p>Non-binding alternatives; separate from the optimized inventory.</p></div></div><div class="table-scroll"><table><thead><tr><th>Property</th><th>City</th><th>Service</th><th class="num">Indicative units</th><th>Inquire about</th></tr></thead><tbody id="inquiry-rows"></tbody></table></div></article>
+        </div>
+      </section>
+      <section class="page hidden" id="page-opportunities" aria-labelledby="opportunities-title">
+        <div class="page-heading"><div><h1 id="opportunities-title">Opportunity intelligence</h1><p>Inspect the recorded minimum-lot screens and point-in-time demand and price forecasts.</p></div><span class="pill neutral" id="opportunity-profile">Recorded screening profile</span></div>
+        <div class="panel filters"><label>Forecast cutoff (UTC)<select id="opp-cutoff"></select></label><label>Inventory<select id="opp-type"><option value="all">All inventory</option><option value="flight">Flights</option><option value="hotel">Hotels</option></select></label><label>City<select id="opp-city"><option value="">All cities</option></select></label><label>Screen<select id="opp-status"><option value="qualified">Qualified</option><option value="screened_out">Screened out</option><option value="all">All rows</option></select></label></div>
+        <article class="panel table-panel"><div class="panel-head"><div><h2>Ranked inventory</h2><p id="opp-message" role="status">Select a forecast cutoff.</p></div><div class="pager"><button id="prev" class="button subtle" disabled>‹</button><span id="page-number">—</span><button id="next" class="button subtle" disabled>›</button></div></div><div class="table-scroll"><table><thead><tr><th>Rank</th><th>Inventory</th><th>Service</th><th class="num">Lot</th><th class="num">Est. contribution</th><th class="num">ROI</th><th>Decision</th><th></th></tr></thead><tbody id="opp-rows"></tbody></table></div></article>
+        <article class="panel hidden" id="forecast-panel"><div class="panel-head"><div><h2 id="forecast-title">Forecast detail</h2><p id="forecast-description"></p></div><span class="pill neutral" id="forecast-cancel"></span></div>
+          <div class="forecast-grid"><div><h3>Remaining net demand forecast</h3><div class="quantile-bars" id="demand-bars"></div><p class="fine-print">Units of forecast net accepted demand, before accessible-share adjustment.</p></div><div><h3>Future market quote forecast</h3><div class="quantile-bars" id="price-bars"></div><p class="fine-print">Currency per unit, before sale quote multiplier and commission.</p></div></div>
+          <div class="detail" id="forecast-reasons"></div>
+          <div class="table-scroll"><table><thead><tr><th>Known cutoff (UTC)</th><th>Lead days</th><th class="num">Demand P10 / P50 / P90</th><th class="num">Quote P10 / P50 / P90</th></tr></thead><tbody id="forecast-history"></tbody></table></div>
+        </article>
+      </section>
+      <section class="page hidden" id="page-replay" aria-labelledby="replay-title">
+        <div class="page-heading"><div><h1 id="replay-title">Market replay &amp; risk</h1><p>Explore realized synthetic settlements and the simulated freeze control day by day.</p></div><label class="scenario-label">Saved replay<select id="scenario"></select></label></div>
+        <div id="replay-message" class="panel empty" role="status">Select an available replay.</div>
+        <div id="replay-results" class="hidden">
+          <div class="result-meta"><div><span class="pill green">Journal reconciled</span><strong id="replay-context"></strong></div><span id="replay-id" class="code"></span></div>
+          <div id="freeze-banner" class="notification hidden"></div>
+          <div class="metrics four" id="replay-metrics"></div>
+          <article class="panel"><div class="panel-head"><div><h2>Cumulative incremental contribution</h2><p>Realized proxy contribution, net of foregone commission</p></div><span id="replay-date" class="pill neutral"></span></div>
+            <div class="chart-wrap"><canvas id="pnl-chart" aria-label="Cumulative incremental contribution by date" role="img"></canvas></div>
+            <div class="scrubber"><button class="button subtle" id="play" aria-label="Play replay">▶ Play</button><input id="replay-slider" type="range" min="0" max="1" value="0" aria-label="Select replay day"><span id="scrub-label"></span></div>
+          </article>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><div><h2>Risk monitoring</h2><p>Daily modeled CVaR vs configured target</p></div></div><div class="chart-wrap small-chart"><canvas id="risk-chart" aria-label="Modeled CVaR and stop-loss target over time" role="img"></canvas></div><div class="chart-key"><span><i class="swatch red"></i>CVaR</span><span><i class="swatch gold"></i>Target</span></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Selected day</h2><p id="day-status"></p></div></div><div class="risk-rows" id="day-metrics"></div><h3>Events on this day</h3><div id="day-events" class="event-list"></div></article>
+          </div>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Settlement ledger</h2><p>All virtual acquisitions in this completed replay.</p></div></div><div class="table-scroll"><table><thead><tr><th>Inventory</th><th>Purchased</th><th>Service</th><th class="num">Sold / bought</th><th class="num">Capital</th><th class="num">Incremental P&amp;L</th></tr></thead><tbody id="trades"></tbody></table></div></article>
+        </div>
+      </section>
+      <section class="page hidden" id="page-sources" aria-labelledby="sources-title">
+        <div class="page-heading"><div><h1 id="sources-title">Data &amp; evidence</h1><p>Inspect available lineage, verification status and the simulation boundary.</p></div><button class="button secondary" id="refresh-status">Refresh sources</button></div>
+        <div class="metrics three" id="source-metrics"></div>
+        <article class="panel"><h2>Artifact inventory</h2><div id="source-list" class="source-list"></div></article>
+        <div class="two-col"><article class="panel"><h2>Operating boundary</h2><ul class="clean-list"><li>Synthetic observations and held-out model forecasts only.</li><li>Verified on access; source changes invalidate cached reads.</li><li>Portfolio drafts require human review and authorize no execution.</li><li>Replay outcomes are simulated, not actual supplier transactions.</li></ul></article><article class="panel"><h2>Developer access</h2><div class="source-list"><a href="/docs" target="_blank" rel="noopener">Open API documentation ↗</a><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI schema ↗</a><a href="/health" target="_blank" rel="noopener">Process liveness ↗</a><a href="/api/v1/status" target="_blank" rel="noopener">Artifact readiness ↗</a></div></article></div>
+      </section>
+      <footer>ProcureIQ · Historical simulation only · All dates are UTC</footer>
+    </div>
+  </main>
+</body>
+</html>

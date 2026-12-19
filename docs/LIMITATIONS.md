@@ -1,4 +1,4 @@
-# Limitations after Phase 8
+# Limitations after Phase 9
 Default world and labels are synthetic only; actual benchmark files and TBO schema/data pending.
 Feature inputs use synthetic event multipliers and noisy search counts; no source confidence
 probability, true latent demand, external live weather, FX or production features. Targets are
@@ -46,3 +46,17 @@ and service-date settlement proxies, not a regenerated market or causal event mo
 Replay verification reconciles the saved decision journal without rerunning the solver;
 does not prove global optimality or external provenance. No orders, real time feed, real
 PnL, real stop-loss guarantee, automated approval or deployment claimed.
+
+Phase 9 is a local single-process application for trusted local data and a historical
+synthetic demonstration. No authentication, RBAC, tenant isolation, database, external
+feed, TLS termination, public hosting, or authorization to buy. Keep it bound to loopback;
+do not publish the service. Host/origin checking, bounded JSON and local path checks are
+defense-in-depth, not identity or a secure sandbox. Successful artifact verification is
+cached by local file metadata; it detects ordinary modifications but is not a cryptographic
+signature or defense against concurrent adversarial filesystem changes. Never expose
+untrusted files or modify source artifacts during a solve. Plan creation is synchronous,
+one active solve per process, with a limit of 20 generated runs and manual archiving.
+Cold replay verification takes time; no latency SLA, load test, or hosted CI/Docker
+validation. The dashboard does not depend on Node or a CDN; Swagger UI can need its
+default remote assets. A JS DOM-logic smoke test with actual API responses passed, but
+interactive rendering/visual QA was unavailable (Chromium binary missing locally).

@@ -1,0 +1,1 @@
+PASS: DOM logic smoke with actual saved API data: initial plan, budget POST, updated position rows, PDF link, ranking rows, forecast quantiles/history, stress replay and day scrubber.
