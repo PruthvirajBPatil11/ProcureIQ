@@ -2,9 +2,9 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 6 — risk-constrained portfolio optimization.** Includes all earlier phases,
-verified forecasts, ranked opportunities, single-cutoff integer allocations, budget sweeps and
-static modeled CVaR limits. Live stop-loss enforcement, detailed playbook and serving are pending.
+**Status: Phase 7 — verified procurement playbook.** Includes all earlier phases,
+verified forecasts, ranked opportunities, integer allocation, budget sweeps, static modeled
+CVaR limits and approval-only JSON/CSV/PDF exports. Live replay, enforcement and serving are pending.
 External benchmark files are not bundled.
 
 ## Quick start
@@ -169,3 +169,25 @@ sweep to see capital constraints; the default $250k–$3m sweep is flat for the 
 because size/position limits bind. Zero modeled CVaR is not a loss guarantee. All outputs are
 synthetic; real data validation and live controls remain required.
 See [Phase 6](docs/PHASE_06.md), [optimizer contract](docs/OPTIMIZER_SPEC.md).
+
+## Phase 7 — Procurement playbook
+
+Keep your verified Phase 6 plan files. No retraining, reranking or re-optimization required.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq generate-playbook
+procure-iq verify-playbook data/processed/playbooks/playbook-v1
+Invoke-Item data/processed/playbooks/playbook-v1/playbook.pdf
+```
+For a mixed hotel/flight example from the existing small budget sweep:
+```powershell
+procure-iq generate-playbook --plan data/processed/plans/sweep-low-v1 --budget 5000 --out data/processed/playbooks/playbook-mixed-v1
+procure-iq verify-playbook data/processed/playbooks/playbook-mixed-v1 --plan data/processed/plans/sweep-low-v1
+Invoke-Item data/processed/playbooks/playbook-mixed-v1/playbook.pdf
+```
+Expected 172 tests. Export requires a verified source plan; verification requires that same
+plan directory. Output directories must not exist; use a different --out for another export.
+The JSON is the canonical machine-readable draft; CSV summarizes positions and PDF is for
+human review. Timing and review triggers are illustrative policy, not negotiated terms.
+No purchase is authorized. See [Phase 7](docs/PHASE_07.md) and [playbook contract](docs/PLAYBOOK_SPEC.md).

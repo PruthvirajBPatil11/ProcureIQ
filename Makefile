@@ -45,3 +45,7 @@ portfolio:
 
 sweep:
 	$(PYTHON) -m procure_iq.core.cli budget-sweep --config $(CONFIG)
+
+.PHONY: playbook
+playbook:
+	$(PYTHON) -m procure_iq.core.cli generate-playbook

@@ -115,6 +115,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     eval_plan.add_argument("--plan", type=Path, default=Path("data/processed/plans/plan-v1"))
     eval_plan.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
     eval_plan.add_argument("--out", type=Path, default=Path("data/processed/plans/evaluation-v1.json"))
+    playbook = commands.add_parser("generate-playbook", help="export a verified portfolio as review-only JSON, CSV and PDF")
+    playbook.add_argument("--plan", type=Path, default=Path("data/processed/plans/plan-v1"))
+    playbook.add_argument("--settings", default="configs/playbook.yaml")
+    playbook.add_argument("--budget", type=Decimal)
+    playbook.add_argument("--out", type=Path, default=Path("data/processed/playbooks/playbook-v1"))
+    verify_pb = commands.add_parser("verify-playbook", help="verify playbook files and reconcile against the original source plan")
+    verify_pb.add_argument("output", type=Path)
+    verify_pb.add_argument("--plan", type=Path, default=Path("data/processed/plans/plan-v1"))
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -124,7 +132,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "currency": config.budget.currency, "budget": str(config.budget.amount),
                 "stop_loss_target": str(config.stop_loss_amount),
                 "config_hash": config.fingerprint,
-                "note": "Configuration validated; optimizer runs offline on verified ranking snapshots; API not ready.",
+                "note": "Configuration validated; optimizer and playbook run offline on verified artifacts; API not ready.",
             })
         elif args.command == "generate-world":
             from procure_iq.data.simulator.settings import load_simulator_settings
@@ -312,6 +320,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.optimize.evaluation import evaluate_plan
 
             emit(evaluate_plan(args.plan, args.features, args.out))
+        elif args.command == "generate-playbook":
+            from procure_iq.playbook.settings import load_playbook_settings
+            from procure_iq.playbook.storage import publish_playbook
+
+            result = publish_playbook(args.plan,args.out,load_playbook_settings(args.settings),budget=args.budget)
+            emit({k:result[k] for k in ("status","playbook_id","plan_id","budget","currency",
+                                       "positions","hotel_alternatives","execution_authorized")}
+                 | {"path":str(args.out),"json":str(args.out/"playbook.json"),
+                    "pdf":str(args.out/"playbook.pdf")})
+        elif args.command == "verify-playbook":
+            from procure_iq.playbook.storage import verify_playbook
+
+            emit(verify_playbook(args.output,args.plan))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

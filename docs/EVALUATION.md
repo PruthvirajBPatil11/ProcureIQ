@@ -22,3 +22,8 @@ See PHASE_06.md, OPTIMIZER_SPEC.md, evidence/phase_06_* for exact reported expec
 outcome metrics, shared constraints, budget saturation and a smaller capital sweep. Unit tests
 compare against exhaustive enumeration and exercise binding CVaR; default synthetic snapshot
 has zero modeled loss in all nine regimes. No rolling backtest or actual capital claim.
+
+Phase 7 does not tune or evaluate a new predictive model. It checks faithful conversion of
+three verified Phase 6 plans (balanced $1m, balanced $5k, conservative $1m), and tests
+negative/empty cases, date boundaries and semantic reconciliation including tamper rejection.
+See PHASE_07.md and evidence/phase_07_* for measured outputs. No live outcome evaluation.

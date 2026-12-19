@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "playbook_id": "0ab19fa499e07f73251ce7a2b6bf576ae7457156d4863ae73616c1c19bc7cef9",
+  "plan_id": "8a277e278842390f683f90caf1675446b116ae5779048d4ac537fca6fcc471ba",
+  "budget": "1000000",
+  "currency": "USD",
+  "positions": 10,
+  "hotel_alternatives": 5,
+  "execution_authorized": false,
+  "path": "data/processed/playbooks/playbook-v1",
+  "json": "data/processed/playbooks/playbook-v1/playbook.json",
+  "pdf": "data/processed/playbooks/playbook-v1/playbook.pdf"
+}

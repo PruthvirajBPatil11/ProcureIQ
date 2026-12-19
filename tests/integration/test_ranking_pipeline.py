@@ -191,3 +191,76 @@ class RankingPipelineTests(unittest.TestCase):
         from procure_iq.pipelines.plan import load_snapshot
         with self.assertRaisesRegex(ValueError,"no verified ranking snapshot"):
             load_snapshot(self.out,date(1900,1,1),"USD")
+
+    def test_playbook_publish_verify_and_source_reconciliation(self):
+        from datetime import datetime, timezone
+        from decimal import Decimal
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.plan import run_plan, preview_plan
+        from procure_iq.playbook.settings import load_playbook_settings
+        from procure_iq.playbook.storage import publish_playbook, verify_playbook
+        from procure_iq.playbook.schema import PlaybookDocument
+        from procure_iq.data.sources.priors import hash_file
+
+        plan_dir = self.root/"pb-plan"
+        settings = load_optimizer_settings(ROOT/"configs/optimizer.yaml")
+        run_plan(self.out,plan_dir,self.config,self.settings,self.economics,settings)
+        policy = load_playbook_settings(ROOT/"configs/playbook.yaml")
+        output = self.root/"pb"
+        generated = datetime(2027,1,1,tzinfo=timezone.utc)
+        with patch("procure_iq.optimize.cvar_milp.milp",side_effect=AssertionError("no solver")), (
+            patch("joblib.load",side_effect=AssertionError("no pickle"))
+        ):
+            result = publish_playbook(plan_dir,output,policy,generated_at=generated)
+        self.assertFalse(result["execution_authorized"])
+        self.assertEqual(verify_playbook(output,plan_dir)["files"],3)
+        doc = PlaybookDocument.model_validate_json((output/"playbook.json").read_text())
+        source = preview_plan(plan_dir)
+        self.assertEqual(doc.capital_used,Decimal(source["portfolio"]["capital_used"]))
+        self.assertEqual([(p.row_id,p.proposed_units) for p in doc.positions],
+                         [(p["row_id"],p["units"]) for p in source["positions"]])
+        self.assertTrue((output/"playbook.pdf").read_bytes().startswith(b"%PDF-"))
+        with self.assertRaises(FileExistsError):
+            publish_playbook(plan_dir,output,policy)
+        # Rehash a semantically altered document: hash check alone must not accept this.
+        altered = self.root/"pb-altered"
+        shutil.copytree(output,altered)
+        path = altered/"playbook.json"
+        data = json.loads(path.read_text())
+        data["assumptions"].append("unverified assumption")
+        path.write_text(json.dumps(data),encoding="utf-8")
+        mpath = altered/"playbook_manifest.json"
+        manifest = json.loads(mpath.read_text())
+        manifest.pop("playbook_id")
+        manifest["files"]["playbook.json"]={"bytes":path.stat().st_size,"sha256":hash_file(path)}
+        manifest["playbook_id"]=json_digest(manifest)
+        mpath.write_text(json.dumps(manifest),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"reconciliation"):
+            verify_playbook(altered,plan_dir)
+        with (output/"playbook.pdf").open("ab") as handle:
+            handle.write(b"tampered")
+        with self.assertRaisesRegex(ValueError,"integrity mismatch"):
+            verify_playbook(output,plan_dir)
+
+    def test_playbook_empty_portfolio_and_budget_selection(self):
+        from decimal import Decimal
+        from procure_iq.optimize.budget_sweep import with_budget
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.plan import run_plan
+        from procure_iq.playbook.settings import load_playbook_settings
+        from procure_iq.playbook.storage import publish_playbook, verify_playbook
+        from procure_iq.playbook.builder import build_document
+        plan_dir = self.root/"pb-empty-plan"
+        optimizer = load_optimizer_settings(ROOT/"configs/optimizer.yaml")
+        config = with_budget(self.config,Decimal(1))
+        run_plan(self.out,plan_dir,config,self.settings,self.economics,optimizer)
+        policy = load_playbook_settings(ROOT/"configs/playbook.yaml")
+        output = self.root/"pb-empty"
+        result = publish_playbook(plan_dir,output,policy)
+        doc = build_document(plan_dir,policy)
+        self.assertEqual(result["positions"],0)
+        self.assertEqual(doc.status,"no_prebuy_selected")
+        self.assertEqual(doc.unspent_capital,Decimal(1))
+        self.assertEqual(verify_playbook(output,plan_dir)["positions"],0)
+        with self.assertRaisesRegex(ValueError,"exact requested budget"):
+            build_document(plan_dir,policy,budget=Decimal(2))

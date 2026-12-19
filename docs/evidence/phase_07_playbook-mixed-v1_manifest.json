@@ -1,0 +1,40 @@
+{
+  "budget": "5000.00",
+  "config_hash": "75c0635abf92a1ac15c1a42f59525c3171bc5ccbb194830ba0143a10fcf8d4fb",
+  "currency": "USD",
+  "execution_authorized": false,
+  "files": {
+    "playbook.json": {
+      "bytes": 40459,
+      "sha256": "4905dfc915ea1e12aaf1f1db9dc40ec3380b0f161dd11ce6faf083beba4010b7"
+    },
+    "playbook.pdf": {
+      "bytes": 27722,
+      "sha256": "11ccb540de32e15358ad15515aa9d0811e861ddaac10cb633462bc19a1ad9179"
+    },
+    "positions.csv": {
+      "bytes": 1660,
+      "sha256": "e458f234c1415839aec36ff266e74042a99821b167b83c4de2609fe764080793"
+    }
+  },
+  "generated_at": "2026-12-19T08:09:32.288580+00:00",
+  "hotel_alternatives": 5,
+  "observed_at": "2026-09-20T00:00:00+00:00",
+  "plan_id": "9da2f4b2ac2f432efe65e990dc245aae2ec610b36cef875dcf7c2fddf03ebcb4",
+  "playbook_id": "89c1ff6796a98771bed3d6bea43ec96a137020f042dff27e9dd05d44986debfe",
+  "positions": 6,
+  "provenance": "synthetic_not_tbo",
+  "renderer": "reportlab-4.4.10",
+  "review_policy": {
+    "max_hotel_alternatives": 5,
+    "min_hotel_request_units": 10,
+    "minimum_sold_share_by_checkpoint": "0.6",
+    "quote_review_hours": 24,
+    "sales_checkpoint_days_before_service": 2,
+    "service_buffer_hours": 6,
+    "top_up_pace_threshold": "1.0"
+  },
+  "review_policy_hash": "9a4bbb0cf8abe2d146d2e538db1df24a92a062156a8af527a4514d3024131501",
+  "schema_version": 1,
+  "status": "completed"
+}

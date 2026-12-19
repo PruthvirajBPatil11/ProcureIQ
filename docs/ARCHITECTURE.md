@@ -25,7 +25,9 @@ interval calibration and model artifact integrity validation. Phase 5 implements
 minimum-lot risk-adjusted opportunity ranking with reason-coded screening gates, independent
 snapshot rankings and artifact verification. Phase 6 implements verified single-cutoff scenario
 MILP with shared capital and CVaR limits, price ceilings, independent budget sweeps and
-exact accounting. Rolling holdings, playbook and production integration remain future.
+exact accounting. Phase 7 verifies the frozen plan, builds a typed procurement draft and publishes
+JSON, CSV, PDF and a manifest; verification reconciles JSON/CSV against that original plan.
+Rolling holdings, active triggers, approval workflow and production integration remain future.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
@@ -36,6 +38,7 @@ API currently exposes liveness only.
 | ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
 | Opportunity ranking | Reserved package | Cutoff-safe Decimal scoring | Versioned contract feed and monitored review |
 | Optimization | Allocator port | SciPy/HiGHS scenario MILP (Phase 6) | Scaled solver and async workers |
+| Playbook | Reserved package | Pydantic and ReportLab verified draft (Phase 7) | Governed approval and audited order workflow |
 | Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
 | UI | Reserved package | Dashboard | Next.js enterprise workspace |
 | Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |

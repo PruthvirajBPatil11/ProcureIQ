@@ -1,0 +1,12 @@
+{
+  "status": "verified",
+  "playbook_id": "8b8db860bb927e00d01f3f75eef94af9ac6a5bfe4f943b7b16c1fed0152ee324",
+  "plan_id": "043b0471946209c4b1bbe7ee4509aa81f94ba83b60472a9060596f8a79e5428c",
+  "files": 3,
+  "positions": 10,
+  "hotel_alternatives": 5,
+  "source_deep_verified": true,
+  "json_csv_reconciled": true,
+  "pdf_hash_verified": true,
+  "execution_authorized": false
+}

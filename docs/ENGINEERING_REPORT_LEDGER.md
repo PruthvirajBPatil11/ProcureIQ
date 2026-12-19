@@ -94,3 +94,16 @@ vs $100k, same allocation here. All numbers synthetic single-cutoff, not rolling
 Exact verifier, supplier/route/city constraints, price ceilings, brute-force solver comparison and
 binding-risk golden test; see PHASE_06.md for commands. Static modeled CVaR enforced; operational
 stop-loss, authentication and deployment pending.
+
+## Phase 6 Windows version control (user-reported)
+Commit 3f463c1 (feat: phase 6 portfolio optimization and risk management) pushed main -> main.
+No additional local test results inferred from the push.
+
+## Phase 7 local evidence
+See PHASE_07.md, PLAYBOOK_SPEC.md, ADR 0009 and evidence/phase_07_*.
+The verified Phase 6 output is rendered as a typed human-review draft (JSON/CSV/PDF);
+quantities and modeled economics are preserved, without solver execution. Default $1m:
+10 flights and 5 unconfirmed hotel inquiries; $5k: 6 positions including a hotel, 5 inquiries;
+conservative $1m: 10 flights and reduced modeled risk cap. All three source reconciliations
+and file checks passed. 172 local automated test methods passed. Review policy is illustrative,
+not supplier terms. No real executions, approval or active stop-loss monitoring.

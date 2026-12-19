@@ -1,0 +1,304 @@
+{
+  "observed_at": "2026-09-20T00:00:00Z",
+  "budget": "1000000",
+  "currency": "USD",
+  "risk_profile": "conservative",
+  "capital_used": "22373.00",
+  "unspent_capital": "977627.00",
+  "expected_incremental_profit": "19261.344",
+  "capital_by_type": {
+    "flight": "22373.00",
+    "hotel": "0"
+  },
+  "risk": {
+    "cvar_alpha": "0.95",
+    "live_stop_loss_enforced": false,
+    "modeled_cvar_loss": "0",
+    "modeled_headroom": "50000",
+    "portfolio_triggers": [
+      {
+        "action": "freeze_and_escalate",
+        "code": "portfolio_cvar_breach",
+        "evaluate_from": null,
+        "explanation": "If a refreshed joint risk estimate exceeds the modeled cap, freeze new proposals and escalate.",
+        "metric": "recomputed_portfolio_cvar_loss",
+        "operator": ">",
+        "state": "proposed_not_monitored",
+        "threshold": "50000",
+        "unit": "currency"
+      },
+      {
+        "action": "freeze_and_escalate",
+        "code": "realized_loss_limit",
+        "evaluate_from": null,
+        "explanation": "Future live control: freeze new commitments and review exits. Not monitored or enforced here.",
+        "metric": "cumulative_realized_incremental_loss",
+        "operator": ">=",
+        "state": "proposed_not_monitored",
+        "threshold": "50000",
+        "unit": "currency"
+      }
+    ],
+    "risk_aversion": "2.0",
+    "stop_loss_target": "50000",
+    "unique_regimes": 9,
+    "weighted_scenarios": 2000,
+    "worst_modeled_loss": "0",
+    "worst_regime_profit": "12329.14"
+  },
+  "alternative_portfolios": [
+    {
+      "capital_used": "8675.90",
+      "expected_incremental_profit": "8137.96",
+      "kind": "constrained_roi_greedy",
+      "modeled_cvar_loss": "0",
+      "note": "Same snapshot and shared limits; alternative, not an additive allocation.",
+      "positions": 10,
+      "units": 100,
+      "worst_regime_profit": "7320.50"
+    },
+    {
+      "capital_used": "0",
+      "expected_incremental_profit": "0",
+      "kind": "no_pre_buy",
+      "modeled_cvar_loss": "0",
+      "note": "Zero incremental contribution by baseline definition, not zero ordinary commission revenue.",
+      "positions": 0,
+      "units": 0,
+      "worst_regime_profit": "0"
+    }
+  ],
+  "hotel_alternatives": [
+    {
+      "cancellation_share": "0.094047",
+      "city": "Bengaluru",
+      "indicative_request_units": 12,
+      "modes_to_inquire_about": [
+        "allotment"
+      ],
+      "prior_year_pace_ratio": "1.0",
+      "product_id": "h-00-00-01",
+      "rate_plan": "BB",
+      "reason": "Central addressable demand and capacity support a non-binding inquiry; no top-up signal established.",
+      "row_id": "h-00-00-01:2026-11-04:45",
+      "service_date": "2026-11-04",
+      "status": "supplier_terms_unconfirmed",
+      "supplier": "synthetic-hotel-00-00"
+    },
+    {
+      "cancellation_share": "0.091995",
+      "city": "Mumbai",
+      "indicative_request_units": 12,
+      "modes_to_inquire_about": [
+        "allotment"
+      ],
+      "prior_year_pace_ratio": "0.6666666667",
+      "product_id": "h-01-00-01",
+      "rate_plan": "BB",
+      "reason": "Central addressable demand and capacity support a non-binding inquiry; no top-up signal established.",
+      "row_id": "h-01-00-01:2026-11-04:45",
+      "service_date": "2026-11-04",
+      "status": "supplier_terms_unconfirmed",
+      "supplier": "synthetic-hotel-01-00"
+    },
+    {
+      "cancellation_share": "0.089048",
+      "city": "Mumbai",
+      "indicative_request_units": 12,
+      "modes_to_inquire_about": [
+        "allotment"
+      ],
+      "prior_year_pace_ratio": "0.25",
+      "product_id": "h-01-02-00",
+      "rate_plan": "RO",
+      "reason": "Central addressable demand and capacity support a non-binding inquiry; no top-up signal established.",
+      "row_id": "h-01-02-00:2026-11-04:45",
+      "service_date": "2026-11-04",
+      "status": "supplier_terms_unconfirmed",
+      "supplier": "synthetic-hotel-01-02"
+    },
+    {
+      "cancellation_share": "0.088893",
+      "city": "Mumbai",
+      "indicative_request_units": 12,
+      "modes_to_inquire_about": [
+        "allotment"
+      ],
+      "prior_year_pace_ratio": "0.6",
+      "product_id": "h-01-02-01",
+      "rate_plan": "BB",
+      "reason": "Central addressable demand and capacity support a non-binding inquiry; no top-up signal established.",
+      "row_id": "h-01-02-01:2026-11-04:45",
+      "service_date": "2026-11-04",
+      "status": "supplier_terms_unconfirmed",
+      "supplier": "synthetic-hotel-01-02"
+    },
+    {
+      "cancellation_share": "0.091127",
+      "city": "Delhi",
+      "indicative_request_units": 12,
+      "modes_to_inquire_about": [
+        "allotment"
+      ],
+      "prior_year_pace_ratio": "0.4444444444",
+      "product_id": "h-02-00-00",
+      "rate_plan": "RO",
+      "reason": "Central addressable demand and capacity support a non-binding inquiry; no top-up signal established.",
+      "row_id": "h-02-00-00:2026-11-04:45",
+      "service_date": "2026-11-04",
+      "status": "supplier_terms_unconfirmed",
+      "supplier": "synthetic-hotel-02-00"
+    }
+  ],
+  "lineage": {
+    "config_hash": "d4bc5d9f8d93838b1075fd7effa5ba2835e9569a3f21a5da5e93037a19d243e8",
+    "dataset_id": "9a7e7c489f99c90f716b2ece3ddba940786292c2ccb4a10720d1a2d742f44d77",
+    "feature_set_id": "898bfe1c882c26ca762cd28b3d4c92bbcf01159092c53effabe4d6f852a5f095",
+    "forecast_id": "501c735864f0cef04e04a218f0a6d8b741f1170871f3abffb204c55278caeca1",
+    "plan_id": "043b0471946209c4b1bbe7ee4509aa81f94ba83b60472a9060596f8a79e5428c",
+    "ranking_id": "ae525b8308a6c63fab335e3fd6b526d58a8158c873ccec18e440de21b0ffed51",
+    "review_policy_hash": "9a4bbb0cf8abe2d146d2e538db1df24a92a062156a8af527a4514d3024131501"
+  },
+  "execution_authorized": false,
+  "position_count": 10,
+  "sample_position": {
+    "acquisition_price_ceiling": "150.13",
+    "approval_required": true,
+    "buy_by": "2026-09-21T00:00:00Z",
+    "city": "Delhi",
+    "committed_capital": "2237.30",
+    "departure_hour": 13,
+    "exit_triggers": [
+      {
+        "action": "hold_and_reoptimize",
+        "code": "quote_changed",
+        "evaluate_from": null,
+        "explanation": "Any revised acquisition quote invalidates the frozen financial checks.",
+        "metric": "unit_acquisition_cost",
+        "operator": "!=",
+        "state": "proposed_not_monitored",
+        "threshold": "85.00",
+        "unit": "currency_per_unit"
+      },
+      {
+        "action": "hold_and_reoptimize",
+        "code": "quote_ceiling_exceeded",
+        "evaluate_from": null,
+        "explanation": "Standalone expected-profit/ROI ceiling exceeded; not a portfolio-safe price.",
+        "metric": "unit_acquisition_cost",
+        "operator": ">",
+        "state": "proposed_not_monitored",
+        "threshold": "150.13",
+        "unit": "currency_per_unit"
+      },
+      {
+        "action": "hold_and_reoptimize",
+        "code": "quote_review_due",
+        "evaluate_from": null,
+        "explanation": "Refresh the quote and inventory; this is a policy deadline, not supplier validity.",
+        "metric": "current_time",
+        "operator": ">=",
+        "state": "proposed_not_monitored",
+        "threshold": "2026-09-21T00:00:00Z",
+        "unit": "utc_timestamp"
+      },
+      {
+        "action": "hold_and_reoptimize",
+        "code": "capacity_shortfall",
+        "evaluate_from": null,
+        "explanation": "Verify availability and integer lot before considering commitment.",
+        "metric": "remaining_capacity",
+        "operator": "<",
+        "state": "proposed_not_monitored",
+        "threshold": "26",
+        "unit": "units"
+      },
+      {
+        "action": "hold_and_reoptimize",
+        "code": "median_sell_through_below_gate",
+        "evaluate_from": null,
+        "explanation": "Recompute addressable net demand divided by proposed inventory, capped at one.",
+        "metric": "projected_median_sell_through",
+        "operator": "<",
+        "state": "proposed_not_monitored",
+        "threshold": "0.75",
+        "unit": "fraction"
+      },
+      {
+        "action": "hold_and_reoptimize",
+        "code": "cancellation_above_gate",
+        "evaluate_from": null,
+        "explanation": "Refresh the aggregate cancellation estimate; never subtract it twice from net demand.",
+        "metric": "projected_cancellation_share",
+        "operator": ">",
+        "state": "proposed_not_monitored",
+        "threshold": "0.2",
+        "unit": "fraction"
+      },
+      {
+        "action": "review_exit_options",
+        "code": "sales_checkpoint_shortfall",
+        "evaluate_from": "2026-11-02T00:00:00Z",
+        "explanation": "If inventory was actually acquired, review discount/resale or contract-permitted release; no automatic exit.",
+        "metric": "confirmed_sales_of_held_inventory",
+        "operator": "<",
+        "state": "proposed_not_monitored",
+        "threshold": "16",
+        "unit": "units"
+      }
+    ],
+    "expected_incremental_profit": "1911.9304",
+    "expected_incremental_roi": "0.8545704197023197604255128950",
+    "expected_sale_quote": "182.948",
+    "expected_sell_through": "0.9692307692307692307692307692",
+    "financed_unit_cost": "86.05",
+    "full_sell_through_scenario_weight": "0.8",
+    "minimum_lot": 10,
+    "mode": "pre_buy",
+    "modeled_loss_scenario_weight": "0",
+    "observed_at": "2026-09-20T00:00:00Z",
+    "product_id": "f-00-13",
+    "product_type": "flight",
+    "proposed_units": 26,
+    "rate_plan": null,
+    "reason_top_drivers": [
+      "Addressable demand low/central/high = 22/26/30 units; portfolio selected 26 within observed capacity 101.",
+      "Central modeled sale quote 183.59 USD; financed unit cost 86.05 USD (contribution also subtracts forgone commission).",
+      "Forecast cancellation share 10.39%; 0 known events; 62 searches and 19 bookings at checkpoint.",
+      "Prior-year booking pace ratio 1.46x."
+    ],
+    "remaining_capacity": 101,
+    "route": "Bengaluru-Delhi",
+    "row_id": "f-00-13:2026-11-04:45",
+    "salvage_per_unit": "0.00",
+    "service_date": "2026-11-04",
+    "signals": {
+      "addressable_units": [
+        22,
+        26,
+        30
+      ],
+      "cancellation_share": "0.103920",
+      "confirmed_inventory": 19,
+      "current_bookings": 19,
+      "current_searches": 62,
+      "demand_net": [
+        "64.123164",
+        "75.827183",
+        "86.641626"
+      ],
+      "inventory_capacity": 120,
+      "known_event_count": 0,
+      "prior_year_pace_ratio": "1.4615384615",
+      "sale_quotes": [
+        "175.97",
+        "183.59",
+        "188.00"
+      ]
+    },
+    "supplier": "synthetic-airline-00",
+    "timing_status": "review_window_available",
+    "unit_acquisition_cost": "85.00",
+    "worst_regime_profit": "1246.84"
+  }
+}

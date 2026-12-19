@@ -13,3 +13,10 @@ Run budget-sweep; explain why $250k–$3m is flat. Run budget-sweep --budget 100
 data/processed/plans/sweep-low-v1, show budget_summary.csv and the $5k mixed hotel/flight
 plan. Show conservative target (5% vs 10%) but explain why allocation is unchanged with
 zero modeled tail loss; risk-sensitive golden test demonstrates the constraint. No real trades.
+
+Phase 7: generate-playbook and verify-playbook; open playbook.pdf. Start with the summary
+(budget/capital/profit/unused capital), show human review gates, then one position with
+quantity, observed cost, standalone ceiling, modeled sale quote, buy-by and exit checkpoints.
+Open the $5k mixed playbook from sweep-low-v1 for a hotel example. Show why unconfirmed
+hotel requests are separate from selected pre-buy inventory. Finish with the source IDs
+and JSON/CSV verification result. All dates are historical and triggers are not live.
