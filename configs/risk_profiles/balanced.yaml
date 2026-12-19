@@ -1,0 +1,6 @@
+# Illustrative policy assumptions; not validated business limits.
+profile: balanced
+stop_loss_pct_of_budget: 10
+risk_aversion: 1.0
+min_lot_hotel: 10
+min_lot_flight: 10

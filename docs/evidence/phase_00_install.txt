@@ -1,0 +1,22 @@
+Obtaining file:///workspace/scratch/686912990167/procure-iq
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: procure-iq
+  Building editable for procure-iq (pyproject.toml): started
+  Building editable for procure-iq (pyproject.toml): finished with status 'done'
+  Created wheel for procure-iq: filename=procure_iq-0.1.0-0.editable-py3-none-any.whl size=2708 sha256=88f732ff1a80888e73ac685db9c0828568c298bc8a2a9e7b74c38bdfcdb5e8e1
+  Stored in directory: /tmp/pip-ephem-wheel-cache-l6oy_j2w/wheels/74/a0/6f/602ffc1b5298183b1589e9854f3e3cd2e3da2c8cb62f013fae
+Successfully built procure-iq
+Installing collected packages: procure-iq
+Successfully installed procure-iq-0.1.0
+{
+  "status": "valid",
+  "phase": 0,
+  "currency": "USD",
+  "budget": "1000000",
+  "stop_loss_target": "100000",
+  "config_hash": "6d426e1fd11658f3e8b63e538536897c7a90ddc6e4ca13270a8c8a23f9fd530e",
+  "note": "Configuration validated; models and optimizer are not implemented yet."
+}

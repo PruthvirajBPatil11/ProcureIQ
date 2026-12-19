@@ -1,0 +1,33 @@
+
+# Architecture
+
+## Target data flow (planned)
+```mermaid
+flowchart TD
+    A[Open data / future supplier feeds] --> B[Adapters and schema validation]
+    S[Scenario simulator] --> B
+    B --> C[Point-in-time features]
+    C --> D[Demand / price / cancellation forecasts]
+    D --> E[Opportunity ranking]
+    E --> F[Scenario-based budget optimizer]
+    F --> G[Risk policy and procurement playbook]
+    G --> H[Human approval and audit]
+    H --> I[API and dashboard]
+    J[Live replay] --> B
+```
+
+Phase 0 establishes typed configuration and the ports for sourcing, forecasting and allocation.
+All pipeline nodes above are future implementations. API currently exposes liveness only.
+
+| Layer | Phase 0 | Planned MVP | Possible production evolution |
+|---|---|---|---|
+| Data | Contracts and proposed mapping | Parquet/DuckDB | PostgreSQL and object storage |
+| Streaming | Reserved interface | Python replay | Kafka/Flink if throughput warrants |
+| Features | Reserved package | Point-in-time functions | Shared feature store |
+| ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
+| Optimization | Allocator port | HiGHS scenario MILP | Scaled solver and async workers |
+| Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
+| UI | Reserved package | Dashboard | Next.js enterprise workspace |
+| Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |
+
+Modular monolith first; do not introduce distributed infrastructure without a measured need.

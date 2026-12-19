@@ -1,0 +1,9 @@
+{
+  "status": "valid",
+  "phase": 0,
+  "currency": "USD",
+  "budget": "1000000",
+  "stop_loss_target": "50000",
+  "config_hash": "78965687ca67ee0e1a76183858f31eb48582932d4eb14c8d38dd99baffeaba73",
+  "note": "Configuration validated; models and optimizer are not implemented yet."
+}

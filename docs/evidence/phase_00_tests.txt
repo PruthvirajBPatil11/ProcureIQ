@@ -1,0 +1,42 @@
+python -m unittest discover -s tests -t . -v
+test_all_profiles (tests.golden.test_policy.GoldenPolicyTests.test_all_profiles) ... ok
+test_cli_rejects_missing_file (tests.integration.test_bootstrap.BootstrapTests.test_cli_rejects_missing_file) ... ok
+test_cli_valid_config (tests.integration.test_bootstrap.BootstrapTests.test_cli_valid_config) ... ok
+test_health_does_not_claim_readiness (tests.integration.test_bootstrap.BootstrapTests.test_health_does_not_claim_readiness) ... ok
+test_mapping_covers_canonical_fields (tests.integration.test_bootstrap.BootstrapTests.test_mapping_covers_canonical_fields) ... ok
+test_default_policy (tests.unit.test_config.ConfigTests.test_default_policy) ... ok
+test_invalid_alpha_rejected (tests.unit.test_config.ConfigTests.test_invalid_alpha_rejected) ... ok
+test_invalid_budget_rejected (tests.unit.test_config.ConfigTests.test_invalid_budget_rejected) ... ok
+test_invalid_currency_rejected (tests.unit.test_config.ConfigTests.test_invalid_currency_rejected) ... ok
+test_invalid_history_rejected (tests.unit.test_config.ConfigTests.test_invalid_history_rejected) ... ok
+test_invalid_loss_target_rejected (tests.unit.test_config.ConfigTests.test_invalid_loss_target_rejected) ... ok
+test_invalid_quantiles_rejected (tests.unit.test_config.ConfigTests.test_invalid_quantiles_rejected) ... ok
+test_profile_change_updates_target_and_hash (tests.unit.test_config.ConfigTests.test_profile_change_updates_target_and_hash) ... ok
+test_stable_fingerprint (tests.unit.test_config.ConfigTests.test_stable_fingerprint) ... ok
+test_unknown_keys_rejected (tests.unit.test_config.ConfigTests.test_unknown_keys_rejected) ... ok
+test_budget_reconciliation (tests.unit.test_domain.DomainTests.test_budget_reconciliation) ... ok
+test_flight_departure_timezone_required (tests.unit.test_domain.DomainTests.test_flight_departure_timezone_required) ... ok
+test_hotel_rate_plan_required (tests.unit.test_domain.DomainTests.test_hotel_rate_plan_required) ... ok
+test_invalid_buy_date_rejected (tests.unit.test_domain.DomainTests.test_invalid_buy_date_rejected) ... ok
+test_invalid_lot_rejected (tests.unit.test_domain.DomainTests.test_invalid_lot_rejected) ... ok
+test_invalid_salvage_rejected (tests.unit.test_domain.DomainTests.test_invalid_salvage_rejected) ... ok
+test_money_decimal (tests.unit.test_domain.DomainTests.test_money_decimal) ... ok
+test_duplicate_registration_rejected (tests.unit.test_registry.RegistryTests.test_duplicate_registration_rejected) ... ok
+test_explicit_registration_and_selection (tests.unit.test_registry.RegistryTests.test_explicit_registration_and_selection) ... ok
+test_missing_registration_fails_closed (tests.unit.test_registry.RegistryTests.test_missing_registration_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.040s
+
+OK
+python -m procure_iq.core.cli validate-config --config configs/default.yaml
+{
+  "status": "valid",
+  "phase": 0,
+  "currency": "USD",
+  "budget": "1000000",
+  "stop_loss_target": "100000",
+  "config_hash": "6d426e1fd11658f3e8b63e538536897c7a90ddc6e4ca13270a8c8a23f9fd530e",
+  "note": "Configuration validated; models and optimizer are not implemented yet."
+}
+python -m compileall -q src tests

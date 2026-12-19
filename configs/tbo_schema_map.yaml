@@ -1,0 +1,17 @@
+
+# No internal TBO schema has been supplied. These names are PROPOSALS only.
+status: unverified_proposed_mapping
+canonical_to_proposed_tbo:
+  product_id: inventory_id
+  product_type: inventory_type
+  city: destination_city
+  supplier: supplier_id
+  stay_date: service_date
+  booking_ts: booked_at
+  lead_days: booking_lead_days
+  units: quantity
+  price: booking_unit_price
+  cancelled: is_cancelled
+  sold_out_flag: is_sold_out
+  channel: sales_channel
+  agent_id: agency_id

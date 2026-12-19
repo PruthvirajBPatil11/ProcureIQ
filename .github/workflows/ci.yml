@@ -1,0 +1,30 @@
+
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m ruff check src tests
+      - run: python -m pytest
+      - run: make check
+      - run: docker build -t procure-iq:ci .
+      - name: Verify container liveness
+        run: |
+          docker run -d --rm --name procure-iq-ci -p 127.0.0.1:8000:8000 procure-iq:ci
+          trap 'docker stop procure-iq-ci || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs procure-iq-ci
+          exit 1

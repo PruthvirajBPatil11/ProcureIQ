@@ -1,0 +1,18 @@
+
+PYTHON ?= python
+export PYTHONPATH := src
+CONFIG ?= configs/default.yaml
+
+.PHONY: setup test lint check config health
+setup:
+	$(PYTHON) -m pip install -e '.[dev]'
+test:
+	$(PYTHON) -m unittest discover -s tests -t . -v
+lint:
+	$(PYTHON) -m ruff check src tests
+config:
+	$(PYTHON) -m procure_iq.core.cli validate-config --config $(CONFIG)
+check: test config
+	$(PYTHON) -m compileall -q src tests
+health:
+	$(PYTHON) -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000
