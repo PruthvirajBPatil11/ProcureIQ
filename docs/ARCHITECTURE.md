@@ -23,7 +23,9 @@ with separate decision/outcome boundaries and verified accounting reports. Phase
 Phase 4 implements offline probabilistic forecasts, validation-based model selection, separate
 interval calibration and model artifact integrity validation. Phase 5 implements point-in-time,
 minimum-lot risk-adjusted opportunity ranking with reason-coded screening gates, independent
-snapshot rankings and artifact verification. Optimization and production integration remain future.
+snapshot rankings and artifact verification. Phase 6 implements verified single-cutoff scenario
+MILP with shared capital and CVaR limits, price ceilings, independent budget sweeps and
+exact accounting. Rolling holdings, playbook and production integration remain future.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
@@ -33,7 +35,7 @@ API currently exposes liveness only.
 | Features | Reserved package | Point-in-time functions | Shared feature store |
 | ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
 | Opportunity ranking | Reserved package | Cutoff-safe Decimal scoring | Versioned contract feed and monitored review |
-| Optimization | Allocator port | HiGHS scenario MILP | Scaled solver and async workers |
+| Optimization | Allocator port | SciPy/HiGHS scenario MILP (Phase 6) | Scaled solver and async workers |
 | Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
 | UI | Reserved package | Dashboard | Next.js enterprise workspace |
 | Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |

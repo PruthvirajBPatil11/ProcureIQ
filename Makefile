@@ -38,3 +38,10 @@ forecasts:
 .PHONY: opportunities
 opportunities:
 	$(PYTHON) -m procure_iq.core.cli rank-opportunities --config $(CONFIG)
+
+.PHONY: portfolio sweep
+portfolio:
+	$(PYTHON) -m procure_iq.core.cli optimize-portfolio --config $(CONFIG)
+
+sweep:
+	$(PYTHON) -m procure_iq.core.cli budget-sweep --config $(CONFIG)

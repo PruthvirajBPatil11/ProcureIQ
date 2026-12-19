@@ -2,9 +2,10 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 5 — opportunity ranking.** Includes all earlier phases, verified probabilistic
-forecasts and cutoff-safe, minimum-lot economic screening with reason-coded decisions.
-No optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
+**Status: Phase 6 — risk-constrained portfolio optimization.** Includes all earlier phases,
+verified forecasts, ranked opportunities, single-cutoff integer allocations, budget sweeps and
+static modeled CVaR limits. Live stop-loss enforcement, detailed playbook and serving are pending.
+External benchmark files are not bundled.
 
 ## Quick start
 Requires Python 3.12 and, for Make targets, GNU Make. The default synthetic demo works without external files.
@@ -142,3 +143,29 @@ ranking for evaluation. Expect 126 automated tests and all 44,226 test rows scre
 world. A qualified row is suitable for simulated review, not a purchase. No portfolio allocation.
 All output data is git-ignored; measured evidence, configs and code are tracked.
 See [Phase 5](docs/PHASE_05.md) and [opportunity contract](docs/OPPORTUNITY_SPEC.md).
+
+
+## Phase 6 — Portfolio optimization
+
+Keep the generated Phase 5 ranking and earlier artifacts. The optimizer re-screens all raw
+paired observations at one verified cutoff for the requested budget and risk profile.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq optimize-portfolio
+procure-iq verify-plan data/processed/plans/plan-v1
+procure-iq plan-preview data/processed/plans/plan-v1
+procure-iq evaluate-plan
+procure-iq budget-sweep
+procure-iq verify-plan data/processed/plans/sweep-v1
+procure-iq budget-sweep --budget 10000 --out data/processed/plans/sweep-low-v1
+procure-iq verify-plan data/processed/plans/sweep-low-v1
+Get-Content data/processed/plans/sweep-low-v1/budget_summary.csv
+procure-iq optimize-portfolio --risk-profile configs/risk_profiles/conservative.yaml --out data/processed/plans/plan-conservative-v1
+```
+For mixed hotel/flight example: `procure-iq plan-preview data/processed/plans/sweep-low-v1 --budget 5000`.
+Select another cutoff with --as-of YYYY-MM-DD. Output paths must not exist. Use smaller budget
+sweep to see capital constraints; the default $250k–$3m sweep is flat for the first snapshot
+because size/position limits bind. Zero modeled CVaR is not a loss guarantee. All outputs are
+synthetic; real data validation and live controls remain required.
+See [Phase 6](docs/PHASE_06.md), [optimizer contract](docs/OPTIMIZER_SPEC.md).

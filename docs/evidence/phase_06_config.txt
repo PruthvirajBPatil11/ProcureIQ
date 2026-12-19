@@ -1,0 +1,9 @@
+{
+  "status": "valid",
+  "phase": 6,
+  "currency": "USD",
+  "budget": "1000000",
+  "stop_loss_target": "100000",
+  "config_hash": "8bfaf1d7acd52d76f35904c39bde68a05fbe3bbd4b0019c0927f3c02172ec2a9",
+  "note": "Configuration validated; optimizer runs offline on verified ranking snapshots; API not ready."
+}

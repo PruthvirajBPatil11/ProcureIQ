@@ -3,6 +3,7 @@
 import argparse
 from collections.abc import Sequence
 from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 import sys
@@ -91,6 +92,29 @@ def main(argv: Sequence[str] | None = None) -> int:
     evaluate_rank.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
     evaluate_rank.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
     evaluate_rank.add_argument("--out", type=Path, default=Path("data/processed/opportunities/evaluation-v1"))
+    for name, help_text, destination in (
+        ("optimize-portfolio", "allocate a single cutoff under budget and CVaR limits", "plan-v1"),
+        ("budget-sweep", "compare independent allocations at multiple budgets", "sweep-v1"),
+    ):
+        plan = commands.add_parser(name, help=help_text)
+        plan.add_argument("--config", default="configs/default.yaml")
+        plan.add_argument("--settings", default="configs/optimizer.yaml")
+        plan.add_argument("--screening", default="configs/opportunity.yaml")
+        plan.add_argument("--economics", default="configs/backtest.yaml")
+        plan.add_argument("--risk-profile", type=Path)
+        plan.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+        plan.add_argument("--as-of", type=date.fromisoformat)
+        plan.add_argument("--budget", type=Decimal)
+        plan.add_argument("--out", type=Path, default=Path(f"data/processed/plans/{destination}"))
+    verify_plan = commands.add_parser("verify-plan", help="reconcile portfolio accounting and artifact hashes")
+    verify_plan.add_argument("output", type=Path)
+    plan_preview = commands.add_parser("plan-preview", help="show a recorded portfolio")
+    plan_preview.add_argument("output", type=Path)
+    plan_preview.add_argument("--budget", type=Decimal)
+    eval_plan = commands.add_parser("evaluate-plan", help="audit locked plan using synthetic future proxies")
+    eval_plan.add_argument("--plan", type=Path, default=Path("data/processed/plans/plan-v1"))
+    eval_plan.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    eval_plan.add_argument("--out", type=Path, default=Path("data/processed/plans/evaluation-v1.json"))
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -100,7 +124,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "currency": config.budget.currency, "budget": str(config.budget.amount),
                 "stop_loss_target": str(config.stop_loss_amount),
                 "config_hash": config.fingerprint,
-                "note": "Configuration validated; artifact training is offline; optimizer is not implemented yet.",
+                "note": "Configuration validated; optimizer runs offline on verified ranking snapshots; API not ready.",
             })
         elif args.command == "generate-world":
             from procure_iq.data.simulator.settings import load_simulator_settings
@@ -254,6 +278,40 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.opportunity.evaluation import evaluate_ranking
 
             emit(evaluate_ranking(args.ranking,args.features,args.out))
+        elif args.command in ("optimize-portfolio", "budget-sweep"):
+            from procure_iq.opportunity.settings import load_opportunity_settings
+            from procure_iq.optimize.budget_sweep import with_budget
+            from procure_iq.optimize.settings import load_optimizer_settings
+            from procure_iq.pipelines.plan import run_plan, preview_plan
+            from procure_iq.simulate.settings import load_backtest_settings
+
+            config = load_config(args.config, args.risk_profile)
+            if args.budget is not None:
+                config = with_budget(config, args.budget)
+            manifest = run_plan(
+                args.ranking, args.out, config, load_opportunity_settings(args.screening),
+                load_backtest_settings(args.economics), load_optimizer_settings(args.settings),
+                as_of=args.as_of, budget_sweep=args.command == "budget-sweep",
+                progress=lambda msg: print(msg, file=sys.stderr, flush=True),
+            )
+            plan = preview_plan(args.out)
+            emit({k: manifest[k] for k in (
+                "status", "plan_id", "ranking_id", "observed_at", "snapshot_rows", "scenario_count",
+                "plan_count", "live_stop_loss_enforced",
+            )} | {"path": str(args.out), "budget": plan["budget"], "solver_status": plan["solver_status"],
+                 "portfolio": plan["portfolio"], "greedy": plan["greedy"]})
+        elif args.command == "verify-plan":
+            from procure_iq.pipelines.plan import verify_plan
+
+            emit(verify_plan(args.output))
+        elif args.command == "plan-preview":
+            from procure_iq.pipelines.plan import preview_plan
+
+            emit(preview_plan(args.output, args.budget))
+        elif args.command == "evaluate-plan":
+            from procure_iq.optimize.evaluation import evaluate_plan
+
+            emit(evaluate_plan(args.plan, args.features, args.out))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 
@@ -261,7 +319,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.dataset, since=args.since, until=args.until, limit=args.limit,
             ):
                 print(json.dumps(row))
-    except (OSError, ValueError, KeyError, yaml.YAMLError) as exc:
+    except (OSError, ValueError, KeyError, InvalidOperation, yaml.YAMLError) as exc:
         print(f"Command rejected: {exc}", file=sys.stderr)
         return 2
     return 0

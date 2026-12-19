@@ -10,7 +10,8 @@ This living record feeds the final PDF. Do not upgrade a claim without linked ev
 | 3 | PHASE_03.md, FEATURE_SPEC.md, ADR 0005, evidence/phase_03_* | Cutoff-safe features, physically separate targets, purged splits and feature provenance |
 | 4 | PHASE_04.md, FORECAST_SPEC.md, MODEL_CHOICES.md, ADR 0006, evidence/phase_04_* | Reproducible trained models, held-out evaluation, interval calibration and artifact integrity |
 | 5 | PHASE_05.md, OPPORTUNITY_SPEC.md, ADR 0007, evidence/phase_05_* | Explainable economic screening, reproducible case-level outcome evaluation, ranked input integrity |
-| 6–14 | Pending | Pending |
+| 6 | PHASE_06.md, OPTIMIZER_SPEC.md, ADR 0008, evidence/phase_06_* | Sparse integer optimization, bounded solve + feasible fallback, modeled risk constraint, exact accounting, budget sensitivity and independent proxy evaluation |
+| 7–14 | Pending | Pending |
 
 Final report sections: executive summary; problem analysis; solution and architecture; technologies
 and alternatives; data engineering; ML experiments; mathematical optimization; risk management;
@@ -81,3 +82,15 @@ See PHASE_05.md, OPPORTUNITY_SPEC.md, ADR 0007 and evidence/phase_05_* for measu
 counts, configurable gates, synthetic independent minimum-lot evaluation and verification.
 No allocations executed, no portfolio CVaR or stop-loss enforcement. This evidence supports
 the identify-opportunities stage of the brief; the optimize-investment stage remains Phase 6.
+
+## Phase 6 local evidence
+630 ranked candidate rows on the first test cutoff; 282 minimum-lot qualified candidates and
+1,965 eligible sizes. Default balanced $1m portfolio: 10 flights, 260 units, $22,373 committed,
+$19,261.344 mean modeled incremental contribution, $12,329.14 lowest regime profit, CVaR zero.
+Greedy 100 units, $8,675.90 committed, $8,137.96 expected contribution. After locking both
+plans, proxy labels resulted in $18,346.50 vs $8,039.50 respectively. Default 7-budget sweep flat;
+small-base sweep changes sizes/mix and saturates by $30k. Conservative stop-loss target $50k
+vs $100k, same allocation here. All numbers synthetic single-cutoff, not rolling or actual trades.
+Exact verifier, supplier/route/city constraints, price ceilings, brute-force solver comparison and
+binding-risk golden test; see PHASE_06.md for commands. Static modeled CVaR enforced; operational
+stop-loss, authentication and deployment pending.

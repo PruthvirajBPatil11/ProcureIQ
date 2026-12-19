@@ -1,0 +1,8 @@
+budget,currency,risk_profile,positions,capital_used,unspent_capital,expected_incremental_profit,worst_regime_profit,modeled_cvar_loss,stop_loss_target,objective,greedy_expected_incremental_profit,greedy_objective,marginal_expected_profit_per_budget_dollar,solver_status
+250000.00,USD,balanced,10,22373.00,227627.00,19261.344,12329.14,0,25000.00,19261.344,8137.96,8137.96,,solver_gap_target_met
+500000.00,USD,balanced,10,22373.00,477627.00,19261.344,12329.14,0,50000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met
+750000.00,USD,balanced,10,22373.00,727627.00,19261.344,12329.14,0,75000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met
+1000000.00,USD,balanced,10,22373.00,977627.00,19261.344,12329.14,0,100000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met
+1500000.00,USD,balanced,10,22373.00,1477627.00,19261.344,12329.14,0,150000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met
+2000000.00,USD,balanced,10,22373.00,1977627.00,19261.344,12329.14,0,200000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met
+3000000.00,USD,balanced,10,22373.00,2977627.00,19261.344,12329.14,0,300000.00,19261.344,8137.96,8137.96,0.0,solver_gap_target_met

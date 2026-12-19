@@ -1,0 +1,119 @@
+{
+  "status": "completed",
+  "plan_id": "043b0471946209c4b1bbe7ee4509aa81f94ba83b60472a9060596f8a79e5428c",
+  "ranking_id": "ae525b8308a6c63fab335e3fd6b526d58a8158c873ccec18e440de21b0ffed51",
+  "observed_at": "2026-09-20T00:00:00+00:00",
+  "snapshot_rows": 630,
+  "scenario_count": 2000,
+  "plan_count": 1,
+  "live_stop_loss_enforced": false,
+  "path": "data/processed/plans/plan-conservative-v1",
+  "budget": "1000000",
+  "solver_status": "solver_gap_target_met",
+  "portfolio": {
+    "capital_by_type": {
+      "flight": "22373.00",
+      "hotel": "0"
+    },
+    "capital_used": "22373.00",
+    "expected_incremental_profit": "19261.344",
+    "exposures": {
+      "city:Bengaluru": "8949.20",
+      "city:Delhi": "8949.20",
+      "city:Mumbai": "4474.60",
+      "route:Bengaluru-Delhi": "4474.60",
+      "route:Chennai-Mumbai": "2237.30",
+      "route:Delhi-Bengaluru": "2237.30",
+      "route:Delhi-Mumbai": "2237.30",
+      "route:Kochi-Bengaluru": "2237.30",
+      "route:Kolkata-Delhi": "2237.30",
+      "route:Mumbai-Bengaluru": "2237.30",
+      "route:Mumbai-Delhi": "2237.30",
+      "route:Pune-Bengaluru": "2237.30",
+      "supplier:synthetic-airline-00": "4474.60",
+      "supplier:synthetic-airline-01": "2237.30",
+      "supplier:synthetic-airline-02": "2237.30",
+      "supplier:synthetic-airline-03": "2237.30",
+      "supplier:synthetic-airline-05": "2237.30",
+      "supplier:synthetic-airline-07": "2237.30",
+      "supplier:synthetic-airline-08": "2237.30",
+      "supplier:synthetic-airline-09": "2237.30",
+      "supplier:synthetic-airline-11": "2237.30"
+    },
+    "modeled_cvar_loss": "0",
+    "objective": "19261.344",
+    "positions": 10,
+    "regime_profits": {
+      "d0_p0": "12329.14",
+      "d0_p1": "14025.52",
+      "d0_p2": "14779.34",
+      "d1_p0": "18826.86",
+      "d1_p1": "20841.60",
+      "d1_p2": "21735.48",
+      "d2_p0": "18826.86",
+      "d2_p1": "20841.60",
+      "d2_p2": "21735.48"
+    },
+    "stop_loss": {
+      "headroom": "50000",
+      "live_stop_loss_enforced": false,
+      "modeled_cvar": "0",
+      "target": "50000",
+      "within_modeled_limit": true
+    },
+    "units": 260,
+    "unspent_capital": "977627.00",
+    "worst_regime_profit": "12329.14"
+  },
+  "greedy": {
+    "capital_by_type": {
+      "flight": "8675.90",
+      "hotel": "0"
+    },
+    "capital_used": "8675.90",
+    "expected_incremental_profit": "8137.96",
+    "exposures": {
+      "city:Bengaluru": "2581.50",
+      "city:Delhi": "4373.40",
+      "city:Mumbai": "1721.00",
+      "route:Bengaluru-Delhi": "860.50",
+      "route:Delhi-Mumbai": "860.50",
+      "route:Goa-Mumbai": "860.50",
+      "route:Kochi-Bengaluru": "1721.00",
+      "route:Kolkata-Delhi": "1791.90",
+      "route:Mumbai-Bengaluru": "860.50",
+      "route:Mumbai-Delhi": "1721.00",
+      "supplier:synthetic-airline-00": "860.50",
+      "supplier:synthetic-airline-02": "1721.00",
+      "supplier:synthetic-airline-03": "860.50",
+      "supplier:synthetic-airline-05": "860.50",
+      "supplier:synthetic-airline-08": "1791.90",
+      "supplier:synthetic-airline-10": "860.50",
+      "supplier:synthetic-airline-11": "1721.00"
+    },
+    "modeled_cvar_loss": "0",
+    "objective": "8137.96",
+    "positions": 10,
+    "regime_profits": {
+      "d0_p0": "7320.50",
+      "d0_p1": "8266.80",
+      "d0_p2": "8568.90",
+      "d1_p0": "7320.50",
+      "d1_p1": "8266.80",
+      "d1_p2": "8568.90",
+      "d2_p0": "7320.50",
+      "d2_p1": "8266.80",
+      "d2_p2": "8568.90"
+    },
+    "stop_loss": {
+      "headroom": "50000",
+      "live_stop_loss_enforced": false,
+      "modeled_cvar": "0",
+      "target": "50000",
+      "within_modeled_limit": true
+    },
+    "units": 100,
+    "unspent_capital": "991324.10",
+    "worst_regime_profit": "7320.50"
+  }
+}

@@ -16,3 +16,9 @@ Phase 5 locks the ranking before joining test labels for isolated minimum-lot ou
 Compare qualified vs feasible rejected and top-1 paired snapshots vs fixed current-quote margin
 and median-forecast ROI heuristics on the same cutoffs. Do not add profits across repeated product
 dates/lead times or claim portfolio performance. See PHASE_05.md and phase_05_evaluation.json.
+
+Phase 6 compares a locked single-cutoff MILP allocation vs constrained standalone ROI greedy.
+See PHASE_06.md, OPTIMIZER_SPEC.md, evidence/phase_06_* for exact reported expected and proxy
+outcome metrics, shared constraints, budget saturation and a smaller capital sweep. Unit tests
+compare against exhaustive enumeration and exercise binding CVaR; default synthetic snapshot
+has zero modeled loss in all nine regimes. No rolling backtest or actual capital claim.

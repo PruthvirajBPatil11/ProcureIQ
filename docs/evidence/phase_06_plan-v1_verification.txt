@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "plan_id": "8a277e278842390f683f90caf1675446b116ae5779048d4ac537fca6fcc471ba",
+  "files": 3,
+  "plan_count": 1,
+  "snapshot_rows": 630,
+  "deep_verified": true,
+  "optimality_rechecked": false
+}

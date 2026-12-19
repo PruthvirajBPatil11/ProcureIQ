@@ -139,3 +139,55 @@ class RankingPipelineTests(unittest.TestCase):
         self.assertEqual(result["top_rank_per_qualified_snapshot"]["rows"],
                          result["median_forecast_roi_top_per_same_snapshot"]["rows"])
         self.assertEqual(verify_ranking(self.out),verified)
+
+    def test_plan_from_verified_ranking_and_tamper_detection(self):
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.plan import run_plan, verify_plan, preview_plan
+        settings = load_optimizer_settings(ROOT/"configs/optimizer.yaml")
+        output = self.root/"plan"
+        report = run_plan(self.out,output,self.config,self.settings,self.economics,settings)
+        self.assertEqual(report["ranking_id"],self.manifest["ranking_id"])
+        self.assertEqual(verify_plan(output)["plan_count"],1)
+        plan = preview_plan(output)
+        self.assertTrue(plan["portfolio"]["stop_loss"]["within_modeled_limit"])
+        self.assertFalse(plan["portfolio"]["stop_loss"]["live_stop_loss_enforced"])
+        from procure_iq.optimize.evaluation import evaluate_plan
+        outcome = evaluate_plan(output,self.features,self.root/"plan-evaluation.json")
+        self.assertEqual(outcome["plan_id"],report["plan_id"])
+        self.assertEqual(len(outcome["alternatives"]),1)
+        self.assertEqual(verify_plan(output)["plan_id"],report["plan_id"])
+        with self.assertRaises(FileExistsError):
+            run_plan(self.out,output,self.config,self.settings,self.economics,settings)
+        with (output/"plans.json").open("ab") as handle:
+            handle.write(b"tampered")
+        with self.assertRaisesRegex(ValueError,"integrity mismatch"):
+            verify_plan(output)
+
+    def test_plan_sweep_no_future_labels_or_pickle(self):
+        from decimal import Decimal
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.plan import run_plan, verify_plan, preview_plan
+        settings = load_optimizer_settings(ROOT/"configs/optimizer.yaml").model_copy(
+            update={"budget_multipliers":(Decimal(".25"),Decimal(1),Decimal(3))}
+        )
+        seen = []
+        def checked(path):
+            seen.append(path.name)
+            self.assertEqual(path.name,"opportunities.csv.gz")
+            return read_rows(path)
+        output = self.root/"sweep"
+        with patch("procure_iq.pipelines.plan.read_rows",side_effect=checked), (
+            patch("joblib.load",side_effect=AssertionError("no pickle load"))
+        ):
+            result = run_plan(self.out,output,self.config,self.settings,self.economics,settings,
+                              budget_sweep=True)
+        self.assertEqual(seen,["opportunities.csv.gz"])
+        self.assertEqual(result["plan_count"],3)
+        self.assertEqual(verify_plan(output)["files"],3)
+        self.assertEqual(Decimal(preview_plan(output,Decimal(250000))["budget"]),Decimal(250000))
+
+    def test_plan_unknown_cutoff_rejected(self):
+        from datetime import date
+        from procure_iq.pipelines.plan import load_snapshot
+        with self.assertRaisesRegex(ValueError,"no verified ranking snapshot"):
+            load_snapshot(self.out,date(1900,1,1),"USD")
