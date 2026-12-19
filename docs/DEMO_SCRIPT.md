@@ -20,3 +20,13 @@ quantity, observed cost, standalone ceiling, modeled sale quote, buy-by and exit
 Open the $5k mixed playbook from sweep-low-v1 for a hotel example. Show why unconfirmed
 hotel requests are separate from selected pre-buy inventory. Finish with the source IDs
 and JSON/CSV verification result. All dates are historical and triggers are not live.
+
+Phase 8: live-replay, verify-replay, open daily.csv and trades.csv. Show current cost-based
+book equity = available cash + committed capital; terminal holdings zero. Explain why default
+position cap results in only three acquisition dates despite 87 decision cutoffs.
+Use the same $5k budget in normal and stress configurations. Show the first stress_started
+and stop_loss_freeze journal events, compare day-before and day-of, prove all subsequent buys
+are zero, let outstanding pre-buy contracts settle, and show the realized loss exceeding the
+target. Explain that a freeze protects against *new* commitments and does not guarantee an
+actual maximum loss. Show position review alerts and observation age; no early release terms.
+Verify each artifact and decision reconstruction before displaying the evidence.

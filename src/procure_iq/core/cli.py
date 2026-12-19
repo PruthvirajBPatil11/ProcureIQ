@@ -123,6 +123,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     verify_pb = commands.add_parser("verify-playbook", help="verify playbook files and reconcile against the original source plan")
     verify_pb.add_argument("output", type=Path)
     verify_pb.add_argument("--plan", type=Path, default=Path("data/processed/plans/plan-v1"))
+    live = commands.add_parser("live-replay", help="simulate a chronologically rolling inventory book")
+    live.add_argument("--config", default="configs/default.yaml")
+    live.add_argument("--risk-profile", type=Path)
+    live.add_argument("--budget", type=Decimal)
+    live.add_argument("--settings", default="configs/replay.yaml")
+    live.add_argument("--optimizer", default="configs/optimizer.yaml")
+    live.add_argument("--screening", default="configs/opportunity.yaml")
+    live.add_argument("--economics", default="configs/backtest.yaml")
+    live.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    live.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    live.add_argument("--start", type=date.fromisoformat)
+    live.add_argument("--days", type=int, help="limit decision days; still settle all selected inventory")
+    live.add_argument("--policy", choices=("milp", "greedy", "no_prebuy"), default="milp")
+    live.add_argument("--out", type=Path, default=Path("data/processed/replays/replay-v1"))
+    check_live = commands.add_parser("verify-replay", help="verify replay hashes and reconstruct the decision ledger")
+    check_live.add_argument("output", type=Path)
+    check_live.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    check_live.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -132,7 +150,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "currency": config.budget.currency, "budget": str(config.budget.amount),
                 "stop_loss_target": str(config.stop_loss_amount),
                 "config_hash": config.fingerprint,
-                "note": "Configuration validated; optimizer and playbook run offline on verified artifacts; API not ready.",
+                "note": "Configuration validated; optimizer, playbook and historical replay run offline on verified artifacts; API not ready.",
             })
         elif args.command == "generate-world":
             from procure_iq.data.simulator.settings import load_simulator_settings
@@ -333,6 +351,30 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.playbook.storage import verify_playbook
 
             emit(verify_playbook(args.output,args.plan))
+        elif args.command == "live-replay":
+            from procure_iq.opportunity.settings import load_opportunity_settings
+            from procure_iq.optimize.budget_sweep import with_budget
+            from procure_iq.optimize.settings import load_optimizer_settings
+            from procure_iq.pipelines.replay import run_live_replay
+            from procure_iq.simulate.replay_settings import load_replay_settings
+            from procure_iq.simulate.settings import load_backtest_settings
+
+            config = load_config(args.config, args.risk_profile)
+            if args.budget is not None:
+                config = with_budget(config, args.budget)
+            manifest = run_live_replay(
+                args.ranking, args.features, args.out, config,
+                load_opportunity_settings(args.screening), load_backtest_settings(args.economics),
+                load_optimizer_settings(args.optimizer), load_replay_settings(args.settings),
+                start=args.start, days=args.days, policy=args.policy,
+                progress=lambda message: print(message, file=sys.stderr, flush=True),
+            )
+            emit({"status":manifest["status"], "replay_id":manifest["replay_id"],
+                  "path":str(args.out), **manifest["summary"]})
+        elif args.command == "verify-replay":
+            from procure_iq.pipelines.replay import verify_replay
+
+            emit(verify_replay(args.output, args.ranking, args.features))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

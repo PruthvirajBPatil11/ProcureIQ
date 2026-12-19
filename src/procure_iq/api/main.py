@@ -1,5 +1,5 @@
 
-"""Phase 7 bootstrap API; no procurement endpoints are exposed yet."""
+"""Phase 8 bootstrap API; no procurement endpoints are exposed yet."""
 
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -25,6 +25,6 @@ def health() -> HealthResponse:
         status="ok",
         service="procure-iq",
         version=__version__,
-        phase=7,
+        phase=8,
         planner_available=False,
     )

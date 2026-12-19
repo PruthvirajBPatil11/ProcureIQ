@@ -1,0 +1,7 @@
+row_id,product_id,product_type,city,supplier,route,acquired_on,service_date,units,sold_units,unsold_units,capital,unit_cost,financed_unit_cost,sale_price,sale_revenue,salvage_revenue,financing_cost,foregone_commission,cash_profit,incremental_profit,forecast_incremental_profit_at_purchase,stress_applied
+f-08-07:2026-10-20:30,f-08-07,flight,Delhi,synthetic-airline-08,Kolkata-Delhi,2026-09-20,2026-10-20,12,1,11,1117.68,92.38,93.14,100.81,100.81,0.00,9.12,10.08,-1016.87,-1026.95,1065.576,True
+f-03-13:2026-11-04:45,f-03-13,flight,Mumbai,synthetic-airline-03,Delhi-Mumbai,2026-09-20,2026-11-04,10,2,8,860.50,85.00,86.05,91.13,182.26,0.00,10.50,18.22,-678.24,-696.46,808.28,True
+f-05-13:2026-11-04:45,f-05-13,flight,Bengaluru,synthetic-airline-05,Mumbai-Bengaluru,2026-09-20,2026-11-04,10,2,8,860.50,85.00,86.05,89.82,179.64,0.00,10.50,17.96,-680.86,-698.82,802.36,True
+f-10-07:2026-11-04:45,f-10-07,flight,Mumbai,synthetic-airline-10,Goa-Mumbai,2026-09-20,2026-11-04,10,1,9,860.50,85.00,86.05,91.61,91.61,0.00,10.50,9.16,-768.89,-778.05,809.68,True
+f-11-07:2026-11-04:45,f-11-07,flight,Bengaluru,synthetic-airline-11,Kochi-Bengaluru,2026-09-20,2026-11-04,10,2,8,860.50,85.00,86.05,93.15,186.30,0.00,10.50,18.64,-674.20,-692.84,806.04,True
+h-14-00-00:2026-11-04:45,h-14-00-00,hotel,Bhubaneswar,synthetic-hotel-14-00,,2026-09-20,2026-11-04,10,0,10,431.30,42.60,43.13,38.10,0.00,0.00,5.30,0.00,-431.30,-431.30,325.456,True

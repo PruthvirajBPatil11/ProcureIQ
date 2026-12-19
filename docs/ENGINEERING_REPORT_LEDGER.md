@@ -107,3 +107,14 @@ quantities and modeled economics are preserved, without solver execution. Defaul
 conservative $1m: 10 flights and reduced modeled risk cap. All three source reconciliations
 and file checks passed. 172 local automated test methods passed. Review policy is illustrative,
 not supplier terms. No real executions, approval or active stop-loss monitoring.
+
+## Phase 8 local evidence
+See PHASE_08.md, REPLAY_SPEC.md, ADR 0010 and evidence/phase_08_*. Rolling portfolio
+ledger over 90 days (87 decision cutoffs, 3 run-off days), including matured-only label
+release, fixed-holdings integer optimization, risk monitoring and simulated freeze.
+Default $1m: 30 purchases, 609/571 bought/sold, $22,373 peak commitment and $42,996.48
+incremental contribution. Small $5k MILP: $11,382.51 vs $10,370.96 greedy.
+Severe $5k stress: 6 purchases before 2026-09-21 freeze; mark CVaR $4,423.112 vs
+$500 limit; no further buys; runoff realized incremental loss $4,324.42. This shows
+control activation but not a maximum-loss guarantee. No real orders, labels are proxies.
+188 local test methods passed. Four independently verified decision journals.

@@ -2,9 +2,10 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 7 — verified procurement playbook.** Includes all earlier phases,
-verified forecasts, ranked opportunities, integer allocation, budget sweeps, static modeled
-CVaR limits and approval-only JSON/CSV/PDF exports. Live replay, enforcement and serving are pending.
+**Status: Phase 8 — rolling synthetic portfolio replay.** Includes all earlier phases,
+verified forecasts, risk-aware allocation, approval-only playbooks, chronological holdings,
+revolving cash accounting, modeled risk monitoring and a simulated stop-loss freeze.
+Real supplier connectivity, approval and API serving remain pending.
 External benchmark files are not bundled.
 
 ## Quick start
@@ -191,3 +192,30 @@ plan directory. Output directories must not exist; use a different --out for ano
 The JSON is the canonical machine-readable draft; CSV summarizes positions and PDF is for
 human review. Timing and review triggers are illustrative policy, not negotiated terms.
 No purchase is authorized. See [Phase 7](docs/PHASE_07.md) and [playbook contract](docs/PLAYBOOK_SPEC.md).
+
+## Phase 8 — Rolling portfolio replay (historical simulation)
+
+Keep the earlier full ranking and features. No retraining or rebuilding is necessary.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq live-replay
+procure-iq verify-replay data/processed/replays/replay-v1
+Get-Content data/processed/replays/replay-v1/summary.json
+```
+Compare a capital-constrained normal run and a deliberately stressed run at the same budget:
+```powershell
+procure-iq live-replay --budget 5000 --out data/processed/replays/normal-small-v1
+procure-iq verify-replay data/processed/replays/normal-small-v1
+procure-iq live-replay --budget 5000 --settings configs/replay_stress.yaml --out data/processed/replays/stress-v1
+procure-iq verify-replay data/processed/replays/stress-v1
+Get-Content data/processed/replays/stress-v1/summary.json
+Select-String -Path data/processed/replays/stress-v1/events.jsonl -Pattern "stop_loss_freeze"
+```
+Optional: `procure-iq live-replay --policy greedy --budget 5000 --out data/processed/replays/greedy-small-v1`.
+Use `--days 7` for fewer decision days; subsequent forecast checkpoints still update held positions
+during run-off, and all purchases are settled. `--start` accepts a verified cutoff date.
+Each output destination must be new. Stress date in the example targets the default world.
+Artifacts: daily.csv, trades.csv, events.jsonl, decisions.json, summary.json and replay_manifest.json.
+A freeze prevents new commitments, not losses on already-held non-releasable inventory.
+See [Phase 8](docs/PHASE_08.md) and [replay contract](docs/REPLAY_SPEC.md).

@@ -1,0 +1,33 @@
+{
+  "budget": "5000",
+  "cash_profit": "14151.58",
+  "currency": "USD",
+  "days": 90,
+  "end": "2026-12-18",
+  "ending_cash": "19151.58",
+  "execution_authorized": false,
+  "freeze_day": null,
+  "frozen_days": 0,
+  "incremental_profit": "11382.51",
+  "last_decision_cutoff": "2026-12-15",
+  "max_drawdown": "0",
+  "max_projected_cvar": "0",
+  "no_prebuy_incremental_reference": "0",
+  "peak_committed_capital": "4991.95",
+  "policy": "milp",
+  "position_reviews": {},
+  "purchases": 15,
+  "sell_through": "0.9817073170731707317073170732",
+  "simulated_stop_loss_enforced": true,
+  "solver_status_counts": {
+    "milp_gap_target_met": 76,
+    "monitor_only": 3,
+    "no_options": 11
+  },
+  "start": "2026-09-20",
+  "stop_loss_target": "500",
+  "terminal_open_positions": 0,
+  "units_purchased": 164,
+  "units_sold": 161,
+  "units_unsold": 3
+}

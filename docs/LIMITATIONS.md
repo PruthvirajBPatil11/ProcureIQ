@@ -1,4 +1,4 @@
-# Limitations after Phase 7
+# Limitations after Phase 8
 Default world and labels are synthetic only; actual benchmark files and TBO schema/data pending.
 Feature inputs use synthetic event multipliers and noisy search counts; no source confidence
 probability, true latent demand, external live weather, FX or production features. Targets are
@@ -13,8 +13,7 @@ within individual cutoffs, not shared-budget allocations. Terms are static synth
 Independent outcome evaluation is a correlated minimum-lot counterfactual, not commercial returns.
 Phase 6 implements an offline single-cutoff scenario MILP, modeled CVaR cap, quantity selection,
 budget sweep and standalone price ceilings. Uses nine common market regimes with illustrative
-weights, no calibrated joint scenario dependence. No rolling holdings, live stop-loss,
-authenticated API, full UI or production deployment. Single-cutoff proxy outcomes are not trades;
+weights, no calibrated joint scenario dependence. Phase 6 alone has no rolling holdings or live stop-loss; no authenticated API, full UI or production deployment. Single-cutoff proxy outcomes are not trades;
 unused budget can be appropriate and risk profiles need not change a result when the constraint is slack.
 Phase 2 economics remain simplified single-seed counterfactuals. Docker and hosted CI unverified
 locally. Do not use these results for real capital decisions.
@@ -28,3 +27,22 @@ are unpriced and not verified or additive. Scenario sell-through and loss weight
 calibrated probabilities. SHA-256 provides integrity checks relative to the manifest, not a
 signature or authentication. JSON and CSV are deep-reconciled, PDF checked by hash and
 basic format, not independently semantically attested. No trading, orders or production approval.
+
+Phase 8 implements historical daily replay, not a live supplier connection or a transactional
+broker. Forecast checkpoints can be stale; age is explicitly logged, and future weighted
+quotes approximate all held-inventory sales. Outcomes are censored market demand proxies,
+not additional demand created by acquisition and not actual booking or cancellation receipts.
+The shared capital book is a simplified virtual ledger: financing is prepaid/reserved,
+settlement at service UTC midnight releases cost and credits sale/salvage proceeds;
+commission forgone is a separate opportunity cost. Rolling capital and concentration caps
+remain relative to original budget; profits can replenish cash but do not raise the caps.
+A simulated stop-loss freeze is irrevocable within each run and blocks new commitments only.
+Mark CVaR uses fixed illustrative common regimes with realized net incremental profit offset.
+It may rise after purchase; losses can exceed the cap, especially under the non-releasable
+pre-buy contract. No early liquidation is invented. Sales checkpoint reviews use observed
+net market bookings as an indicative proxy, not sales from the held inventory. Stress
+multipliers are an illustrative overlay after a declared onset on modeled demand/price
+and service-date settlement proxies, not a regenerated market or causal event model.
+Replay verification reconciles the saved decision journal without rerunning the solver;
+does not prove global optimality or external provenance. No orders, real time feed, real
+PnL, real stop-loss guarantee, automated approval or deployment claimed.

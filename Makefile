@@ -49,3 +49,7 @@ sweep:
 .PHONY: playbook
 playbook:
 	$(PYTHON) -m procure_iq.core.cli generate-playbook
+
+.PHONY: live-replay
+live-replay:
+	$(PYTHON) -m procure_iq.core.cli live-replay --config $(CONFIG)

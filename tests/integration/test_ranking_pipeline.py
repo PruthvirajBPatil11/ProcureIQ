@@ -264,3 +264,58 @@ class RankingPipelineTests(unittest.TestCase):
         self.assertEqual(verify_playbook(output,plan_dir)["positions"],0)
         with self.assertRaisesRegex(ValueError,"exact requested budget"):
             build_document(plan_dir,policy,budget=Decimal(2))
+
+    def test_live_replay_source_and_semantic_verification(self):
+        from procure_iq.data.sources.priors import hash_file
+        from procure_iq.optimize.settings import load_optimizer_settings
+        from procure_iq.pipelines.replay import run_live_replay, verify_replay
+        from procure_iq.simulate.replay_settings import ReplaySettings
+
+        output = self.root/"replay"
+        opt = load_optimizer_settings(ROOT/"configs/optimizer.yaml")
+        run = run_live_replay(self.out,self.features,output,self.config,self.settings,
+                              self.economics,opt,ReplaySettings(),days=3)
+        self.assertEqual(run["ranking_id"],self.manifest["ranking_id"])
+        self.assertFalse(run["execution_authorized"])
+        with patch("procure_iq.simulate.replay.allocate",side_effect=AssertionError("no solver during verify")), (
+            patch("joblib.load",side_effect=AssertionError("no pickle load"))):
+            receipt = verify_replay(output,self.out,self.features)
+        self.assertEqual(receipt["files"],5)
+        self.assertTrue(receipt["semantic_reconciled"])
+        self.assertEqual(receipt["replay_id"],run["replay_id"])
+        with self.assertRaises(FileExistsError):
+            run_live_replay(self.out,self.features,output,self.config,self.settings,
+                            self.economics,opt,ReplaySettings(),days=3)
+        # Attack both file and manifest digest: independent ledger reconstruction still fails.
+        changed = self.root/"replay-rehashed"
+        shutil.copytree(output,changed)
+        path = changed/"summary.json"
+        summary = json.loads(path.read_text())
+        summary["incremental_profit"] = "99999999"
+        path.write_text(json.dumps(summary),encoding="utf-8")
+        mpath = changed/"replay_manifest.json"
+        manifest = json.loads(mpath.read_text())
+        manifest.pop("replay_id")
+        manifest["files"]["summary.json"]={"bytes":path.stat().st_size,"sha256":hash_file(path)}
+        manifest["replay_id"]=json_digest(manifest)
+        mpath.write_text(json.dumps(manifest),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"reconciliation"):
+            verify_replay(changed,self.out,self.features)
+        with (output/"events.jsonl").open("ab") as handle:
+            handle.write(b"tampered")
+        with self.assertRaisesRegex(ValueError,"integrity mismatch"):
+            verify_replay(output,self.out,self.features)
+
+    def test_live_replay_rejects_wrong_source_lineage(self):
+        from procure_iq.pipelines.replay import load_sources
+
+        bad = self.root/"replay-bad-features"
+        shutil.copytree(self.features,bad)
+        path = bad/"feature_manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest.pop("feature_set_id")
+        manifest["dataset_id"] = "a"*64
+        manifest["feature_set_id"] = json_digest(manifest)
+        path.write_text(json.dumps(manifest),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"lineage"):
+            load_sources(self.out,bad,"USD")

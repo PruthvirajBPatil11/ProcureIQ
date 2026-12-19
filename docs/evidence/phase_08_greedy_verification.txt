@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "replay_id": "1fdbe69ce900bd20c57509d8b9b473880af464ccc65c71cee0beaf92db16bdd5",
+  "files": 5,
+  "semantic_reconciled": true,
+  "solver_optimality_rechecked": false,
+  "days": 90,
+  "purchases": 16,
+  "freeze_day": null,
+  "execution_authorized": false
+}

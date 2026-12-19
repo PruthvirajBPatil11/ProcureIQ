@@ -14,3 +14,8 @@ forecasting, optimization and operational governance.
 - No inventory purchases will be executed by this prototype.
 - Real production pilot requires supplier agreements, security/privacy compliance, data access,
   risk governance, financial validation and human approvals.
+
+Phase 8 adds chronological simulated purchases, held exposures, mature-only settlements,
+risk refresh and a run-latched freeze for new commitments. It never places orders or
+assumes early release of prepaid inventory; real-time external event and supplier integration
+remain future stages.

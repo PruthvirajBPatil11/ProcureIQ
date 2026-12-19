@@ -27,18 +27,21 @@ snapshot rankings and artifact verification. Phase 6 implements verified single-
 MILP with shared capital and CVaR limits, price ceilings, independent budget sweeps and
 exact accounting. Phase 7 verifies the frozen plan, builds a typed procurement draft and publishes
 JSON, CSV, PDF and a manifest; verification reconciles JSON/CSV against that original plan.
-Rolling holdings, active triggers, approval workflow and production integration remain future.
+Phase 8 replays verified held-out snapshots with a fixed-holdings MILP, cash/settlement ledger,
+proposed position review alerts and latched simulated risk freeze. Maturity-only outcomes are
+separate from allocation inputs. Real inventory feeds, governed approval and production integration remain future.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
 |---|---|---|---|
 | Data | gzip CSV, typed observations, proposed mapping | Parquet/DuckDB | PostgreSQL and object storage |
-| Streaming | Offline SQLite-ordered replay preview | Python replay | Kafka/Flink if throughput warrants |
+| Streaming | Offline SQLite-ordered replay preview | Daily verified forecast replay and maturity feed (Phase 8) | Kafka/Flink if throughput warrants |
 | Features | Reserved package | Point-in-time functions | Shared feature store |
 | ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
 | Opportunity ranking | Reserved package | Cutoff-safe Decimal scoring | Versioned contract feed and monitored review |
 | Optimization | Allocator port | SciPy/HiGHS scenario MILP (Phase 6) | Scaled solver and async workers |
 | Playbook | Reserved package | Pydantic and ReportLab verified draft (Phase 7) | Governed approval and audited order workflow |
+| Portfolio state | Reserved | Rolling fixed holdings, virtual settlements and risk freeze | Transactional state and access-controlled orders |
 | Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
 | UI | Reserved package | Dashboard | Next.js enterprise workspace |
 | Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |

@@ -27,3 +27,11 @@ Phase 7 does not tune or evaluate a new predictive model. It checks faithful con
 three verified Phase 6 plans (balanced $1m, balanced $5k, conservative $1m), and tests
 negative/empty cases, date boundaries and semantic reconciliation including tamper rejection.
 See PHASE_07.md and evidence/phase_07_* for measured outputs. No live outcome evaluation.
+
+Phase 8 uses the held-out chronological ranking across 87 available decision cutoffs, with
+run-off through final label maturity. Every acquisition is unique per product/service-date;
+no summing repeated checkpoint counterfactuals. Compare realized incremental contribution
+against the zero no-prebuy reference; also compare distinct portfolio-policy runs at the same
+starting budget. Stress overlay is deliberate scenario analysis, not a fitted probability or
+actual trade performance. Review the worst drawdown, capital usage, freeze day and
+post-freeze purchase count as well as profit. See PHASE_08.md and evidence/phase_08_*.
