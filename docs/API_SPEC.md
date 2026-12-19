@@ -65,3 +65,12 @@ GET /api/v1/explanations/opportunity?row_id=... supplies threshold evidence,
 central-case sensitivity and optional persisted grouped-attribution data.
 Plan responses also include objective and constraint headroom.
 See EXPLAINABILITY_SPEC.md. API never deserializes model files.
+
+## Phase 12
+Required mode protects all non-probe endpoints via generated Basic role keys.
+Viewer: GET/HEAD except metrics; planner: GET/HEAD plus bounded simulation POST.
+Status adds access_mode, role and can_generate. /ready (200/503) checks planning
+dependencies and writable output; /health remains liveness. /metrics provides
+bounded route/status-class counters and duration sum/count (planner only).
+All application HTTP responses carry X-Request-ID and security headers.
+Local mode refuses nonloopback client addresses. No execution endpoint exists.

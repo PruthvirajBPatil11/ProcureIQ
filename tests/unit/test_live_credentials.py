@@ -108,6 +108,19 @@ class LauncherTests(unittest.TestCase):
         api.wait.assert_called_once_with(timeout=5)
         worker.terminate.assert_not_called()
 
+    def test_secured_launcher_sets_required_mode_only_on_api(self):
+        api, worker = Mock(), Mock()
+        api.poll.return_value = None
+        worker.poll.return_value = 2
+        with patch.dict(os.environ, {"PREDICTHQ_TOKEN": "mock-token"}):
+            with patch("procure_iq.agents.live_feed.launcher.subprocess.Popen", side_effect=[api, worker]) as spawn:
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    self.assertEqual(launch(["Bengaluru"], ["predicthq"], None, 60, 8000, SETTINGS, secure=True), 2)
+                api_env = spawn.call_args_list[0].kwargs["env"]
+                self.assertEqual(api_env["PROCURE_IQ_AUTH_MODE"],"required")
+                self.assertNotIn("PREDICTHQ_TOKEN",api_env)
+                self.assertEqual(spawn.call_args_list[1].kwargs,{})
+
     def test_interrupt_stops_both(self):
         api, worker = Mock(), Mock()
         api.poll.return_value = worker.poll.return_value = None

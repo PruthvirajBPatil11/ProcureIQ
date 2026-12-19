@@ -238,3 +238,28 @@ artifact retraining or data alteration. Windows pytest and real-browser layout
 QA, Docker/runtime and hosted CI pending. See PHASE_11.md, EXPLAINABILITY_SPEC.md,
 ADR 0013, and docs/evidence/phase_11_*. Attributions are local to a small chosen
 background; not global/causal features or true demand response to live events.
+
+## Phase 12 local evidence
+Production engineering builds on the existing decision-support boundary:
+no retraining, no changes to ranking or portfolio economics, and no real
+supplier buy authorization. Opt-in authenticated local pilot adds two
+generated key-based roles, fail-closed required mode, protected planner
+writes and metrics, stream body limits, origin checking, bounded
+single-process request quotas, redacted audit records, and separate liveness
+and readiness probes. Docker configuration removes root privilege,
+restricts port exposure and mounts data read-only; exact Linux runtime
+versions and CI verification gates are supplied.
+275 local unittest methods passed (16 more than Phase 11), including new
+secured actual plan creation and viewer denial; previous dashboard DOM
+logic smoke also passed with the viewer restrictions added. Real secured
+loopback Uvicorn test: 100 warm GET status requests, concurrency 4,
+100 HTTP 200, zero errors; p50 255.859 ms, p95 333.876 ms, 16.04 requests/s;
+cold readiness 4.281 s. Audit inspection of 109 records found no generated
+access keys. Verified SQLite backup independently reproduced 17 local
+batches and 112 stored observations (not the user's live PredictHQ count).
+These are local functional measurements, not production load or security
+certification. All 26 runtime pins matched the installed versions;
+pip check and YAML parsing passed. Docker engine, hosted CI, vulnerability
+scan, Prometheus scrape, Windows pytest and browser layout remain to be
+validated. Public/commercial deployment requires the explicit gates in
+OPERATIONS_RUNBOOK.md. See PHASE_12.md, ADR 0014 and phase_12_* evidence.

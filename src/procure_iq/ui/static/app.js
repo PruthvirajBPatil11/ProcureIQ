@@ -40,13 +40,13 @@ function selectPage(name){
 }
 function globalError(message){set("global-error",message);show("global-error",!!message);}
 function planMessage(text,error=false){set("plan-message",text);$("plan-message").classList.toggle("error-text",error);}
-function setReady(busy){$("generate").disabled=busy||!state.status?.planner_available;$("load-plan").disabled=busy;$("plan-cutoff").disabled=!state.status?.planner_available||busy;$("profile").disabled=busy;$("budget").disabled=busy;state.planBusy=busy;}
+function setReady(busy){$("generate").disabled=busy||!state.status?.planner_available||state.status?.can_generate===false;$("load-plan").disabled=busy;$("plan-cutoff").disabled=!state.status?.planner_available||busy;$("profile").disabled=busy;$("budget").disabled=busy;state.planBusy=busy;}
 function checkPolicy(){const budget=Number($("budget").value),p=state.status?.profiles[$("profile").value];set("policy-limit",p&&Number.isFinite(budget)?p+"% modeled limit · "+money(budget*Number(p)/100):"Risk target —");}
 function addSaved(run){if(run!=="default"&&state.status&&!state.status.saved_runs.includes(run))state.status.saved_runs.unshift(run);const sel=$("saved-plan");if(![...sel.options].some(o=>o.value===run)){const opt=node("option","",short(run));opt.value=run;sel.append(opt);}sel.value=run;}
 async function loadStatus(initial=false){
   globalError("");
   try{
-    const s=await api("/status");state.status=s;state.currency=s.currency;set("budget-currency",s.currency);
+    const s=await api("/status");state.status=s;set("access-role",s.role==="viewer"?"Viewer · read only":s.role==="planner"?"Planner · authenticated":"Local mode");state.currency=s.currency;set("budget-currency",s.currency);
     $("connection").className="pill "+(s.planner_available?"green":"amber");set("connection",s.planner_available?"Artifacts ready":"Artifacts missing");
     const cutoffs=s.ranking.cutoffs.map(value=>({value,label:value}));
     options("plan-cutoff",cutoffs,$("plan-cutoff").value);
@@ -80,7 +80,7 @@ async function loadPlan(run){
   finally{setReady(false);}
 }
 async function generatePlan(event){
-  event.preventDefault();if(state.planBusy)return;
+  event.preventDefault();if(state.planBusy||state.status?.can_generate===false)return;
   const request={budget:$("budget").value,risk_profile:$("profile").value,as_of:$("plan-cutoff").value};
   setReady(true);planMessage("Running integer optimization and verifying the new playbook…");$("generate").textContent="Optimizing…";
   try{const result=await api("/plans",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(request)});renderPlan(result);addSaved(result.run_id);planMessage("Verified simulation plan saved.");}

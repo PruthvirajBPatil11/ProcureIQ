@@ -11,3 +11,7 @@ tests
 docs
 dist
 build
+
+.private
+
+.access-*/

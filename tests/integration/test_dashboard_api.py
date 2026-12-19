@@ -34,7 +34,7 @@ class DashboardAPITests(unittest.TestCase):
 
     def test_missing_artifacts_fail_closed(self):
         health = self.client.get("/health").json()
-        self.assertEqual(health["phase"],11)
+        self.assertEqual(health["phase"],12)
         self.assertFalse(health["planner_available"])
         status = self.client.get("/api/v1/status").json()
         self.assertFalse(status["planner_available"])

@@ -173,12 +173,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     serve.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
     serve.add_argument("--interval-minutes", type=int, default=60)
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--secure", action="store_true", help="require generated viewer/planner credentials")
+    access = commands.add_parser("init-access", help="create private generated pilot credentials")
+    access.add_argument("--directory", type=Path, default=Path(".private"))
     status = commands.add_parser("live-feed-status", help="read current stored provider snapshots, no network")
     status.add_argument("--city", default="")
     status.add_argument("--provider", choices=("all","weather","predicthq"), default="all")
     status.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
     status.add_argument("--limit", type=int, default=20)
-    commands.add_parser("verify-live-feed", help="audit local SQLite ingestion history and record digests")
+    vf = commands.add_parser("verify-live-feed", help="audit local SQLite ingestion history and record digests")
+    vf.add_argument("--path", type=Path, default=Path("data/processed/events/live_feed.sqlite3"))
+    bf = commands.add_parser("backup-live-feed", help="create and verify a new local SQLite backup")
+    bf.add_argument("--out", type=Path, required=True)
     explain = commands.add_parser("build-explanations", help="offline grouped Shapley artifact")
     explain.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
     explain.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
@@ -468,6 +474,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 emit(result.model_dump(mode="json"))
             except ServiceError as exc:
                 raise ValueError(exc.message) from exc
+        elif args.command == "init-access":
+            from procure_iq.api.access import init_access
+            if not args.directory.resolve().is_relative_to(Path(".private").resolve()):
+                raise ValueError("credential directory must be inside the ignored .private directory")
+            emit(init_access(args.directory))
         elif args.command == "serve-live":
             from procure_iq.agents.live_feed.contracts import load_settings
             from procure_iq.agents.live_feed.launcher import launch
@@ -481,14 +492,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise ValueError("select --weather-mode demo (non-commercial) or commercial")
             if not 15 <= args.interval_minutes <= 1440 or not 1 <= args.port <= 65535:
                 raise ValueError("poll interval must be 15..1440 minutes; port must be 1..65535")
+            if args.secure:
+                from procure_iq.api.access import Access
+                import os
+                Access("required",Path(os.getenv("PROCURE_IQ_ACCESS_FILE",".private/access.json")))
+                return launch(cities,args.providers,args.weather_mode,args.interval_minutes,
+                              args.port,args.settings,secure=True)
             return launch(cities, args.providers, args.weather_mode, args.interval_minutes,
                           args.port, args.settings)
-        elif args.command == "verify-live-feed":
+        elif args.command in ("verify-live-feed","backup-live-feed"):
             import sqlite3
             from procure_iq.agents.live_feed.store import DB_RELATIVE, verify_history
+            from procure_iq.agents.live_feed.backup import backup
 
             try:
-                emit(verify_history(DB_RELATIVE))
+                emit(verify_history(args.path) if args.command=="verify-live-feed"
+                     else backup(DB_RELATIVE,args.out))
             except sqlite3.Error as exc:
                 raise ValueError("live feed database integrity failure") from exc
         elif args.command in ("fetch-live-events","live-feed-status"):

@@ -3,7 +3,7 @@
 schema_version: 1
 project:
   name: ProcureIQ
-  phase: 11
+  phase: 12
 data:
   source: synthetic_v1
   seed: 42

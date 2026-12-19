@@ -1,11 +1,11 @@
-"""Phase 11 same-origin local dashboard and versioned simulation-only HTTP API."""
+"""Phase 12 same-origin local dashboard and versioned simulation-only HTTP API."""
 from datetime import date
 import os
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -16,6 +16,8 @@ from procure_iq.agents.live_feed.contracts import LiveView
 from procure_iq.explain.decisions import OpportunityExplanation
 from procure_iq.api.schemas import ForecastView, OpportunityPage, PlanRequest, PlanView, ReplayName, ReplayView
 from procure_iq.api.service import ArtifactService, ServiceError
+from procure_iq.api.access import Access
+from procure_iq.api.operations import OperationsMiddleware, Telemetry, configure_audit
 
 
 class HealthResponse(BaseModel):
@@ -29,42 +31,32 @@ class HealthResponse(BaseModel):
 def health() -> HealthResponse:
     """Process liveness only; readiness is checked separately by /api/v1/status."""
     return HealthResponse(status="ok", service="procure-iq", version=__version__,
-                          phase=11, planner_available=False)
+                          phase=12, planner_available=False)
 
 
-def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
+def create_app(root: Path | None = None, *, test_mode: bool = False,
+               auth_mode: str | None = None, access_path: Path | None = None) -> FastAPI:
     runs = os.getenv("PROCURE_IQ_RUNS_DIR") if root is None else None
     service = ArtifactService(root or Path(os.getenv("PROCURE_IQ_ROOT", ".")), Path(runs) if runs else None)
+    mode = auth_mode or ("local" if test_mode else os.getenv("PROCURE_IQ_AUTH_MODE","local"))
     api = FastAPI(title="ProcureIQ", version=__version__,
-                  description="Local historical simulation; no purchase or supplier execution endpoints.")
+                  description="Local historical simulation; no purchase or supplier execution endpoints.",
+                  docs_url=None if mode=="required" else "/docs",
+                  redoc_url=None if mode=="required" else "/redoc")
     api.state.artifacts = service
     hosts = ["localhost", "127.0.0.1", "[::1]"]
     if test_mode:
         hosts.append("testserver")
     api.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
-    @api.middleware("http")
-    async def local_security(request: Request, call_next):
-        if request.method == "POST":
-            origin = request.headers.get("origin")
-            own = f"{request.url.scheme}://{request.url.netloc}"
-            if origin and origin != own:
-                return JSONResponse({"detail": "Cross-origin simulation requests are refused."}, status_code=403)
-            if request.headers.get("content-type", "").split(";")[0].lower() != "application/json":
-                return JSONResponse({"detail": "Use application/json."}, status_code=415)
-            length = request.headers.get("content-length")
-            if length is None or not length.isdigit() or int(length) > 4096:
-                return JSONResponse({"detail": "A bounded JSON body is required."}, status_code=413)
-        response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Cache-Control"] = "no-store"
-        if request.url.path not in ("/docs", "/redoc", "/docs/oauth2-redirect"):
-            response.headers["Content-Security-Policy"] = (
-                "default-src 'self'; script-src 'self'; style-src 'self'; "
-                "img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
-        return response
+    access = Access(mode, access_path or Path(os.getenv("PROCURE_IQ_ACCESS_FILE",
+                                                         str(service.root/".private/access.json"))))
+    telemetry = Telemetry()
+    api.state.telemetry = telemetry
+    api.state.access = access
+    if not test_mode:
+        configure_audit()
+    api.add_middleware(OperationsMiddleware, access=access, telemetry=telemetry, test_mode=test_mode)
 
     @api.exception_handler(ServiceError)
     async def service_error(_request, exc):
@@ -73,8 +65,32 @@ def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
     api.add_api_route("/health", health, methods=["GET"], response_model=HealthResponse)
 
     @api.get("/api/v1/status")
-    def status():
-        return service.status()
+    def status(request: Request):
+        result = service.status()
+        result["access_mode"] = access.mode
+        result["role"] = request.state.role
+        result["can_generate"] = request.state.role in ("local","planner")
+        return result
+
+    @api.get("/ready", include_in_schema=False)
+    def readiness():
+        try:
+            ready = bool(service.status()["planner_available"])
+            if ready:
+                import tempfile
+                target = service.safe(service.runs)
+                target.mkdir(parents=True, exist_ok=True)
+                # Verify actual writable run storage using a temporary file.
+                with tempfile.TemporaryFile(dir=target):
+                    pass
+        except (ServiceError, OSError, ValueError, KeyError):
+            ready = False
+        return JSONResponse({"status":"ready" if ready else "not_ready",
+                             "execution_authorized":False},status_code=200 if ready else 503)
+
+    @api.get("/metrics", include_in_schema=False)
+    def metrics():
+        return PlainTextResponse(telemetry.render(),media_type="text/plain; version=0.0.4")
 
     @api.get("/api/v1/opportunities", response_model=OpportunityPage)
     def opportunities(as_of: date, product_type: Literal["all", "hotel", "flight"] = "all",

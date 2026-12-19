@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "cold_ready_ms": 4280.713,
+  "auth_statuses": {
+    "unauthenticated": 401,
+    "viewer": 200,
+    "planner": 200
+  },
+  "load_probe": {
+    "endpoint": "/api/v1/status",
+    "warmup_status": 200,
+    "warmup_ms": 59.733,
+    "requests": 100,
+    "concurrency": 4,
+    "status_counts": {
+      "200": 100
+    },
+    "errors": 0,
+    "p50_ms": 255.859,
+    "p95_ms": 333.876,
+    "max_ms": 371.54,
+    "requests_per_second": 16.04
+  },
+  "audit_events": 109,
+  "secret_leak_in_audit": false,
+  "audit_example": {
+    "timestamp": "2026-12-19T14:06:31.517084+00:00",
+    "event": "http_request",
+    "request_id": "110cb0f219ab4e28aa23afd2a10a8566",
+    "method": "GET",
+    "route": "/metrics",
+    "status": 200,
+    "role": "planner",
+    "duration_ms": 1.149
+  }
+}

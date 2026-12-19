@@ -113,7 +113,7 @@ class ArtifactService:
             except ServiceError:
                 raise
             except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
-                LOG.warning("Verification rejected for %s: %s", key, exc)
+                LOG.warning("Artifact verification rejected (%s)", type(exc).__name__)
                 raise ServiceError(409, "Artifact integrity or source reconciliation failed.") from exc
             self._cache[key] = (before, value)
             # At most one ranking, bounded replay entries, and recent plan views.
@@ -305,7 +305,7 @@ class ArtifactService:
         except ServiceError:
             raise
         except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
-            LOG.exception("Simulation rejected")
+            LOG.warning("Simulation rejected (%s)", type(exc).__name__)
             raise ServiceError(409, "Plan generation or verification failed; check local configuration and artifacts.") from exc
         finally:
             if staging is not None:

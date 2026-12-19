@@ -70,3 +70,9 @@ Shapley → verified explanation JSON → read-only API → Opportunities. In pa
 ranking manifest and selected row → gate/central-case sensitivity explanation;
 verified playbook → objective and constraint headroom. The API does not load
 pickle, recompute provider signals, or modify procurement decisions.
+
+Phase 12 adds a secured local HTTP role gate, request limits, structured audit,
+bounded Prometheus metrics, and dependency/write readiness. Generated role
+verifiers are isolated from provider secrets, and the API never executes trades.
+Docker uses nonroot/read-only inputs and distinct writable draft volume.
+SQLite engine backup plus digest audit provides a recovery path.

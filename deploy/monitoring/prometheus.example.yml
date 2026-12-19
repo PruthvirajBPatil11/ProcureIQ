@@ -1,0 +1,15 @@
+# Example for a Prometheus process on the same trusted host.
+# Create the password file through a secret manager; do not commit it.
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: procureiq
+    metrics_path: /metrics
+    scheme: http
+    static_configs:
+      - targets: ["127.0.0.1:8000"]
+    basic_auth:
+      username: planner
+      password_file: /run/secrets/procureiq_planner_key
+rule_files:
+  - alerts.example.yml

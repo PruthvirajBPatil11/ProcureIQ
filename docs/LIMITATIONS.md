@@ -84,3 +84,9 @@ Some hybrids are unrealistic; live events do not feed historical model forecasts
 Scenario shocks hold quantity constant and do not rerun the optimizer.
 Solver headroom is not an individual decision proof. Trusted offline pickle and
 deep verification are required for model recomputation.
+
+Phase 12 remains a local pilot: two shared generated role keys, no individual
+user lifecycle, TLS ingress, MFA/SSO, distributed quotas or persistent telemetry.
+CI/audit and Docker config supplied but not executed in assistant environment.
+The Linux exact-version snapshot is not a cryptographic hash lock. A short
+loopback read probe is not public concurrency/latency assurance. See runbook.

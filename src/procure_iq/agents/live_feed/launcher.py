@@ -18,7 +18,8 @@ def commands(cities, providers, weather_mode, interval_minutes, port, settings):
     if weather_mode:
         worker.extend(("--weather-mode", weather_mode))
     api = [sys.executable, "-m", "uvicorn", "procure_iq.api.main:app",
-           "--host", "127.0.0.1", "--port", str(port)]
+           "--host", "127.0.0.1", "--port", str(port), "--no-access-log", "--no-proxy-headers",
+           "--limit-concurrency", "16"]
     return api, worker
 
 
@@ -35,11 +36,13 @@ def stop(process):
             process.wait()
 
 
-def launch(cities, providers, weather_mode, interval_minutes, port, settings):
+def launch(cities, providers, weather_mode, interval_minutes, port, settings, *, secure=False):
     api, worker = commands(cities, providers, weather_mode, interval_minutes, port, settings)
     # The dashboard never receives provider secrets from this launcher.
     api_env = {k: v for k, v in os.environ.items() if k.upper() not in KEYS}
     api_env["PROCURE_IQ_ROOT"] = str(Path.cwd())
+    if secure:
+        api_env["PROCURE_IQ_AUTH_MODE"] = "required"
     children = []
     print(f"Dashboard: http://127.0.0.1:{port} | provider polling every "
           f"{interval_minutes} minutes | Ctrl+C stops both", flush=True)

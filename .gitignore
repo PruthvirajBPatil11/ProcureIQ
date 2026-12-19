@@ -14,3 +14,7 @@ htmlcov/
 data/**
 !data/**/
 !data/**/.gitkeep
+
+.private/
+
+.access-*/

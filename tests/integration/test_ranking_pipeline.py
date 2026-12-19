@@ -387,6 +387,26 @@ class RankingPipelineTests(unittest.TestCase):
             (root/DEFAULT).write_text("{}")
             self.assertEqual(client.get(url,params={"row_id":row_id}).status_code,409)
 
+    def test_secured_planner_can_generate_verified_draft_viewer_cannot(self):
+        from fastapi.testclient import TestClient
+        from procure_iq.api.main import create_app
+        from procure_iq.api.access import init_access
+        root,_=self.dashboard_workspace("dashboard-secure")
+        init_access(root/".private")
+        keys=json.loads((root/".private/credentials.json").read_text())
+        client=TestClient(create_app(root,test_mode=True,auth_mode="required",
+                                     access_path=root/".private/access.json"))
+        viewer=("viewer",keys["viewer"])
+        planner=("planner",keys["planner"])
+        self.assertEqual(client.get("/ready").status_code,200)
+        first=client.get("/api/v1/status",auth=viewer).json()["ranking"]["cutoffs"][0]
+        body={"budget":"5000","risk_profile":"balanced","as_of":first}
+        self.assertEqual(client.post("/api/v1/plans",json=body,auth=viewer).status_code,403)
+        result=client.post("/api/v1/plans",json=body,auth=planner)
+        self.assertEqual(result.status_code,201,result.text)
+        self.assertFalse(result.json()["execution_authorized"])
+        self.assertEqual(client.get(result.json()["download_url"],auth=viewer).status_code,200)
+
     def test_dashboard_generates_real_plan_and_pdf_persists_after_restart(self):
         from decimal import Decimal
         from fastapi.testclient import TestClient

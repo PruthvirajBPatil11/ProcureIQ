@@ -1,0 +1,407 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_all_profiles (golden.test_policy.GoldenPolicyTests.test_all_profiles) ... ok
+test_backtest_report_integrity (integration.test_backtest_pipeline.BacktestPipelineTests.test_backtest_report_integrity) ... ok
+test_cutoff_safe_candidates (integration.test_backtest_pipeline.BacktestPipelineTests.test_cutoff_safe_candidates) ... ok
+test_evidence_and_reference_labeled (integration.test_backtest_pipeline.BacktestPipelineTests.test_evidence_and_reference_labeled) ... ok
+test_identical_candidate_universe_and_commission (integration.test_backtest_pipeline.BacktestPipelineTests.test_identical_candidate_universe_and_commission) ... ok
+test_missing_history_rejected (integration.test_backtest_pipeline.BacktestPipelineTests.test_missing_history_rejected) ... ok
+test_output_not_overwritten (integration.test_backtest_pipeline.BacktestPipelineTests.test_output_not_overwritten) ... ok
+test_portfolio_budget_and_pnl_reconciliation (integration.test_backtest_pipeline.BacktestPipelineTests.test_portfolio_budget_and_pnl_reconciliation) ... ok
+test_same_data_same_result_and_output_hashes (integration.test_backtest_pipeline.BacktestPipelineTests.test_same_data_same_result_and_output_hashes) ... ok
+test_cli_rejects_missing_file (integration.test_bootstrap.BootstrapTests.test_cli_rejects_missing_file) ... ok
+test_cli_valid_config (integration.test_bootstrap.BootstrapTests.test_cli_valid_config) ... ok
+test_health_does_not_claim_readiness (integration.test_bootstrap.BootstrapTests.test_health_does_not_claim_readiness) ... ok
+test_mapping_covers_canonical_fields (integration.test_bootstrap.BootstrapTests.test_mapping_covers_canonical_fields) ... ok
+test_concurrent_generation_rejected (integration.test_dashboard_api.DashboardAPITests.test_concurrent_generation_rejected) ... {"timestamp":"2026-12-19T14:10:26.546649+00:00","event":"http_request","request_id":"18cfb2ace4f34494a08b6052d9a21dfd","method":"POST","route":"/api/v1/plans","status":429,"role":"local","duration_ms":2.5}
+ok
+test_cross_origin_host_and_media_type_rejected (integration.test_dashboard_api.DashboardAPITests.test_cross_origin_host_and_media_type_rejected) ... {"timestamp":"2026-12-19T14:10:26.569675+00:00","event":"http_request","request_id":"97d68cef0bf5455186ffc72f2c2eb9ed","method":"POST","route":"/api/v1/plans","status":403,"role":"local","duration_ms":0.14}
+{"timestamp":"2026-12-19T14:10:26.572109+00:00","event":"http_request","request_id":"c4e5b17a272341bc83d789d46a9b33a6","method":"GET","route":"/health","status":400,"role":"probe","duration_ms":0.076}
+{"timestamp":"2026-12-19T14:10:26.573995+00:00","event":"http_request","request_id":"ef09f48e521c4692a29593073efdb35a","method":"POST","route":"/api/v1/plans","status":415,"role":"local","duration_ms":0.106}
+{"timestamp":"2026-12-19T14:10:26.575871+00:00","event":"http_request","request_id":"2c5d445233b14447993d69ff22c485f8","method":"POST","route":"/api/v1/plans","status":413,"role":"local","duration_ms":0.097}
+ok
+test_invalid_budget_rejected (integration.test_dashboard_api.DashboardAPITests.test_invalid_budget_rejected) ... {"timestamp":"2026-12-19T14:10:26.597031+00:00","event":"http_request","request_id":"4b1276f5e1ff4d12b5d1298052aaf1d4","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":1.329}
+{"timestamp":"2026-12-19T14:10:26.600392+00:00","event":"http_request","request_id":"a2349d0ec7064791a7ff096f70fc137c","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.544}
+{"timestamp":"2026-12-19T14:10:26.603295+00:00","event":"http_request","request_id":"730221adc52944c4b099a3b8c64c1187","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.377}
+{"timestamp":"2026-12-19T14:10:26.606189+00:00","event":"http_request","request_id":"80459d0592664e55bda13dcf426d529b","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.572}
+{"timestamp":"2026-12-19T14:10:26.609027+00:00","event":"http_request","request_id":"8d0c7eb8fcd04485aaa2d565c35b4faa","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.404}
+{"timestamp":"2026-12-19T14:10:26.613164+00:00","event":"http_request","request_id":"8cfbe628e2994f7bad47ba8a91966ba8","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.467}
+ok
+test_invalid_policy_and_arbitrary_path_rejected (integration.test_dashboard_api.DashboardAPITests.test_invalid_policy_and_arbitrary_path_rejected) ... {"timestamp":"2026-12-19T14:10:26.641398+00:00","event":"http_request","request_id":"9a5bbcfde76c463fa3d044575bb9bd5a","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":1.592}
+{"timestamp":"2026-12-19T14:10:26.645325+00:00","event":"http_request","request_id":"5a2a63c9e1ac4f4f97d0dbef464b868a","method":"POST","route":"/api/v1/plans","status":422,"role":"local","duration_ms":0.512}
+{"timestamp":"2026-12-19T14:10:26.650235+00:00","event":"http_request","request_id":"400385fd351b4e3abb4319ae9c7fc8e9","method":"GET","route":"/api/v1/plans/{run_id}","status":404,"role":"local","duration_ms":2.25}
+{"timestamp":"2026-12-19T14:10:26.653997+00:00","event":"http_request","request_id":"add5a326aed14bd4aa6aad1e42792b3f","method":"GET","route":"/api/v1/replays/{scenario}","status":422,"role":"local","duration_ms":0.754}
+ok
+test_live_feed_read_without_historical_artifacts (integration.test_dashboard_api.DashboardAPITests.test_live_feed_read_without_historical_artifacts) ... {"timestamp":"2026-12-19T14:10:26.684484+00:00","event":"http_request","request_id":"2376145a95994161a1792de0a0f6694c","method":"GET","route":"/api/v1/live-events","status":200,"role":"local","duration_ms":6.799}
+{"timestamp":"2026-12-19T14:10:26.703864+00:00","event":"http_request","request_id":"d14987dcda5749b3ad6be18a20fbf064","method":"GET","route":"/api/v1/live-events","status":200,"role":"local","duration_ms":12.921}
+{"timestamp":"2026-12-19T14:10:26.736321+00:00","event":"http_request","request_id":"d6db1fa77abd43e89d55967ae5945e4b","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":29.599}
+{"timestamp":"2026-12-19T14:10:26.749411+00:00","event":"http_request","request_id":"2dddc1aa9de1402b8b8d89acdebd9543","method":"GET","route":"/api/v1/live-events","status":404,"role":"local","duration_ms":9.136}
+ok
+test_missing_artifacts_fail_closed (integration.test_dashboard_api.DashboardAPITests.test_missing_artifacts_fail_closed) ... {"timestamp":"2026-12-19T14:10:26.770460+00:00","event":"http_request","request_id":"3c1f2b9aae954ceab34b48e86abceb49","method":"GET","route":"/health","status":200,"role":"probe","duration_ms":1.232}
+{"timestamp":"2026-12-19T14:10:26.798016+00:00","event":"http_request","request_id":"2f5fc807ae4144c7bfbf763cfae662c8","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":24.327}
+{"timestamp":"2026-12-19T14:10:26.803832+00:00","event":"http_request","request_id":"c2d32da6be564ea0855f4ee7f284feb7","method":"GET","route":"/api/v1/opportunities","status":404,"role":"local","duration_ms":1.995}
+{"timestamp":"2026-12-19T14:10:26.809202+00:00","event":"http_request","request_id":"812e9fcce05f425c967708ddbcbb014b","method":"GET","route":"/api/v1/plans/{run_id}","status":404,"role":"local","duration_ms":2.368}
+{"timestamp":"2026-12-19T14:10:26.824784+00:00","event":"http_request","request_id":"d70a2b24232e4fb2ab1d88a593ff0ef5","method":"POST","route":"/api/v1/plans","status":404,"role":"local","duration_ms":12.542}
+ok
+test_pagination_validation (integration.test_dashboard_api.DashboardAPITests.test_pagination_validation) ... {"timestamp":"2026-12-19T14:10:26.843872+00:00","event":"http_request","request_id":"8437428817b24bfc98b53c55894e086f","method":"GET","route":"/api/v1/opportunities","status":422,"role":"local","duration_ms":0.817}
+{"timestamp":"2026-12-19T14:10:26.846576+00:00","event":"http_request","request_id":"145a6993f71545d481329956c1a98715","method":"GET","route":"/api/v1/opportunities","status":422,"role":"local","duration_ms":0.37}
+{"timestamp":"2026-12-19T14:10:26.856363+00:00","event":"http_request","request_id":"6d28587fe6a34e8a95edc6abec10dda0","method":"GET","route":"/api/v1/opportunities","status":422,"role":"local","duration_ms":0.751}
+{"timestamp":"2026-12-19T14:10:26.860493+00:00","event":"http_request","request_id":"6c41bbb6d2004f78979c8d18aff35a15","method":"GET","route":"/api/v1/opportunities","status":422,"role":"local","duration_ms":0.42}
+ok
+test_static_dashboard_and_versioned_schema (integration.test_dashboard_api.DashboardAPITests.test_static_dashboard_and_versioned_schema) ... {"timestamp":"2026-12-19T14:10:26.899926+00:00","event":"http_request","request_id":"f467aa00eb5d407ca7fec09cf8cff930","method":"GET","route":"/","status":200,"role":"local","duration_ms":3.962}
+{"timestamp":"2026-12-19T14:10:26.921481+00:00","event":"http_request","request_id":"58915d3c414b43d4a82a783f9cacc974","method":"GET","route":"/assets/{file}","status":200,"role":"local","duration_ms":16.574}
+{"timestamp":"2026-12-19T14:10:26.935186+00:00","event":"http_request","request_id":"2215184302214a918c0a6a8eaa9e5e08","method":"GET","route":"/assets/{file}","status":200,"role":"local","duration_ms":3.207}
+{"timestamp":"2026-12-19T14:10:27.192074+00:00","event":"http_request","request_id":"7d0c869141704b6983759e03baa6e69b","method":"GET","route":"/openapi.json","status":200,"role":"local","duration_ms":253.913}
+ok
+test_coverage_and_alignment (integration.test_feature_pipeline.FeaturePipelineTests.test_coverage_and_alignment) ... ok
+test_no_overwrite (integration.test_feature_pipeline.FeaturePipelineTests.test_no_overwrite) ... ok
+test_preview_only_does_not_claim_training_ready (integration.test_feature_pipeline.FeaturePipelineTests.test_preview_only_does_not_claim_training_ready) ... ok
+test_purged_split_never_leaks (integration.test_feature_pipeline.FeaturePipelineTests.test_purged_split_never_leaks) ... ok
+test_repeated_small_dataset_is_byte_identical (integration.test_feature_pipeline.FeaturePipelineTests.test_repeated_small_dataset_is_byte_identical) ... ok
+test_verify_and_tamper (integration.test_feature_pipeline.FeaturePipelineTests.test_verify_and_tamper) ... ok
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+test_calibration_service_dates_disjoint (integration.test_forecast_pipeline.ForecastPipelineTests.test_calibration_service_dates_disjoint) ... ok
+test_integrity_and_counts (integration.test_forecast_pipeline.ForecastPipelineTests.test_integrity_and_counts) ... ok
+test_no_overwrite (integration.test_forecast_pipeline.ForecastPipelineTests.test_no_overwrite) ... ok
+test_pickle_requires_explicit_trust_and_reloads_predictions (integration.test_forecast_pipeline.ForecastPipelineTests.test_pickle_requires_explicit_trust_and_reloads_predictions) ... ok
+test_predicted_values_and_no_label_columns (integration.test_forecast_pipeline.ForecastPipelineTests.test_predicted_values_and_no_label_columns) ... ok
+test_selection_scores_match_winners (integration.test_forecast_pipeline.ForecastPipelineTests.test_selection_scores_match_winners) ... ok
+test_tamper_detected_without_deserialization (integration.test_forecast_pipeline.ForecastPipelineTests.test_tamper_detected_without_deserialization) ... ok
+test_all_candidates_audited_no_label_fields (integration.test_ranking_pipeline.RankingPipelineTests.test_all_candidates_audited_no_label_fields) ... ok
+test_dashboard_generates_real_plan_and_pdf_persists_after_restart (integration.test_ranking_pipeline.RankingPipelineTests.test_dashboard_generates_real_plan_and_pdf_persists_after_restart) ... {"timestamp":"2026-12-19T14:10:33.517659+00:00","event":"http_request","request_id":"b64e1b78a57b4d6cb6d0dda5c8e48f94","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":32.111}
+{"timestamp":"2026-12-19T14:10:33.619458+00:00","event":"http_request","request_id":"c9c98a95fff24846867b351233dbf79b","method":"POST","route":"/api/v1/plans","status":201,"role":"local","duration_ms":98.728}
+{"timestamp":"2026-12-19T14:10:33.641186+00:00","event":"http_request","request_id":"5ef8b151fc934e57af32c5d6d3bd678f","method":"GET","route":"/api/v1/plans/{run_id}/playbook.pdf","status":200,"role":"local","duration_ms":3.239}
+{"timestamp":"2026-12-19T14:10:33.699849+00:00","event":"http_request","request_id":"da8d075a337f4cf7bb09401e9bc6ae38","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":39.713}
+{"timestamp":"2026-12-19T14:10:33.726901+00:00","event":"http_request","request_id":"88002ef516da4a349566cf270826a87b","method":"GET","route":"/api/v1/plans/{run_id}","status":200,"role":"local","duration_ms":22.124}
+Artifact verification rejected (ValueError)
+{"timestamp":"2026-12-19T14:10:33.735629+00:00","event":"http_request","request_id":"877deef709d24203b1d3d25081db20f6","method":"GET","route":"/api/v1/plans/{run_id}/playbook.pdf","status":409,"role":"local","duration_ms":3.967}
+ok
+test_dashboard_replay_semantic_verification_and_tamper (integration.test_ranking_pipeline.RankingPipelineTests.test_dashboard_replay_semantic_verification_and_tamper) ... {"timestamp":"2026-12-19T14:10:33.890420+00:00","event":"http_request","request_id":"dae869821cbb4b8396790cad63b3f3d4","method":"GET","route":"/api/v1/replays/{scenario}","status":200,"role":"local","duration_ms":55.741}
+Artifact verification rejected (ValueError)
+{"timestamp":"2026-12-19T14:10:33.898020+00:00","event":"http_request","request_id":"0b16f3d6fb2a4f289f46362fd55292e9","method":"GET","route":"/api/v1/replays/{scenario}","status":409,"role":"local","duration_ms":3.043}
+ok
+test_dashboard_verified_opportunity_filters_and_asof_history (integration.test_ranking_pipeline.RankingPipelineTests.test_dashboard_verified_opportunity_filters_and_asof_history) ... {"timestamp":"2026-12-19T14:10:33.959142+00:00","event":"http_request","request_id":"873c255192004ced84bd3e0f68b7dacd","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":29.731}
+{"timestamp":"2026-12-19T14:10:33.964814+00:00","event":"http_request","request_id":"f79122269db4406cb8fa99487bf64acd","method":"GET","route":"/api/v1/opportunities","status":200,"role":"local","duration_ms":2.216}
+{"timestamp":"2026-12-19T14:10:33.970229+00:00","event":"http_request","request_id":"dfc12a63d1024ac38310aefcee11067c","method":"GET","route":"/api/v1/opportunities","status":200,"role":"local","duration_ms":2.37}
+{"timestamp":"2026-12-19T14:10:33.974827+00:00","event":"http_request","request_id":"24164d4518904c758de949d513d92277","method":"GET","route":"/api/v1/forecasts","status":200,"role":"local","duration_ms":2.161}
+Artifact verification rejected (ValueError)
+{"timestamp":"2026-12-19T14:10:33.981963+00:00","event":"http_request","request_id":"da8a5a045eec438a974d4a840e1d85fc","method":"GET","route":"/api/v1/opportunities","status":409,"role":"local","duration_ms":3.609}
+Artifact verification rejected (ValueError)
+{"timestamp":"2026-12-19T14:10:34.010172+00:00","event":"http_request","request_id":"fdd998fdcc5c421cb4b384aaa51b886c","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":22.539}
+ok
+test_event_scout_api_cache_and_missing_source_boundary (integration.test_ranking_pipeline.RankingPipelineTests.test_event_scout_api_cache_and_missing_source_boundary) ... {"timestamp":"2026-12-19T14:10:34.067798+00:00","event":"http_request","request_id":"1d424ab225b24c8a93577b2b3a73e445","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":28.706}
+{"timestamp":"2026-12-19T14:10:34.072254+00:00","event":"http_request","request_id":"76ea0e29ab7f441792adf46371726d77","method":"GET","route":"/api/v1/events","status":404,"role":"local","duration_ms":1.375}
+{"timestamp":"2026-12-19T14:10:34.111682+00:00","event":"http_request","request_id":"b7f0ed69a6134f07a8c99ab9e31e1cd5","method":"GET","route":"/api/v1/status","status":200,"role":"local","duration_ms":27.009}
+{"timestamp":"2026-12-19T14:10:34.125457+00:00","event":"http_request","request_id":"e248e0ea5cab4804b4b006ad2b077c48","method":"GET","route":"/api/v1/events","status":200,"role":"local","duration_ms":10.936}
+{"timestamp":"2026-12-19T14:10:34.135194+00:00","event":"http_request","request_id":"12ef2fb8363c46a79c1002fc0ed45106","method":"GET","route":"/api/v1/events","status":404,"role":"local","duration_ms":3.078}
+Artifact verification rejected (ValueError)
+{"timestamp":"2026-12-19T14:10:34.142950+00:00","event":"http_request","request_id":"de5e9bcbd6644179a91593c327644ffe","method":"GET","route":"/api/v1/events","status":409,"role":"local","duration_ms":3.896}
+ok
+test_event_scout_rejects_rehashed_semantic_forgery (integration.test_ranking_pipeline.RankingPipelineTests.test_event_scout_rejects_rehashed_semantic_forgery) ... ok
+test_event_scout_verified_and_reproducible_without_labels (integration.test_ranking_pipeline.RankingPipelineTests.test_event_scout_verified_and_reproducible_without_labels) ... ok
+test_full_cohort_count_and_integrity (integration.test_ranking_pipeline.RankingPipelineTests.test_full_cohort_count_and_integrity) ... ok
+test_grouped_explanation_real_model_and_read_only_api (integration.test_ranking_pipeline.RankingPipelineTests.test_grouped_explanation_real_model_and_read_only_api) ... {"timestamp":"2026-12-19T14:10:34.553510+00:00","event":"http_request","request_id":"b1a5c9152cc84230ac9b49c4013c0b6c","method":"GET","route":"/api/v1/explanations/opportunity","status":200,"role":"local","duration_ms":8.946}
+{"timestamp":"2026-12-19T14:10:34.562428+00:00","event":"http_request","request_id":"7a53ce04c81644c9a166d5e27e0617a7","method":"GET","route":"/api/v1/explanations/opportunity","status":200,"role":"local","duration_ms":3.872}
+{"timestamp":"2026-12-19T14:10:34.571911+00:00","event":"http_request","request_id":"92d3f93d521b45329c724609eef81e1d","method":"GET","route":"/api/v1/explanations/opportunity","status":404,"role":"local","duration_ms":2.11}
+{"timestamp":"2026-12-19T14:10:34.579324+00:00","event":"http_request","request_id":"3fd0af757e864041b25b14a1979afb41","method":"GET","route":"/api/v1/explanations/opportunity","status":200,"role":"local","duration_ms":3.718}
+Artifact verification rejected (KeyError)
+{"timestamp":"2026-12-19T14:10:34.583680+00:00","event":"http_request","request_id":"e8a0774e5daa49bcbf7bb41e9d695011","method":"GET","route":"/api/v1/explanations/opportunity","status":409,"role":"local","duration_ms":1.825}
+ok
+test_live_replay_rejects_wrong_source_lineage (integration.test_ranking_pipeline.RankingPipelineTests.test_live_replay_rejects_wrong_source_lineage) ... ok
+test_live_replay_source_and_semantic_verification (integration.test_ranking_pipeline.RankingPipelineTests.test_live_replay_source_and_semantic_verification) ... ok
+test_mismatched_lineage_rejected_even_with_valid_hash (integration.test_ranking_pipeline.RankingPipelineTests.test_mismatched_lineage_rejected_even_with_valid_hash) ... ok
+test_no_future_data_or_pickle_deserialized (integration.test_ranking_pipeline.RankingPipelineTests.test_no_future_data_or_pickle_deserialized) ... ok
+test_output_tamper_rejected (integration.test_ranking_pipeline.RankingPipelineTests.test_output_tamper_rejected) ... ok
+test_plan_from_verified_ranking_and_tamper_detection (integration.test_ranking_pipeline.RankingPipelineTests.test_plan_from_verified_ranking_and_tamper_detection) ... ok
+test_plan_sweep_no_future_labels_or_pickle (integration.test_ranking_pipeline.RankingPipelineTests.test_plan_sweep_no_future_labels_or_pickle) ... ok
+test_plan_unknown_cutoff_rejected (integration.test_ranking_pipeline.RankingPipelineTests.test_plan_unknown_cutoff_rejected) ... ok
+test_playbook_empty_portfolio_and_budget_selection (integration.test_ranking_pipeline.RankingPipelineTests.test_playbook_empty_portfolio_and_budget_selection) ... ok
+test_playbook_publish_verify_and_source_reconciliation (integration.test_ranking_pipeline.RankingPipelineTests.test_playbook_publish_verify_and_source_reconciliation) ... ok
+test_preview_only_one_cutoff_and_valid_rank (integration.test_ranking_pipeline.RankingPipelineTests.test_preview_only_one_cutoff_and_valid_rank) ... ok
+test_ranking_reproducible_byte_identical (integration.test_ranking_pipeline.RankingPipelineTests.test_ranking_reproducible_byte_identical) ... ok
+test_reject_overwrite (integration.test_ranking_pipeline.RankingPipelineTests.test_reject_overwrite) ... ok
+test_secured_planner_can_generate_verified_draft_viewer_cannot (integration.test_ranking_pipeline.RankingPipelineTests.test_secured_planner_can_generate_verified_draft_viewer_cannot) ... {"timestamp":"2026-12-19T14:10:35.219134+00:00","event":"http_request","request_id":"8f56920e04b340b18ed20cd2b2904943","method":"GET","route":"/ready","status":200,"role":"probe","duration_ms":31.166}
+{"timestamp":"2026-12-19T14:10:35.245238+00:00","event":"http_request","request_id":"b9c86e1450884da389c9a918ed92bdf3","method":"GET","route":"/api/v1/status","status":200,"role":"viewer","duration_ms":22.332}
+{"timestamp":"2026-12-19T14:10:35.249022+00:00","event":"http_request","request_id":"00c3ce5cbbad4335ac5753b38b718a5c","method":"POST","route":"/api/v1/plans","status":403,"role":"viewer","duration_ms":0.095}
+{"timestamp":"2026-12-19T14:10:35.350556+00:00","event":"http_request","request_id":"0cfe0601db1e4a5488798dbe684202a7","method":"POST","route":"/api/v1/plans","status":201,"role":"planner","duration_ms":97.075}
+{"timestamp":"2026-12-19T14:10:35.359324+00:00","event":"http_request","request_id":"c58afd630c4c45438912095ff4b3d057","method":"GET","route":"/api/v1/plans/{run_id}/playbook.pdf","status":200,"role":"viewer","duration_ms":4.507}
+ok
+test_separate_evaluation_reconciles_without_changing_ranks (integration.test_ranking_pipeline.RankingPipelineTests.test_separate_evaluation_reconciles_without_changing_ranks) ... ok
+test_audit_redaction_and_metrics (integration.test_secure_api.SecuredAPITests.test_audit_redaction_and_metrics) ... {"timestamp":"2026-12-19T14:10:35.465711+00:00","event":"http_request","request_id":"bec56b63a5c147edbd8e0d56ed79a3c3","method":"GET","route":"/metrics","status":200,"role":"planner","duration_ms":1.627}
+ok
+test_body_bytes_and_origin_checked (integration.test_secure_api.SecuredAPITests.test_body_bytes_and_origin_checked) ... {"timestamp":"2026-12-19T14:10:35.501413+00:00","event":"http_request","request_id":"0b25d31bdbb64f889de456db36df360b","method":"POST","route":"/api/v1/plans","status":403,"role":"planner","duration_ms":1.237}
+{"timestamp":"2026-12-19T14:10:35.507804+00:00","event":"http_request","request_id":"ebfb3cde41304757a07859122e2eb366","method":"POST","route":"/api/v1/plans","status":413,"role":"planner","duration_ms":0.291}
+{"timestamp":"2026-12-19T14:10:35.510117+00:00","event":"http_request","request_id":"cb1ffced3b8c4c72826170ca54a5d12e","method":"POST","route":"/api/v1/plans","status":400,"role":"planner","duration_ms":0.138}
+{"timestamp":"2026-12-19T14:10:35.512637+00:00","event":"http_request","request_id":"c0910f11a153486c847fc605eb51326a","method":"POST","route":"/api/v1/plans","status":403,"role":"planner","duration_ms":0.12}
+ok
+test_fail_closed_and_no_credential_overwrite (integration.test_secure_api.SecuredAPITests.test_fail_closed_and_no_credential_overwrite) ... ok
+test_failure_window_does_not_block_valid_role (integration.test_secure_api.SecuredAPITests.test_failure_window_does_not_block_valid_role) ... {"timestamp":"2026-12-19T14:10:35.575713+00:00","event":"http_request","request_id":"6733284707364ce8942012e115ef99cb","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.103}
+{"timestamp":"2026-12-19T14:10:35.578857+00:00","event":"http_request","request_id":"126fb1012837410dac67d35b12bb03cf","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.156}
+{"timestamp":"2026-12-19T14:10:35.581595+00:00","event":"http_request","request_id":"72972016e476436cafaadc5e5ee3c4ed","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.076}
+{"timestamp":"2026-12-19T14:10:35.591266+00:00","event":"http_request","request_id":"750aa4a8829b45378d21570bd3841693","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.151}
+{"timestamp":"2026-12-19T14:10:35.600687+00:00","event":"http_request","request_id":"f8b4b09bac2d4666990f45ec54323c6d","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.864}
+{"timestamp":"2026-12-19T14:10:35.607118+00:00","event":"http_request","request_id":"e500e9cda7d848629886a6cb0baa251f","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.153}
+{"timestamp":"2026-12-19T14:10:35.610562+00:00","event":"http_request","request_id":"325515c29e724f4fb2898d4e781ec420","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.114}
+{"timestamp":"2026-12-19T14:10:35.616168+00:00","event":"http_request","request_id":"4de7171015a247f4b9a6bb65bf9845b7","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.118}
+{"timestamp":"2026-12-19T14:10:35.618986+00:00","event":"http_request","request_id":"6534db5012b14ff68b6e6b0e776a7eff","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.101}
+{"timestamp":"2026-12-19T14:10:35.624655+00:00","event":"http_request","request_id":"b4cf15c34fe3431c9b20c2b614fb9d4b","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.927}
+{"timestamp":"2026-12-19T14:10:35.631919+00:00","event":"http_request","request_id":"f46f9227a9e147e3b31ddfe798e33a1d","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.516}
+{"timestamp":"2026-12-19T14:10:35.635197+00:00","event":"http_request","request_id":"38940955b17c4cdc9510340bd69db844","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.154}
+{"timestamp":"2026-12-19T14:10:35.638437+00:00","event":"http_request","request_id":"f6d48ee74c87419090a0c9fcf2b7760d","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.125}
+{"timestamp":"2026-12-19T14:10:35.641290+00:00","event":"http_request","request_id":"71e7c52ece8340a08a32cc5dd7a9ef4c","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.098}
+{"timestamp":"2026-12-19T14:10:35.644347+00:00","event":"http_request","request_id":"d7300d84799249e492f9a69bf6e9a19b","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.107}
+{"timestamp":"2026-12-19T14:10:35.646793+00:00","event":"http_request","request_id":"9c482427a7fe4f3388e69b4454d38249","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.113}
+{"timestamp":"2026-12-19T14:10:35.650985+00:00","event":"http_request","request_id":"e76825a26520432eb66ed85c2d30ea3e","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.116}
+{"timestamp":"2026-12-19T14:10:35.655442+00:00","event":"http_request","request_id":"e7839137f0f04088b0e801f730755b0c","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.287}
+{"timestamp":"2026-12-19T14:10:35.661015+00:00","event":"http_request","request_id":"6af7229b52a34a53a22d9e7f4ad16c88","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.093}
+{"timestamp":"2026-12-19T14:10:35.665051+00:00","event":"http_request","request_id":"38c453eb6e304de79709137de3b70819","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.11}
+{"timestamp":"2026-12-19T14:10:35.667485+00:00","event":"http_request","request_id":"b6442318a3e744acb399ebe60d83f021","method":"GET","route":"/","status":429,"role":"anonymous","duration_ms":0.065}
+{"timestamp":"2026-12-19T14:10:35.671865+00:00","event":"http_request","request_id":"5ab775a6fa80408aaaca12264717f563","method":"GET","route":"/","status":200,"role":"viewer","duration_ms":1.9}
+ok
+test_limiter_clock_and_route_cardinality (integration.test_secure_api.SecuredAPITests.test_limiter_clock_and_route_cardinality) ... ok
+test_local_mode_remote_client_blocked (integration.test_secure_api.SecuredAPITests.test_local_mode_remote_client_blocked) ... {"timestamp":"2026-12-19T14:10:35.872957+00:00","event":"http_request","request_id":"dd23752498f24fa1a7b6b7f1921dec6c","method":"GET","route":"/","status":403,"role":"anonymous","duration_ms":0.096}
+{"timestamp":"2026-12-19T14:10:35.884690+00:00","event":"http_request","request_id":"f6d782d0ecbe49eabb19c42143ab5c9d","method":"GET","route":"/","status":200,"role":"local","duration_ms":6.317}
+ok
+test_missing_and_invalid_credentials_challenge (integration.test_secure_api.SecuredAPITests.test_missing_and_invalid_credentials_challenge) ... {"timestamp":"2026-12-19T14:10:35.906092+00:00","event":"http_request","request_id":"d34abd143b834322bdb92bcfd0132855","method":"GET","route":"/api/v1/status","status":401,"role":"anonymous","duration_ms":0.177}
+{"timestamp":"2026-12-19T14:10:35.909095+00:00","event":"http_request","request_id":"f7616e6d9b2c47b8a11ac2d32493b78d","method":"GET","route":"/api/v1/status","status":401,"role":"anonymous","duration_ms":0.114}
+{"timestamp":"2026-12-19T14:10:35.911473+00:00","event":"http_request","request_id":"d0cdee7508034737a4dfece74fe29fcc","method":"GET","route":"/api/v1/status","status":401,"role":"anonymous","duration_ms":0.093}
+ok
+test_plan_window_bounds_and_retry_after (integration.test_secure_api.SecuredAPITests.test_plan_window_bounds_and_retry_after) ... {"timestamp":"2026-12-19T14:10:35.928707+00:00","event":"http_request","request_id":"39430e07f35e4c56afddf24fef2ec437","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.661}
+{"timestamp":"2026-12-19T14:10:35.932163+00:00","event":"http_request","request_id":"5eb7fb4f73a14aeeaa5f554e61fa5ce3","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.598}
+{"timestamp":"2026-12-19T14:10:35.934636+00:00","event":"http_request","request_id":"e3cce2e48caa48d4a88bdb667121c4b8","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.334}
+{"timestamp":"2026-12-19T14:10:35.937451+00:00","event":"http_request","request_id":"eb31e4473cfa43009e18bc4cad8b5b4f","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.462}
+{"timestamp":"2026-12-19T14:10:35.939909+00:00","event":"http_request","request_id":"c5f9fc46eae0400194e7de754a2fa47e","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.374}
+{"timestamp":"2026-12-19T14:10:35.945412+00:00","event":"http_request","request_id":"f0faa96003e141b38ff95e7af2bca791","method":"POST","route":"/api/v1/plans","status":429,"role":"planner","duration_ms":0.15}
+ok
+test_protected_assets_and_openapi_no_cdn_docs (integration.test_secure_api.SecuredAPITests.test_protected_assets_and_openapi_no_cdn_docs) ... {"timestamp":"2026-12-19T14:10:35.971632+00:00","event":"http_request","request_id":"b4850682ff7a485396b130a725199224","method":"GET","route":"/","status":401,"role":"anonymous","duration_ms":0.202}
+{"timestamp":"2026-12-19T14:10:35.981452+00:00","event":"http_request","request_id":"a4f49edce2324ebbb37a80a3d1fc373e","method":"GET","route":"/assets/{file}","status":401,"role":"anonymous","duration_ms":0.104}
+{"timestamp":"2026-12-19T14:10:35.988103+00:00","event":"http_request","request_id":"8d386e9ab71c49978f5f9178e3a0ad3c","method":"GET","route":"/","status":200,"role":"viewer","duration_ms":2.249}
+{"timestamp":"2026-12-19T14:10:35.994174+00:00","event":"http_request","request_id":"283e80483fef4b8fa04d9d702af426c0","method":"GET","route":"/assets/{file}","status":200,"role":"viewer","duration_ms":1.91}
+{"timestamp":"2026-12-19T14:10:36.210827+00:00","event":"http_request","request_id":"7224b7534d5e4ef1a853fb0c545e2aae","method":"GET","route":"/openapi.json","status":200,"role":"viewer","duration_ms":212.194}
+{"timestamp":"2026-12-19T14:10:36.217269+00:00","event":"http_request","request_id":"26d987b9a93145d182aef33c4f3ef439","method":"GET","route":"/docs","status":404,"role":"planner","duration_ms":0.445}
+ok
+test_public_liveness_not_readiness (integration.test_secure_api.SecuredAPITests.test_public_liveness_not_readiness) ... {"timestamp":"2026-12-19T14:10:36.263107+00:00","event":"http_request","request_id":"a5f2315358634685885427201b0878bc","method":"GET","route":"/health","status":200,"role":"probe","duration_ms":1.178}
+{"timestamp":"2026-12-19T14:10:36.286874+00:00","event":"http_request","request_id":"dcb221041a4041869353695d3097eb56","method":"GET","route":"/ready","status":503,"role":"probe","duration_ms":20.952}
+ok
+test_viewer_read_only_and_planner_role (integration.test_secure_api.SecuredAPITests.test_viewer_read_only_and_planner_role) ... {"timestamp":"2026-12-19T14:10:36.330935+00:00","event":"http_request","request_id":"6ffa80c21e73448baeee861b6009726d","method":"GET","route":"/api/v1/status","status":200,"role":"viewer","duration_ms":19.792}
+{"timestamp":"2026-12-19T14:10:36.334933+00:00","event":"http_request","request_id":"df4a242b5f1d43f99620996bf37714a9","method":"POST","route":"/api/v1/plans","status":403,"role":"viewer","duration_ms":0.107}
+{"timestamp":"2026-12-19T14:10:36.337255+00:00","event":"http_request","request_id":"11b32fb730174b2ba0a9a62288a63985","method":"GET","route":"/metrics","status":403,"role":"viewer","duration_ms":0.232}
+{"timestamp":"2026-12-19T14:10:36.368425+00:00","event":"http_request","request_id":"2e192f34b5a34429b0c21ed61fdf01f3","method":"GET","route":"/api/v1/status","status":200,"role":"planner","duration_ms":28.102}
+{"timestamp":"2026-12-19T14:10:36.372693+00:00","event":"http_request","request_id":"2a002bdbc75845608cc1fbb6f8a7d3c8","method":"POST","route":"/api/v1/plans","status":422,"role":"planner","duration_ms":0.585}
+ok
+test_adapter_registry_reads_only_market_observations (integration.test_world_pipeline.WorldPipelineTests.test_adapter_registry_reads_only_market_observations) ... ok
+test_corruption_detected (integration.test_world_pipeline.WorldPipelineTests.test_corruption_detected) ... ok
+test_manifest_integrity (integration.test_world_pipeline.WorldPipelineTests.test_manifest_integrity) ... ok
+test_never_overwrite_existing_world (integration.test_world_pipeline.WorldPipelineTests.test_never_overwrite_existing_world) ... ok
+test_replay_chronological_and_observable_only (integration.test_world_pipeline.WorldPipelineTests.test_replay_chronological_and_observable_only) ... ok
+test_same_config_same_dataset (integration.test_world_pipeline.WorldPipelineTests.test_same_config_same_dataset) ... ok
+test_active_position_limit_across_decision_dates (unit.test_backtest_accounting.AccountingTests.test_active_position_limit_across_decision_dates) ... ok
+test_budget_and_city_cap_overlap (unit.test_backtest_accounting.AccountingTests.test_budget_and_city_cap_overlap) ... ok
+test_different_settlement_key_rejected (unit.test_backtest_accounting.AccountingTests.test_different_settlement_key_rejected) ... ok
+test_future_history_rejected (unit.test_backtest_accounting.AccountingTests.test_future_history_rejected) ... ok
+test_golden_incremental_accounting (unit.test_backtest_accounting.AccountingTests.test_golden_incremental_accounting) ... ok
+test_invalid_historical_lag_rejected (unit.test_backtest_accounting.AccountingTests.test_invalid_historical_lag_rejected) ... ok
+test_last_year_policy_uses_completed_past_input (unit.test_backtest_accounting.AccountingTests.test_last_year_policy_uses_completed_past_input) ... ok
+test_lot_violations_rejected (unit.test_backtest_accounting.AccountingTests.test_lot_violations_rejected) ... ok
+test_policy_drawdown_and_no_prebuy_counterfactual (unit.test_backtest_accounting.AccountingTests.test_policy_drawdown_and_no_prebuy_counterfactual) ... ok
+test_salvage_only_for_unsold_units (unit.test_backtest_accounting.AccountingTests.test_salvage_only_for_unsold_units) ... ok
+test_seeded_random_reproducible (unit.test_backtest_accounting.AccountingTests.test_seeded_random_reproducible) ... ok
+test_total_loss_when_no_sale_and_no_salvage (unit.test_backtest_accounting.AccountingTests.test_total_loss_when_no_sale_and_no_salvage) ... ok
+test_calibration_shapes_and_source_hashes (unit.test_benchmarks.BenchmarkAdapterTests.test_calibration_shapes_and_source_hashes) ... ok
+test_flight_quote_is_not_booking (unit.test_benchmarks.BenchmarkAdapterTests.test_flight_quote_is_not_booking) ... ok
+test_hotel_source_fields (unit.test_benchmarks.BenchmarkAdapterTests.test_hotel_source_fields) ... ok
+test_malformed_source_fails_with_context (unit.test_benchmarks.BenchmarkAdapterTests.test_malformed_source_fails_with_context) ... ok
+test_source_license_attestation (unit.test_benchmarks.BenchmarkAdapterTests.test_source_license_attestation) ... ok
+test_default_policy (unit.test_config.ConfigTests.test_default_policy) ... ok
+test_invalid_alpha_rejected (unit.test_config.ConfigTests.test_invalid_alpha_rejected) ... ok
+test_invalid_budget_rejected (unit.test_config.ConfigTests.test_invalid_budget_rejected) ... ok
+test_invalid_currency_rejected (unit.test_config.ConfigTests.test_invalid_currency_rejected) ... ok
+test_invalid_history_rejected (unit.test_config.ConfigTests.test_invalid_history_rejected) ... ok
+test_invalid_loss_target_rejected (unit.test_config.ConfigTests.test_invalid_loss_target_rejected) ... ok
+test_invalid_quantiles_rejected (unit.test_config.ConfigTests.test_invalid_quantiles_rejected) ... ok
+test_profile_change_updates_target_and_hash (unit.test_config.ConfigTests.test_profile_change_updates_target_and_hash) ... ok
+test_stable_fingerprint (unit.test_config.ConfigTests.test_stable_fingerprint) ... ok
+test_unknown_keys_rejected (unit.test_config.ConfigTests.test_unknown_keys_rejected) ... ok
+test_booking_requires_correct_lead_and_agent (unit.test_data_contracts.DataContractTests.test_booking_requires_correct_lead_and_agent) ... ok
+test_observation_reconciliation (unit.test_data_contracts.DataContractTests.test_observation_reconciliation) ... ok
+test_oracle_reconciliation (unit.test_data_contracts.DataContractTests.test_oracle_reconciliation) ... ok
+test_budget_reconciliation (unit.test_domain.DomainTests.test_budget_reconciliation) ... ok
+test_flight_departure_timezone_required (unit.test_domain.DomainTests.test_flight_departure_timezone_required) ... ok
+test_hotel_rate_plan_required (unit.test_domain.DomainTests.test_hotel_rate_plan_required) ... ok
+test_invalid_buy_date_rejected (unit.test_domain.DomainTests.test_invalid_buy_date_rejected) ... ok
+test_invalid_lot_rejected (unit.test_domain.DomainTests.test_invalid_lot_rejected) ... ok
+test_invalid_salvage_rejected (unit.test_domain.DomainTests.test_invalid_salvage_rejected) ... ok
+test_money_decimal (unit.test_domain.DomainTests.test_money_decimal) ... ok
+test_disruption_takes_precedence_over_surge (unit.test_event_scout.ScoutTests.test_disruption_takes_precedence_over_surge) ... ok
+test_expired_and_outside_horizon_excluded (unit.test_event_scout.ScoutTests.test_expired_and_outside_horizon_excluded) ... ok
+test_future_event_not_visible (unit.test_event_scout.ScoutTests.test_future_event_not_visible) ... ok
+test_future_notice_not_visible_even_if_published (unit.test_event_scout.ScoutTests.test_future_notice_not_visible_even_if_published) ... ok
+test_horizon_does_not_change_visibility_audit (unit.test_event_scout.ScoutTests.test_horizon_does_not_change_visibility_audit) ... ok
+test_inclusive_announcement_and_service_boundary (unit.test_event_scout.ScoutTests.test_inclusive_announcement_and_service_boundary) ... ok
+test_mismatch_fails_even_for_screened_out_row (unit.test_event_scout.ScoutTests.test_mismatch_fails_even_for_screened_out_row) ... ok
+test_no_cross_city_or_nonoverlapping_service_match (unit.test_event_scout.ScoutTests.test_no_cross_city_or_nonoverlapping_service_match) ... ok
+test_no_leakage_from_future_event_changes (unit.test_event_scout.ScoutTests.test_no_leakage_from_future_event_changes) ... ok
+test_notice_duplicate_and_unknown_city_rejected (unit.test_event_scout.ScoutTests.test_notice_duplicate_and_unknown_city_rejected) ... ok
+test_notice_invalid_timestamps_and_extra_multiplier (unit.test_event_scout.ScoutTests.test_notice_invalid_timestamps_and_extra_multiplier) ... ok
+test_overlap_deduplicates_total_not_per_event (unit.test_event_scout.ScoutTests.test_overlap_deduplicates_total_not_per_event) ... ok
+test_preview_bounded_and_screened_out_visible (unit.test_event_scout.ScoutTests.test_preview_bounded_and_screened_out_visible) ... ok
+test_invalid_reference_duplicates (unit.test_explanations.ArtifactTests.test_invalid_reference_duplicates) ... ok
+test_rehashed_nonadditive_or_wrong_prediction_rejected (unit.test_explanations.ArtifactTests.test_rehashed_nonadditive_or_wrong_prediction_rejected) ... ok
+test_rehashed_wrong_lineage_rejected (unit.test_explanations.ArtifactTests.test_rehashed_wrong_lineage_rejected) ... ok
+test_valid_artifact_and_no_overwrite (unit.test_explanations.ArtifactTests.test_valid_artifact_and_no_overwrite) ... ok
+test_complete_partition (unit.test_explanations.ShapleyTests.test_complete_partition) ... ok
+test_linear_exact_and_dummy (unit.test_explanations.ShapleyTests.test_linear_exact_and_dummy) ... ok
+test_nonfinite_and_wrong_shape (unit.test_explanations.ShapleyTests.test_nonfinite_and_wrong_shape) ... ok
+test_requires_explicit_model_trust (unit.test_explanations.ShapleyTests.test_requires_explicit_model_trust) ... ok
+test_symmetric_interaction_shared_equally (unit.test_explanations.ShapleyTests.test_symmetric_interaction_shared_equally) ... ok
+test_calendar_cyclical_bounds (unit.test_feature_point_in_time.PointInTimeTests.test_calendar_cyclical_bounds) ... ok
+test_event_effect_at_exact_announcement (unit.test_feature_point_in_time.PointInTimeTests.test_event_effect_at_exact_announcement) ... ok
+test_event_not_visible_before_announcement (unit.test_feature_point_in_time.PointInTimeTests.test_event_not_visible_before_announcement) ... ok
+test_exact_same_timestamp_completion_excluded (unit.test_feature_point_in_time.PointInTimeTests.test_exact_same_timestamp_completion_excluded) ... ok
+test_first_observation_does_not_guess_interval (unit.test_feature_point_in_time.PointInTimeTests.test_first_observation_does_not_guess_interval) ... ok
+test_future_completed_service_cannot_change_earlier_features (unit.test_feature_point_in_time.PointInTimeTests.test_future_completed_service_cannot_change_earlier_features) ... ok
+test_golden_pace_and_scarcity (unit.test_feature_point_in_time.PointInTimeTests.test_golden_pace_and_scarcity) ... ok
+test_label_arithmetic_and_suffix_changes_do_not_change_features (unit.test_feature_point_in_time.PointInTimeTests.test_label_arithmetic_and_suffix_changes_do_not_change_features) ... ok
+test_metadata_never_model_inputs (unit.test_feature_point_in_time.PointInTimeTests.test_metadata_never_model_inputs) ... ok
+test_missing_history_not_zero_imputed (unit.test_feature_point_in_time.PointInTimeTests.test_missing_history_not_zero_imputed) ... ok
+test_prior_year_join_if_complete (unit.test_feature_point_in_time.PointInTimeTests.test_prior_year_join_if_complete) ... ok
+test_split_purges_labels_crossing_boundaries (unit.test_feature_point_in_time.PointInTimeTests.test_split_purges_labels_crossing_boundaries) ... ok
+test_conformal_widening_and_cap (unit.test_forecast.ForecastTests.test_conformal_widening_and_cap) ... ok
+test_explicit_settings (unit.test_forecast.ForecastTests.test_explicit_settings) ... ok
+test_exposure_weighted_brier (unit.test_forecast.ForecastTests.test_exposure_weighted_brier) ... ok
+test_feature_allowlist_excludes_targets_and_metadata (unit.test_forecast.ForecastTests.test_feature_allowlist_excludes_targets_and_metadata) ... ok
+test_naive_missing_prior_and_bounds (unit.test_forecast.ForecastTests.test_naive_missing_prior_and_bounds) ... ok
+test_non_crossing_bounded_quantiles (unit.test_forecast.ForecastTests.test_non_crossing_bounded_quantiles) ... ok
+test_pinball_coverage_wape (unit.test_forecast.ForecastTests.test_pinball_coverage_wape) ... ok
+test_train_only_vocabulary_and_unseen_categories (unit.test_forecast.ForecastTests.test_train_only_vocabulary_and_unseen_categories) ... ok
+test_backup_verified_and_source_unchanged (unit.test_live_backup.LiveBackupTests.test_backup_verified_and_source_unchanged) ... ok
+test_corrupt_source_does_not_publish (unit.test_live_backup.LiveBackupTests.test_corrupt_source_does_not_publish) ... ok
+test_no_overwrite_or_source_replacement (unit.test_live_backup.LiveBackupTests.test_no_overwrite_or_source_replacement) ... ok
+test_dotenv_bom_quotes_and_unrelated_keys (unit.test_live_credentials.CredentialTests.test_dotenv_bom_quotes_and_unrelated_keys) ... ok
+test_duplicate_bad_encoding_and_size_redacted (unit.test_live_credentials.CredentialTests.test_duplicate_bad_encoding_and_size_redacted) ... ok
+test_missing_file_returns_environment_only (unit.test_live_credentials.CredentialTests.test_missing_file_returns_environment_only) ... ok
+test_poll_uses_project_dotenv_without_mutating_environment (unit.test_live_credentials.CredentialTests.test_poll_uses_project_dotenv_without_mutating_environment) ... ok
+test_shell_precedence_including_explicit_empty (unit.test_live_credentials.CredentialTests.test_shell_precedence_including_explicit_empty) ... ok
+test_child_failure_stops_other_and_api_env_excludes_keys (unit.test_live_credentials.LauncherTests.test_child_failure_stops_other_and_api_env_excludes_keys) ... ok
+test_cli_defaults_and_validation (unit.test_live_credentials.LauncherTests.test_cli_defaults_and_validation) ... ok
+test_command_construction_is_loopback_and_no_credentials (unit.test_live_credentials.LauncherTests.test_command_construction_is_loopback_and_no_credentials) ... ok
+test_interrupt_stops_both (unit.test_live_credentials.LauncherTests.test_interrupt_stops_both) ... ok
+test_secured_launcher_sets_required_mode_only_on_api (unit.test_live_credentials.LauncherTests.test_secured_launcher_sets_required_mode_only_on_api) ... ok
+test_duplicate_changed_event_is_partial (unit.test_live_feed.ProviderTests.test_duplicate_changed_event_is_partial) ... ok
+test_event_uses_ist_and_source_scope (unit.test_live_feed.ProviderTests.test_event_uses_ist_and_source_scope) ... ok
+test_invalid_event_rejected_with_partial_valid_rows (unit.test_live_feed.ProviderTests.test_invalid_event_rejected_with_partial_valid_rows) ... ok
+test_missing_page_contract_is_failure_not_empty (unit.test_live_feed.ProviderTests.test_missing_page_contract_is_failure_not_empty) ... ok
+test_page_cap_and_overflow_are_partial (unit.test_live_feed.ProviderTests.test_page_cap_and_overflow_are_partial) ... ok
+test_predicthq_signed_header_pagination_never_follows_url (unit.test_live_feed.ProviderTests.test_predicthq_signed_header_pagination_never_follows_url) ... ok
+test_weather_missing_value_partial_not_zero (unit.test_live_feed.ProviderTests.test_weather_missing_value_partial_not_zero) ... ok
+test_weather_uses_demo_and_commercial_endpoint (unit.test_live_feed.ProviderTests.test_weather_uses_demo_and_commercial_endpoint) ... ok
+test_weather_wrong_units_fail_closed (unit.test_live_feed.ProviderTests.test_weather_wrong_units_fail_closed) ... ok
+test_all_bad_records_do_not_publish_empty_success (unit.test_live_feed.StoreTests.test_all_bad_records_do_not_publish_empty_success) ... ok
+test_auth_failure_defers_remaining_city_requests (unit.test_live_feed.StoreTests.test_auth_failure_defers_remaining_city_requests) ... ok
+test_corruption_rejected (unit.test_live_feed.StoreTests.test_corruption_rejected) ... ok
+test_empty_read_does_not_create_db (unit.test_live_feed.StoreTests.test_empty_read_does_not_create_db) ... ok
+test_failed_refresh_retains_previous_and_marks_stale (unit.test_live_feed.StoreTests.test_failed_refresh_retains_previous_and_marks_stale) ... ok
+test_freshness_expiry_and_pagination (unit.test_live_feed.StoreTests.test_freshness_expiry_and_pagination) ... ok
+test_invalid_token_no_network (unit.test_live_feed.StoreTests.test_invalid_token_no_network) ... ok
+test_missing_keys_no_network_and_not_fabricated (unit.test_live_feed.StoreTests.test_missing_keys_no_network_and_not_fabricated) ... ok
+test_provider_payload_persists_without_credentials (unit.test_live_feed.StoreTests.test_provider_payload_persists_without_credentials) ... ok
+test_repeat_snapshots_first_seen_and_revision (unit.test_live_feed.StoreTests.test_repeat_snapshots_first_seen_and_revision) ... ok
+test_valid_empty_snapshot_removes_old_rows_without_claiming_cancellation (unit.test_live_feed.StoreTests.test_valid_empty_snapshot_removes_old_rows_without_claiming_cancellation) ... ok
+test_verify_history_audits_prior_nonlatest_batch (unit.test_live_feed.StoreTests.test_verify_history_audits_prior_nonlatest_batch) ... ok
+test_auth_failure_does_not_retry_or_leak_secret (unit.test_live_feed.TransportTests.test_auth_failure_does_not_retry_or_leak_secret) ... ok
+test_long_retry_after_defers (unit.test_live_feed.TransportTests.test_long_retry_after_defers) ... ok
+test_nonfinite_oversized_and_unknown_endpoint (unit.test_live_feed.TransportTests.test_nonfinite_oversized_and_unknown_endpoint) ... ok
+test_retry_network_and_success (unit.test_live_feed.TransportTests.test_retry_network_and_success) ... ok
+test_decision_limit_still_updates_held_checkpoint (unit.test_live_replay.LiveReplayTests.test_decision_limit_still_updates_held_checkpoint) ... ok
+test_exact_cash_balance_and_exposures (unit.test_live_replay.LiveReplayTests.test_exact_cash_balance_and_exposures) ... ok
+test_explicit_stress_freezes_and_latches (unit.test_live_replay.LiveReplayTests.test_explicit_stress_freezes_and_latches) ... ok
+test_invalid_stress_settings (unit.test_live_replay.LiveReplayTests.test_invalid_stress_settings) ... ok
+test_losses_threshold_and_zero_policy (unit.test_live_replay.LiveReplayTests.test_losses_threshold_and_zero_policy) ... ok
+test_maturity_feed_rejects_early_and_late_outcomes (unit.test_live_replay.LiveReplayTests.test_maturity_feed_rejects_early_and_late_outcomes) ... ok
+test_no_duplicate_product_service_purchase (unit.test_live_replay.LiveReplayTests.test_no_duplicate_product_service_purchase) ... ok
+test_no_future_label_changes_purchase_before_maturity (unit.test_live_replay.LiveReplayTests.test_no_future_label_changes_purchase_before_maturity) ... ok
+test_no_prebuy_baseline (unit.test_live_replay.LiveReplayTests.test_no_prebuy_baseline) ... ok
+test_non_utc_cutoff_rejected (unit.test_live_replay.LiveReplayTests.test_non_utc_cutoff_rejected) ... ok
+test_reject_tampered_buy_after_freeze (unit.test_live_replay.LiveReplayTests.test_reject_tampered_buy_after_freeze) ... ok
+test_reject_unqualified_tampered_lot (unit.test_live_replay.LiveReplayTests.test_reject_unqualified_tampered_lot) ... ok
+test_replay_verifies_without_running_solver (unit.test_live_replay.LiveReplayTests.test_replay_verifies_without_running_solver) ... ok
+test_stress_not_applied_before_onset (unit.test_live_replay.LiveReplayTests.test_stress_not_applied_before_onset) ... ok
+test_cancellation_not_deducted_twice (unit.test_opportunity.OpportunityTests.test_cancellation_not_deducted_twice) ... ok
+test_contract_minimum_overrides_policy (unit.test_opportunity.OpportunityTests.test_contract_minimum_overrides_policy) ... ok
+test_crossing_quantiles_invalid (unit.test_opportunity.OpportunityTests.test_crossing_quantiles_invalid) ... ok
+test_flight_requires_departure_and_route (unit.test_opportunity.OpportunityTests.test_flight_requires_departure_and_route) ... ok
+test_grid_cash_incremental_accounting (unit.test_opportunity.OpportunityTests.test_grid_cash_incremental_accounting) ... ok
+test_independent_grid_reconciles_exact_hand_calculation (unit.test_opportunity.OpportunityTests.test_independent_grid_reconciles_exact_hand_calculation) ... ok
+test_mismatched_pair_or_overcapacity_rejected (unit.test_opportunity.OpportunityTests.test_mismatched_pair_or_overcapacity_rejected) ... ok
+test_negative_all_scenarios_rejected (unit.test_opportunity.OpportunityTests.test_negative_all_scenarios_rejected) ... ok
+test_policy_minimum_overrides_contract (unit.test_opportunity.OpportunityTests.test_policy_minimum_overrides_contract) ... ok
+test_profitable_minimum_lot (unit.test_opportunity.OpportunityTests.test_profitable_minimum_lot) ... ok
+test_rank_across_cutoffs_rejected (unit.test_opportunity.OpportunityTests.test_rank_across_cutoffs_rejected) ... ok
+test_rank_is_per_snapshot_and_stable_under_shuffle (unit.test_opportunity.OpportunityTests.test_rank_is_per_snapshot_and_stable_under_shuffle) ... ok
+test_rejected_rows_have_no_rank (unit.test_opportunity.OpportunityTests.test_rejected_rows_have_no_rank) ... ok
+test_risk_aversion_penalizes_downside (unit.test_opportunity.OpportunityTests.test_risk_aversion_penalizes_downside) ... ok
+test_tiny_budget_cannot_buy_min_lot (unit.test_opportunity.OpportunityTests.test_tiny_budget_cannot_buy_min_lot) ... ok
+test_weights_validation (unit.test_opportunity.OpportunityTests.test_weights_validation) ... ok
+test_zero_capacity_screened_without_economics (unit.test_opportunity.OpportunityTests.test_zero_capacity_screened_without_economics) ... ok
+test_budget_and_profile_rescore_not_reuse_minimum_lot_gate (unit.test_optimizer.OptimizerTests.test_budget_and_profile_rescore_not_reuse_minimum_lot_gate) ... ok
+test_capital_exact_and_min_lot (unit.test_optimizer.OptimizerTests.test_capital_exact_and_min_lot) ... ok
+test_ceiling_recomputes_cost_and_roi (unit.test_optimizer.OptimizerTests.test_ceiling_recomputes_cost_and_roi) ... ok
+test_city_constraint_total_not_individual (unit.test_optimizer.OptimizerTests.test_city_constraint_total_not_individual) ... ok
+test_cvar_nonnegative_loss (unit.test_optimizer.OptimizerTests.test_cvar_nonnegative_loss) ... ok
+test_cvar_worst_partial_mass (unit.test_optimizer.OptimizerTests.test_cvar_worst_partial_mass) ... ok
+test_duplicate_position_rejected (unit.test_optimizer.OptimizerTests.test_duplicate_position_rejected) ... ok
+test_empty_plan (unit.test_optimizer.OptimizerTests.test_empty_plan) ... ok
+test_explicit_cash_budget_limit (unit.test_optimizer.OptimizerTests.test_explicit_cash_budget_limit) ... ok
+test_max_positions_constraint (unit.test_optimizer.OptimizerTests.test_max_positions_constraint) ... ok
+test_milp_matches_bruteforce_small_problem (unit.test_optimizer.OptimizerTests.test_milp_matches_bruteforce_small_problem) ... ok
+test_newsvendor_golden (unit.test_optimizer.OptimizerTests.test_newsvendor_golden) ... ok
+test_no_more_than_high_addressable_or_capacity (unit.test_optimizer.OptimizerTests.test_no_more_than_high_addressable_or_capacity) ... ok
+test_regime_counts_exact_2000 (unit.test_optimizer.OptimizerTests.test_regime_counts_exact_2000) ... ok
+test_regime_nondivisible_count (unit.test_optimizer.OptimizerTests.test_regime_nondivisible_count) ... ok
+test_risk_cap_rejects_modeled_loss (unit.test_optimizer.OptimizerTests.test_risk_cap_rejects_modeled_loss) ... ok
+test_risk_profile_changes_choice (unit.test_optimizer.OptimizerTests.test_risk_profile_changes_choice) ... ok
+test_route_concentration_across_suppliers (unit.test_optimizer.OptimizerTests.test_route_concentration_across_suppliers) ... ok
+test_settings_reject_unordered_sweep_and_limits (unit.test_optimizer.OptimizerTests.test_settings_reject_unordered_sweep_and_limits) ... ok
+test_snapshot_duplicate_rejected (unit.test_optimizer.OptimizerTests.test_snapshot_duplicate_rejected) ... ok
+test_solver_no_incumbent_fallback (unit.test_optimizer.OptimizerTests.test_solver_no_incumbent_fallback) ... ok
+test_stop_loss_report_not_live (unit.test_optimizer.OptimizerTests.test_stop_loss_report_not_live) ... ok
+test_supplier_constraint_shared_across_cities (unit.test_optimizer.OptimizerTests.test_supplier_constraint_shared_across_cities) ... ok
+test_sweep_budgets_and_finite_difference (unit.test_optimizer.OptimizerTests.test_sweep_budgets_and_finite_difference) ... ok
+test_too_few_scenarios_rejected (unit.test_optimizer.OptimizerTests.test_too_few_scenarios_rejected) ... ok
+test_cannot_override_approval_required (unit.test_playbook.PlaybookTests.test_cannot_override_approval_required) ... ok
+test_changed_quote_even_below_ceiling_requires_reoptimization (unit.test_playbook.PlaybookTests.test_changed_quote_even_below_ceiling_requires_reoptimization) ... ok
+test_checkpoint_is_after_decision_and_before_service (unit.test_playbook.PlaybookTests.test_checkpoint_is_after_decision_and_before_service) ... ok
+test_checkpoint_target_uses_integer_ceiling (unit.test_playbook.PlaybookTests.test_checkpoint_target_uses_integer_ceiling) ... ok
+test_no_review_window_when_service_buffer_exceeds_lead (unit.test_playbook.PlaybookTests.test_no_review_window_when_service_buffer_exceeds_lead) ... ok
+test_policy_fingerprint (unit.test_playbook.PlaybookTests.test_policy_fingerprint) ... ok
+test_policy_validation (unit.test_playbook.PlaybookTests.test_policy_validation) ... ok
+test_position_preserves_optimizer_economics (unit.test_playbook.PlaybookTests.test_position_preserves_optimizer_economics) ... ok
+test_quote_deadline_preserves_cutoff_and_caps (unit.test_playbook.PlaybookTests.test_quote_deadline_preserves_cutoff_and_caps) ... ok
+test_reject_tampered_position_capital (unit.test_playbook.PlaybookTests.test_reject_tampered_position_capital) ... ok
+test_select_exact_budget_not_nearest (unit.test_playbook.PlaybookTests.test_select_exact_budget_not_nearest) ... ok
+test_topup_only_when_prior_year_comparison_available (unit.test_playbook.PlaybookTests.test_topup_only_when_prior_year_comparison_available) ... ok
+test_trigger_gate_uses_screening_config (unit.test_playbook.PlaybookTests.test_trigger_gate_uses_screening_config) ... ok
+test_trigger_numeric_threshold_validation (unit.test_playbook.PlaybookTests.test_trigger_numeric_threshold_validation) ... ok
+test_unconfirmed_inquiry_excludes_small_central_demand (unit.test_playbook.PlaybookTests.test_unconfirmed_inquiry_excludes_small_central_demand) ... ok
+test_zero_buffer_still_before_service (unit.test_playbook.PlaybookTests.test_zero_buffer_still_before_service) ... ok
+test_duplicate_registration_rejected (unit.test_registry.RegistryTests.test_duplicate_registration_rejected) ... ok
+test_explicit_registration_and_selection (unit.test_registry.RegistryTests.test_explicit_registration_and_selection) ... ok
+test_missing_registration_fails_closed (unit.test_registry.RegistryTests.test_missing_registration_fails_closed) ... ok
+test_calendar_months (unit.test_simulator.SimulatorTests.test_calendar_months) ... ok
+test_cancellations_bounded_by_inventory (unit.test_simulator.SimulatorTests.test_cancellations_bounded_by_inventory) ... ok
+test_catalog_granularity (unit.test_simulator.SimulatorTests.test_catalog_granularity) ... ok
+test_event_announcement_no_future_leakage (unit.test_simulator.SimulatorTests.test_event_announcement_no_future_leakage) ... ok
+test_flight_lead_time_golden (unit.test_simulator.SimulatorTests.test_flight_lead_time_golden) ... ok
+test_invalid_lead_weights (unit.test_simulator.SimulatorTests.test_invalid_lead_weights) ... ok
+test_seed_reproducibility (unit.test_simulator.SimulatorTests.test_seed_reproducibility) ... ok
+test_soldout_censoring_separates_oracle (unit.test_simulator.SimulatorTests.test_soldout_censoring_separates_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 275 tests in 11.899s
+
+OK

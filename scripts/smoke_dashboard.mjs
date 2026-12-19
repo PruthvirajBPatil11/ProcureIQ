@@ -117,3 +117,15 @@ if(payload.live){
   await waitFor(()=>!get("live-results").classList.contains("hidden"));
   console.log("PASS: live stored weather records, missing event credential, provider freshness and refresh.");
 }
+
+// Simulate a role change using the same real API fixture; server enforcement
+// is independently exercised by secured integration tests.
+payload.status={...payload.status,role:"viewer",access_mode:"required",can_generate:false};
+nav[0].handlers.click();
+await get("refresh-status").handlers.click();
+await waitFor(()=>get("access-role").textContent.includes("Viewer"));
+assert(get("generate").disabled);
+const posts=calls.filter(c=>c.opts?.method==="POST").length;
+await get("plan-form").handlers.submit({preventDefault(){}});
+assert.equal(calls.filter(c=>c.opts?.method==="POST").length,posts);
+console.log("PASS: viewer role labels and UI prevents plan submission (server authorization tested independently).");

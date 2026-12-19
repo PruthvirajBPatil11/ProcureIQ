@@ -4,14 +4,33 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
     security_opt:
       - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
     environment:
       PROCURE_IQ_ROOT: /app
       PROCURE_IQ_RUNS_DIR: /app/dashboard-runs
+      PROCURE_IQ_AUTH_MODE: required
+      PROCURE_IQ_ACCESS_FILE: /run/secrets/procureiq_access
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    secrets:
+      - procureiq_access
     volumes:
       - ./data:/app/data:ro
       - dashboard-runs:/app/dashboard-runs
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 128
 
 volumes:
   dashboard-runs:
+
+secrets:
+  procureiq_access:
+    file: ./.private/access.json

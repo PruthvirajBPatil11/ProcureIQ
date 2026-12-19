@@ -1,0 +1,5 @@
+PASS: recorded screening gates, central-case sensitivity, grouped Shapley drivers and allocation constraints.
+PASS: DOM logic smoke with actual saved API data: initial plan, budget POST, updated position rows, PDF link, ranking rows, forecast quantiles/history, stress replay and day scrubber.
+PASS: event cutoff, visible announcements, disruption filter, provenance and overlapping forecast rows.
+PASS: live stored weather records, missing event credential, provider freshness and refresh.
+PASS: viewer role labels and UI prevents plan submission (server authorization tested independently).

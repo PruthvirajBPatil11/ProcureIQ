@@ -2,7 +2,7 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 11 — explainable decision intelligence and live provider fetching.** Includes all earlier
+**Status: Phase 12 — secured local pilot, explainable decisions and live provider fetching.** Includes all earlier
 phases, verified forecasts and rankings, budget-sensitive optimization, human-review
 playbooks, rolling cash/holdings replay and simulated risk freeze. A same-origin FastAPI
 application serves the dashboard and versioned artifact/plan endpoints, with a
@@ -278,3 +278,17 @@ for the offline-selected rows, and price/demand sensitivity. Portfolio planner:
 inspect exact objective and constraint headroom. The API reads only verified
 artifacts; building attributions requires a trusted local Phase 4 model. See
 [Phase 11](docs/PHASE_11.md) and [explanation spec](docs/EXPLAINABILITY_SPEC.md).
+
+
+## Phase 12 — Secure local pilot
+```powershell
+procure-iq init-access
+procure-iq serve-live --secure --weather-mode demo
+```
+Use planner or viewer plus the matching generated key from the ignored local
+.private/credentials.json file. No plaintext keys are printed. Never commit .env
+or .private. Existing localhost-only unauthenticated demo remains available.
+Readiness: /ready; operations metrics: /metrics (planner). For backup and Docker,
+see [Phase 12](docs/PHASE_12.md) and [operations runbook](docs/OPERATIONS_RUNBOOK.md).
+The production-engineering profile is not a public deployment; actual Docker,
+hosted CI, security scans and Windows verification remain open.
