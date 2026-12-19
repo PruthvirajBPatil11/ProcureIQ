@@ -11,3 +11,8 @@ multiple seeds; no cherry-picked comparisons. Real data evaluation needed for a 
 Phase 3 builds observed-only features with separated future labels and chronological splits,
 purging cross-boundary label maturation. See FEATURE_SPEC.md and PHASE_03.md for the feature data contract.
 See PHASE_04.md and evidence/phase_04_metrics.json for measured forecast results; all synthetic.
+
+Phase 5 locks the ranking before joining test labels for isolated minimum-lot outcome diagnostics.
+Compare qualified vs feasible rejected and top-1 paired snapshots vs fixed current-quote margin
+and median-forecast ROI heuristics on the same cutoffs. Do not add profits across repeated product
+dates/lead times or claim portfolio performance. See PHASE_05.md and phase_05_evaluation.json.

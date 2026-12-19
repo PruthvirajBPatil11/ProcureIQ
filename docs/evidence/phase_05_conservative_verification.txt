@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "ranking_id": "201ba60727ed275ed1be988c2cad753028238e1cc495868e60d74925d4feb9b3",
+  "files": 2,
+  "candidate_count": 44226,
+  "qualified_count": 15703,
+  "snapshot_count": 87
+}

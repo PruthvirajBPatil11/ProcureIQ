@@ -1,0 +1,91 @@
+{
+  "annual_cost_of_capital": 0.1,
+  "budget": "1000000",
+  "candidate_count": 44226,
+  "candidate_count_by_type": {
+    "flight": 12636,
+    "hotel": 31590
+  },
+  "config_hash": "2ac8eb9b05caa99c51dc574794ede3e94e97e3c3ead1425822e4e235b022ad15",
+  "currency": "USD",
+  "dataset_id": "9a7e7c489f99c90f716b2ece3ddba940786292c2ccb4a10720d1a2d742f44d77",
+  "decision_scope": "independent_utc_cutoff_snapshots",
+  "economics": {
+    "addressable_share": 0.35,
+    "commission_rate": 0.1,
+    "prebuy_discount": 0.1,
+    "sale_quote_multiplier": 0.95
+  },
+  "feature_set_id": "898bfe1c882c26ca762cd28b3d4c92bbcf01159092c53effabe4d6f852a5f095",
+  "files": {
+    "daily_summary.csv": {
+      "bytes": 6210,
+      "sha256": "735b91eec78dc9b8492fb40a991073e24f147f55d7eafd22d73a163ff7f2068f"
+    },
+    "opportunities.csv.gz": {
+      "bytes": 4438714,
+      "sha256": "ed3070f87498f051694f015596ed9c9ab6fa1ba43487d65da471b90cc8e21d69"
+    }
+  },
+  "first_cutoff": "2026-09-20T00:00:00+00:00",
+  "forecast_id": "501c735864f0cef04e04a218f0a6d8b741f1170871f3abffb204c55278caeca1",
+  "horizon_days": 180,
+  "last_cutoff": "2026-12-15T00:00:00+00:00",
+  "limitations": [
+    "minimum-lot illustrative scenario estimates, not recommended purchase quantities",
+    "three-by-three independently weighted quantile grid; loss weight not calibrated",
+    "pointwise budget/city cap only; no allocation or portfolio/stop-loss enforcement",
+    "repeated product/service-date at different cutoffs are alternatives, not totals",
+    "static synthetic terms, accepted demand and conditional quote proxies only",
+    "no settlement outcomes read by the ranking pipeline; evaluation is separate",
+    "cancellation used as independent screen; not deducted again from net demand"
+  ],
+  "max_city_share": 0.35,
+  "provenance": "synthetic_not_tbo",
+  "qualified_count": 15703,
+  "qualified_count_by_type": {
+    "flight": 6487,
+    "hotel": 9216
+  },
+  "ranking_id": "201ba60727ed275ed1be988c2cad753028238e1cc495868e60d74925d4feb9b3",
+  "ranking_settings": {
+    "max_loss_weight": "0.35",
+    "max_predicted_cancellation_share": "0.2",
+    "min_expected_incremental_profit": "25",
+    "min_expected_incremental_roi": "0.05",
+    "min_median_sell_through": "0.75",
+    "min_risk_adjusted_roi": "0",
+    "scenario_weights": [
+      "0.2",
+      "0.6",
+      "0.2"
+    ]
+  },
+  "risk_profile": {
+    "min_lot_flight": 10,
+    "min_lot_hotel": 10,
+    "profile": "conservative",
+    "risk_aversion": 2.0,
+    "stop_loss_pct_of_budget": "5"
+  },
+  "schema_version": 1,
+  "screened_out_count": 28523,
+  "screened_out_reasons": {
+    "insufficient_capacity": 7033,
+    "loss_weight_above_limit": 20239,
+    "median_sell_through_below_hurdle": 21483,
+    "profit_below_hurdle": 20488,
+    "risk_adjusted_roi_below_hurdle": 21302,
+    "roi_below_hurdle": 20900
+  },
+  "snapshot_count": 87,
+  "snapshots_with_qualified": 76,
+  "source_split": "test",
+  "split_boundaries": {
+    "end_exclusive": "2026-12-19T00:00:00+00:00",
+    "rule": "cutoff assigns split; label maturity strictly before next boundary",
+    "test_start": "2026-09-20T00:00:00+00:00",
+    "validation_start": "2026-06-22T00:00:00+00:00"
+  },
+  "status": "completed"
+}

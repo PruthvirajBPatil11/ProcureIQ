@@ -9,7 +9,8 @@ This living record feeds the final PDF. Do not upgrade a claim without linked ev
 | 2 | PHASE_02.md, BACKTEST_SPEC.md, ADR 0004, evidence/phase_02_* | Reproducible chronological policy comparison; explicit synthetic financial accounting and report integrity |
 | 3 | PHASE_03.md, FEATURE_SPEC.md, ADR 0005, evidence/phase_03_* | Cutoff-safe features, physically separate targets, purged splits and feature provenance |
 | 4 | PHASE_04.md, FORECAST_SPEC.md, MODEL_CHOICES.md, ADR 0006, evidence/phase_04_* | Reproducible trained models, held-out evaluation, interval calibration and artifact integrity |
-| 5–14 | Pending | Pending |
+| 5 | PHASE_05.md, OPPORTUNITY_SPEC.md, ADR 0007, evidence/phase_05_* | Explainable economic screening, reproducible case-level outcome evaluation, ranked input integrity |
+| 6–14 | Pending | Pending |
 
 Final report sections: executive summary; problem analysis; solution and architecture; technologies
 and alternatives; data engineering; ML experiments; mathematical optimization; risk management;
@@ -68,3 +69,15 @@ serializable models and a hash-verifiable artifact directory. All 100 unittest m
 configuration and compilation passed; HTTP liveness 200. Price MAE improved, but intervals
 over-cover; cancellation model improvement is small. No ranking, optimization, financial
 return improvement, real data validation or serving readiness claimed.
+
+## Phase 4 Windows verification (user-reported)
+100 tests and 3 subtests passed in 29.28s; all seven estimators trained and 3/3 forecast
+files verified. Windows forecast ID aecafbb7ae96dc91ee788050800609ad3a080427a895ff33a71bc11d67ec3bd8;
+44,226 held-out predictions; counts and reported MAE/WAPE match local. User Git output confirms
+main -> main, commit 36d10fc. Metric reproducibility, not byte-level artifact identity.
+
+## Phase 5 local evidence
+See PHASE_05.md, OPPORTUNITY_SPEC.md, ADR 0007 and evidence/phase_05_* for measured ranking
+counts, configurable gates, synthetic independent minimum-lot evaluation and verification.
+No allocations executed, no portfolio CVaR or stop-loss enforcement. This evidence supports
+the identify-opportunities stage of the brief; the optimize-investment stage remains Phase 6.

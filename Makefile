@@ -34,3 +34,7 @@ features:
 .PHONY: forecasts
 forecasts:
 	$(PYTHON) -m procure_iq.core.cli train-forecasts --config $(CONFIG)
+
+.PHONY: opportunities
+opportunities:
+	$(PYTHON) -m procure_iq.core.cli rank-opportunities --config $(CONFIG)

@@ -21,8 +21,9 @@ synthetic observations, event simulation, integrity manifests and chronological 
 Phase 2 implements an offline historical market adapter and constrained baseline backtest
 with separate decision/outcome boundaries and verified accounting reports. Phase 3 implements point-in-time input features, separate labels and purged chronological splits.
 Phase 4 implements offline probabilistic forecasts, validation-based model selection, separate
-interval calibration and model artifact integrity validation. Ranking, optimization and production
-integration nodes remain future implementations.
+interval calibration and model artifact integrity validation. Phase 5 implements point-in-time,
+minimum-lot risk-adjusted opportunity ranking with reason-coded screening gates, independent
+snapshot rankings and artifact verification. Optimization and production integration remain future.
 API currently exposes liveness only.
 
 | Layer | Phase 0 | Planned MVP | Possible production evolution |
@@ -31,6 +32,7 @@ API currently exposes liveness only.
 | Streaming | Offline SQLite-ordered replay preview | Python replay | Kafka/Flink if throughput warrants |
 | Features | Reserved package | Point-in-time functions | Shared feature store |
 | ML | Forecast port | Quantile GBM | Tracked artifacts with MLflow |
+| Opportunity ranking | Reserved package | Cutoff-safe Decimal scoring | Versioned contract feed and monitored review |
 | Optimization | Allocator port | HiGHS scenario MILP | Scaled solver and async workers |
 | Serving | FastAPI liveness, Docker definition | Versioned API | Authenticated autoscaled service |
 | UI | Reserved package | Dashboard | Next.js enterprise workspace |

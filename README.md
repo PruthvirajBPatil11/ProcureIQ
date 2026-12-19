@@ -2,8 +2,8 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 4 — offline probabilistic forecasts.** Includes all earlier phases, train-only
-preprocessing, model comparison, calibrated intervals and checksummed model artifacts.
+**Status: Phase 5 — opportunity ranking.** Includes all earlier phases, verified probabilistic
+forecasts and cutoff-safe, minimum-lot economic screening with reason-coded decisions.
 No optimized allocations or stop-loss enforcement yet. External benchmark files are not bundled.
 
 ## Quick start
@@ -121,3 +121,24 @@ The output directory must not exist. See [Phase 4](docs/PHASE_04.md),
 [forecast contract](docs/FORECAST_SPEC.md), and [model choices](docs/MODEL_CHOICES.md).
 Model artifacts and predictions are generated locally and intentionally git-ignored.
 Never load an untrusted joblib artifact; hashes detect corruption but do not establish trust.
+
+## Phase 5 — Opportunity ranking
+
+Keep the full Phase 1 world, Phase 3 features and Phase 4 forecasts; no retraining required.
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -v
+procure-iq rank-opportunities
+procure-iq verify-ranking data/processed/opportunities/ranking-v1
+procure-iq ranking-preview data/processed/opportunities/ranking-v1 --limit 3
+procure-iq evaluate-ranking
+```
+The defaults reuse the existing world, features and forecasts. For another risk profile:
+```powershell
+procure-iq rank-opportunities --risk-profile configs/risk_profiles/conservative.yaml --out data/processed/opportunities/ranking-conservative-v1
+```
+If ranking/evaluation output exists, use a new output path; --ranking identifies an alternate
+ranking for evaluation. Expect 126 automated tests and all 44,226 test rows screened on the default
+world. A qualified row is suitable for simulated review, not a purchase. No portfolio allocation.
+All output data is git-ignored; measured evidence, configs and code are tracked.
+See [Phase 5](docs/PHASE_05.md) and [opportunity contract](docs/OPPORTUNITY_SPEC.md).

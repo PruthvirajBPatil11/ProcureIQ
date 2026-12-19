@@ -2,7 +2,7 @@
 
 import argparse
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import date, datetime
 import json
 from pathlib import Path
 import sys
@@ -72,6 +72,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     preview_fc = commands.add_parser("forecast-preview", help="preview saved held-out predictions")
     preview_fc.add_argument("output", type=Path)
     preview_fc.add_argument("--limit", type=int, default=2)
+    rank = commands.add_parser("rank-opportunities", help="screen held-out forecasts by cutoff")
+    rank.add_argument("--config", default="configs/default.yaml")
+    rank.add_argument("--settings", default="configs/opportunity.yaml")
+    rank.add_argument("--economics", default="configs/backtest.yaml")
+    rank.add_argument("--risk-profile", type=Path)
+    rank.add_argument("--dataset", type=Path, default=Path("data/synthetic/world-v1"))
+    rank.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    rank.add_argument("--forecasts", type=Path, default=Path("data/models/forecast-v1"))
+    rank.add_argument("--out", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    verify_rank = commands.add_parser("verify-ranking", help="verify ranking hashes and counts")
+    verify_rank.add_argument("output", type=Path)
+    preview_rank = commands.add_parser("ranking-preview", help="preview one UTC cutoff's ranks")
+    preview_rank.add_argument("output", type=Path)
+    preview_rank.add_argument("--as-of", type=date.fromisoformat)
+    preview_rank.add_argument("--limit", type=int, default=5)
+    evaluate_rank = commands.add_parser("evaluate-ranking", help="isolated synthetic outcome audit")
+    evaluate_rank.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    evaluate_rank.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    evaluate_rank.add_argument("--out", type=Path, default=Path("data/processed/opportunities/evaluation-v1"))
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -198,6 +217,43 @@ def main(argv: Sequence[str] | None = None) -> int:
             verify_forecasts(args.output)
             for row in islice(read_rows(args.output / "test_predictions.csv.gz"), args.limit):
                 print(json.dumps(row))
+        elif args.command == "rank-opportunities":
+            from procure_iq.opportunity.settings import load_opportunity_settings
+            from procure_iq.pipelines.rank import rank_opportunities
+            from procure_iq.simulate.settings import load_backtest_settings
+
+            result = rank_opportunities(
+                args.dataset,args.features,args.forecasts,args.out,
+                load_config(args.config,args.risk_profile),
+                load_opportunity_settings(args.settings),load_backtest_settings(args.economics),
+            )
+            emit({k:result[k] for k in (
+                "status","ranking_id","forecast_id","currency","candidate_count","qualified_count",
+                "screened_out_count","qualified_count_by_type","snapshot_count",
+                "snapshots_with_qualified","first_cutoff","last_cutoff",
+            )} | {"path":str(args.out),"portfolio_allocated":False})
+        elif args.command == "verify-ranking":
+            from procure_iq.pipelines.rank import verify_ranking
+
+            emit(verify_ranking(args.output))
+        elif args.command == "ranking-preview":
+            from procure_iq.pipelines.rank import preview_ranking
+
+            rows = preview_ranking(args.output,args.limit,args.as_of)
+            if not rows:
+                emit({"status":"no_qualified_opportunities","as_of":str(args.as_of)})
+            for row in rows:
+                print(json.dumps({k:row[k] for k in (
+                    "observed_at","rank","row_id","product_type","city","supplier","service_date",
+                    "lead_days","evaluated_units","max_units","financed_unit_cost","sale_p50",
+                    "addressable_p50","expected_incremental_profit","expected_incremental_roi",
+                    "loss_weight","worst_grid_incremental_profit","risk_adjusted_roi",
+                    "cancellation_share","known_event_count","pace_vs_prior_year_ratio","decision",
+                )}))
+        elif args.command == "evaluate-ranking":
+            from procure_iq.opportunity.evaluation import evaluate_ranking
+
+            emit(evaluate_ranking(args.ranking,args.features,args.out))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

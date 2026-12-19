@@ -1,0 +1,55 @@
+{
+  "current_quote_margin_top_per_same_snapshot": {
+    "mean_grid_loss_weight": 1.0,
+    "mean_realized_incremental_profit": -719.3238157894737,
+    "positive_fraction": 0.0,
+    "profit_mae": 102.79013157894737,
+    "realized_loss_fraction": 1.0,
+    "rows": 76
+  },
+  "evaluation_id": "2cd66725f1b58e8d57311f854bae2f873371338663747bbb3e07261ed3c5ae78",
+  "feature_set_id": "898bfe1c882c26ca762cd28b3d4c92bbcf01159092c53effabe4d6f852a5f095",
+  "infeasible_rows_not_evaluated": 7033,
+  "limitations": [
+    "isolated minimum-lot counterfactuals from observable proxy labels, not real trades",
+    "paired top-one comparison only on cutoffs with a qualified candidate",
+    "lead checkpoints and product/service-dates recur; no aggregate realized portfolio P&L",
+    "scenario loss weight is not a calibrated probability; no threshold tuning on these results"
+  ],
+  "median_forecast_roi_top_per_same_snapshot": {
+    "mean_grid_loss_weight": 0.0,
+    "mean_realized_incremental_profit": 886.0907894736843,
+    "positive_fraction": 1.0,
+    "profit_mae": 38.91828947368421,
+    "realized_loss_fraction": 0.0,
+    "rows": 76
+  },
+  "provenance": "synthetic_not_tbo",
+  "qualified": {
+    "mean_grid_loss_weight": 0.016380418868164746,
+    "mean_realized_incremental_profit": 527.1587497612834,
+    "positive_fraction": 0.9785473295563053,
+    "profit_mae": 75.62210643580113,
+    "realized_loss_fraction": 0.021452670443694696,
+    "rows": 15709
+  },
+  "ranking_id": "ae525b8308a6c63fab335e3fd6b526d58a8158c873ccec18e440de21b0ffed51",
+  "schema_version": 1,
+  "screened_out_feasible": {
+    "mean_grid_loss_weight": 0.8913386706386148,
+    "mean_realized_incremental_profit": -437.7271597467883,
+    "positive_fraction": 0.15923477937069447,
+    "profit_mae": 164.5207652206293,
+    "realized_loss_fraction": 0.8407652206293055,
+    "rows": 21484
+  },
+  "status": "completed",
+  "top_rank_per_qualified_snapshot": {
+    "mean_grid_loss_weight": 0.0,
+    "mean_realized_incremental_profit": 871.9447368421053,
+    "positive_fraction": 1.0,
+    "profit_mae": 31.14486842105263,
+    "realized_loss_fraction": 0.0,
+    "rows": 76
+  }
+}

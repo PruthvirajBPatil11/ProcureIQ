@@ -15,7 +15,7 @@ class ConfigTests(unittest.TestCase):
         config = load_config(DEFAULT)
         self.assertEqual(config.budget.amount, Decimal("1000000"))
         self.assertEqual(config.stop_loss_amount, Decimal("100000"))
-        self.assertEqual(config.project.phase, 4)
+        self.assertEqual(config.project.phase, 5)
 
     def test_stable_fingerprint(self):
         self.assertEqual(load_config(DEFAULT).fingerprint, load_config(DEFAULT).fingerprint)
