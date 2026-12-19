@@ -1,4 +1,4 @@
-"""Phase 9 same-origin local dashboard and versioned simulation-only HTTP API."""
+"""Phase 10.1 same-origin local dashboard and versioned simulation-only HTTP API."""
 from datetime import date
 import os
 from pathlib import Path
@@ -11,6 +11,8 @@ from pydantic import BaseModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from procure_iq import __version__
+from procure_iq.agents.event_scout.contracts import EventView
+from procure_iq.agents.live_feed.contracts import LiveView
 from procure_iq.api.schemas import ForecastView, OpportunityPage, PlanRequest, PlanView, ReplayName, ReplayView
 from procure_iq.api.service import ArtifactService, ServiceError
 
@@ -26,7 +28,7 @@ class HealthResponse(BaseModel):
 def health() -> HealthResponse:
     """Process liveness only; readiness is checked separately by /api/v1/status."""
     return HealthResponse(status="ok", service="procure-iq", version=__version__,
-                          phase=9, planner_available=False)
+                          phase=10, planner_available=False)
 
 
 def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
@@ -97,6 +99,17 @@ def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
     def playbook(run_id: str):
         return FileResponse(service.pdf(run_id), media_type="application/pdf",
                             filename=f"procureiq-{run_id}-playbook.pdf")
+
+    @api.get("/api/v1/live-events", response_model=LiveView)
+    def live_events(city: str = Query(default="",max_length=80),
+                    provider: Literal["all","weather","predicthq"] = "all",
+                    offset: int = Query(default=0,ge=0,le=10000),
+                    limit: int = Query(default=25,ge=1,le=100)):
+        return service.live_signals(city,provider,offset,limit)
+
+    @api.get("/api/v1/events", response_model=EventView)
+    def event_watchlist(as_of: date):
+        return service.events(as_of)
 
     @api.get("/api/v1/replays/{scenario}", response_model=ReplayView)
     def replay(scenario: ReplayName):

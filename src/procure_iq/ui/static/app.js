@@ -1,8 +1,8 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const state = {status:null, plan:null, page:"planner", offset:0, limit:12, oppSeq:0,
-  forecastSeq:0, replaySeq:0, replay:null, replayTimer:null, planBusy:false, currency:"USD"};
-const titles = {planner:"Portfolio planner", opportunities:"Opportunities", replay:"Market replay", sources:"Data & evidence"};
+  forecastSeq:0, replaySeq:0, eventSeq:0, eventWatch:null, liveSeq:0, liveOffset:0, liveLimit:25, replay:null, replayTimer:null, planBusy:false, currency:"USD"};
+const titles = {planner:"Portfolio planner", opportunities:"Opportunities", events:"Event intelligence", live:"Live market signals", replay:"Market replay", sources:"Data & evidence"};
 const number = (v, digits=0) => v===null || v===undefined || v==="" ? "—" : Number(v).toLocaleString("en-US",{maximumFractionDigits:digits,minimumFractionDigits:digits});
 const money = v => v===null || v===undefined || v==="" ? "—" : Number(v).toLocaleString("en-US",{style:"currency",currency:state.currency,maximumFractionDigits:2,minimumFractionDigits:2});
 const compactMoney = v => Number(v).toLocaleString("en-US",{style:"currency",currency:state.currency,notation:"compact",maximumFractionDigits:1});
@@ -33,6 +33,8 @@ function selectPage(name){
   for(const page of document.querySelectorAll(".page"))page.classList.toggle("hidden",page.id!=="page-"+name);
   set("breadcrumb",titles[name]);if(name!=="replay")stopReplay();
   if(name==="opportunities"&&state.status?.ranking.available)loadOpportunities();
+  if(name==="events"&&state.status)loadEvents();
+  if(name==="live")loadLive();
   if(name==="replay"){if(state.replay)renderReplayDay();else if($("scenario").value)loadReplay();}
   if(name==="sources"&&state.status)renderSources();
 }
@@ -49,6 +51,8 @@ async function loadStatus(initial=false){
     const cutoffs=s.ranking.cutoffs.map(value=>({value,label:value}));
     options("plan-cutoff",cutoffs,$("plan-cutoff").value);
     options("opp-cutoff",cutoffs,$("opp-cutoff").value);
+    options("event-cutoff",cutoffs,$("event-cutoff").value);
+    options("event-city",[{value:"",label:"All cities"},...s.ranking.cities.map(value=>({value,label:value}))],$("event-city").value);
     options("opp-city",[{value:"",label:"All cities"},...s.ranking.cities.map(value=>({value,label:value}))],$("opp-city").value);
     options("scenario",s.replays.map(r=>({value:r.id,label:r.label+(r.present?"":" · not generated"),disabled:!r.present})),$("scenario").value);
     if(!$("scenario").selectedOptions[0]||$("scenario").selectedOptions[0].disabled){const first=s.replays.find(r=>r.present);$("scenario").value=first?.id||"";}
@@ -63,6 +67,7 @@ async function loadStatus(initial=false){
     else if(!state.plan){planMessage("Choose inputs, then generate a verified proposal.");}
     else{planMessage("Source availability refreshed.");}
     if(state.page==="opportunities"&&s.ranking.available)loadOpportunities();
+    if(state.page==="events")loadEvents();
     if(state.page==="replay"&&$("scenario").value&&!state.replay)loadReplay();
   }catch(e){$("connection").className="pill red";set("connection","Unavailable");globalError(e.message);planMessage("Unable to connect to the local API.",true);setReady(false);}
 }
@@ -141,13 +146,101 @@ function quantileBars(id,values,formatter){
 async function loadForecast(id,scroll=true){
   const seq=++state.forecastSeq;show("forecast-panel",false);
   try{const f=await api("/forecasts?"+new URLSearchParams({row_id:id}));if(seq!==state.forecastSeq)return;
-    const r=f.selected;set("forecast-title",r.product_id+" · "+r.city);set("forecast-description",r.service_date+" service · "+r.lead_days+"-day lead · observed "+day(r.observed_at)+" UTC");set("forecast-cancel","Cancellation "+percent(r.cancellation_share));
+    const r=f.selected;set("forecast-title",r.product_id+" · "+r.city);set("forecast-description",r.service_date+" service · "+r.lead_days+"-day lead · observed "+day(r.observed_at)+" UTC · "+r.known_event_count+" known synthetic events");set("forecast-cancel","Cancellation "+percent(r.cancellation_share));
     quantileBars("demand-bars",[r.demand_p10,r.demand_p50,r.demand_p90],v=>number(v,1));quantileBars("price-bars",[r.price_p10,r.price_p50,r.price_p90],money);
     set("forecast-reasons",r.qualified?"Qualified for minimum-lot review. Modeled loss weight "+percent(r.loss_weight)+". Qualification is not a portfolio allocation.":"Screening reasons: "+human(r.reasons));
     const body=$("forecast-history");clear(body);
     for(const h of f.history){const tr=node("tr");cell(tr,day(h.observed_at));cell(tr,h.lead_days);cell(tr,[h.demand_p10,h.demand_p50,h.demand_p90].map(v=>number(v,1)).join(" / "),"num");cell(tr,[h.price_p10,h.price_p50,h.price_p90].map(money).join(" / "),"num");body.append(tr);}
     show("forecast-panel");if(scroll)$("forecast-panel").scrollIntoView({block:"nearest"});
   }catch(e){if(seq!==state.forecastSeq)return;set("opp-message",e.message);}
+}
+async function loadEvents(){
+  const seq=++state.eventSeq;state.eventWatch=null;show("event-results",false);show("event-detail",false);show("event-message");
+  if(!state.status?.event_scout_present){set("event-message","No event artifact. Run procure-iq scout-events, then refresh sources.");return;}
+  const cutoff=$("event-cutoff").value;if(!cutoff){set("event-message","No available cutoff.");return;}
+  set("event-message","Verifying event watchlist against the world and ranking…");
+  try{const data=await api("/events?"+new URLSearchParams({as_of:cutoff}));
+    if(seq!==state.eventSeq)return;state.eventWatch=data;state.currency=data.currency;
+    set("scout-id","Scout "+short(data.scout_id));show("event-message",false);show("event-results");
+    metrics("event-metrics",[
+      ["Visible events",number(data.events.length),"Known by "+data.as_of+" UTC"],
+      ["Disruption reviews",number(data.events.filter(e=>e.priority==="disruption_review").length),"Synthetic scenario flags"],
+      ["Overlapping rows",number(data.unique_affected_rows),number(data.candidate_count)+" total cutoff candidates"],
+      ["Qualified overlap",number(data.unique_qualified_rows),"Distinct ranked rows, before filters"]]);
+    renderEvents();
+  }catch(e){if(seq===state.eventSeq)set("event-message",e.message);}
+}
+function renderEvents(){
+  const data=state.eventWatch;if(!data)return;
+  const city=$("event-city").value,priority=$("event-priority").value;
+  const events=data.events.filter(e=>(!city||e.city===city)&&(!priority||e.priority===priority));
+  set("event-context",events.length+" matching announcements · "+data.lookahead_days+"-day watch horizon · counts are per cutoff");
+  const body=$("event-rows");clear(body);show("event-detail",false);
+  if(!events.length)emptyRow(body,7,"No visible announcements match this cutoff and filter.");
+  for(const e of events){const tr=node("tr");
+    cell(tr,stacked(e.title,e.city+" · "+human(e.provenance)));cell(tr,e.starts+" – "+e.ends);
+    cell(tr,day(e.known_at)+(e.known_at.slice(11,16)!=="00:00"?" "+e.known_at.slice(11,16):""));
+    cell(tr,pill(human(e.priority),e.priority==="disruption_review"?"red":e.priority==="unverified_notice"?"amber":"neutral"));
+    cell(tr,number(e.affected_rows),"num");cell(tr,number(e.qualified_rows),"num");
+    cell(tr,button("Inspect ›",()=>renderEventDetail(e)));body.append(tr);
+  }
+  if(events.length)renderEventDetail(events[0]);
+}
+function renderEventDetail(e){
+  show("event-detail");set("event-title",e.title+" · "+e.city);
+  set("event-provenance",e.provenance==="synthetic"?"Simulated event catalogue · not actual news":"Operator assertion · source not independently verified");
+  set("event-review",human(e.priority));
+  const mult=v=>v===null?"Not available":number(v,2)+"×";
+  pairRows("event-facts",[
+    ["Announcement available at",e.known_at],["Published at",e.published_at||"Not separately recorded"],
+    ["Scenario demand multiplier",mult(e.demand_multiplier)],["Scenario price multiplier",mult(e.price_multiplier)],
+    ["Matched hotel / flight rows",e.hotel_rows+" / "+e.flight_rows],["Confidence","Not estimated"],
+    ["Source",e.source_url||"Phase 1 synthetic events.csv.gz"]]);
+  set("event-reason",e.reason+" Forecasts are unchanged.");
+  const body=$("event-matches");clear(body);
+  if(!e.preview.length)emptyRow(body,6,"No matching ranking rows at this cutoff. Watchlist only.");
+  for(const r of e.preview){const tr=node("tr");cell(tr,stacked(r.product_id,r.product_type));cell(tr,r.service_date);cell(tr,r.rank??"—");
+    cell(tr,number(r.demand_p50,1),"num");cell(tr,money(r.price_p50),"num");
+    cell(tr,pill(r.qualified?"Review":"Screened out",r.qualified?"green":"neutral"));body.append(tr);}
+}
+const utcLabel=v=>v?String(v).replace("T"," ").slice(0,16)+" UTC":"—";
+const providerLabel=v=>v==="weather"?"Open-Meteo":"PredictHQ";
+async function loadLive(){
+  const seq=++state.liveSeq;
+  show("live-results",false);set("live-message","Reading verified stored provider snapshots…");
+  try{
+    const data=await api("/live-events?"+new URLSearchParams({city:$("live-city").value,
+      provider:$("live-provider").value,offset:state.liveOffset,limit:state.liveLimit}));
+    if(seq!==state.liveSeq)return;
+    options("live-city",[{value:"",label:"All markets"},...data.cities.map(value=>({value,label:value}))],$("live-city").value);
+    const ready=data.providers.filter(p=>p.snapshot_at&&!p.stale&&p.snapshot_status==="ok").length;
+    const incomplete=data.providers.filter(p=>p.last_attempt_status!=="ok"||p.stale).length;
+    set("live-message",data.status==="not_initialized"?"No live feed yet. Start the optional worker with procure-iq serve-live --weather-mode demo (non-commercial).":data.status==="no_successful_snapshot"?"No successful snapshot for this selection. Check credentials, provider subscription, and connectivity.":"Stored provider data · "+utcLabel(data.generated_at)+". Review coverage and freshness before use.");
+    metrics("live-metrics",[
+      ["Upcoming records",number(data.total),"Matching selected markets/providers"],
+      ["Fresh complete polls",number(ready),data.providers.length+" provider/market scopes"],
+      ["Unavailable / incomplete / stale",number(incomplete),"Check coverage and latest errors"]]);
+    set("live-upcoming","Provider assertions and weather predictions; not order recommendations.");
+    set("live-page",(data.total?Math.min(data.offset+1,data.total):0)+"–"+Math.min(data.offset+data.limit,data.total)+" / "+data.total);
+    $("live-prev").disabled=data.offset===0;$("live-next").disabled=data.offset+data.limit>=data.total;
+    const body=$("live-rows");clear(body);
+    if(!data.records.length)emptyRow(body,5,"No upcoming stored records for this selection.");
+    for(const r of data.records){const tr=node("tr");
+      cell(tr,stacked(r.title,r.city+" · "+providerLabel(r.provider)+" · "+human(r.category)));
+      cell(tr,r.starts+(r.ends!==r.starts?" – "+r.ends:""));
+      const context=r.provider==="weather"?"Rain "+number(r.precipitation_mm,1)+" mm · gust "+number(r.gust_kmh,1)+" km/h · WMO "+r.weather_code:"Local rank "+number(r.provider_rank)+" · provider attendance estimate "+number(r.estimated_attendance);
+      cell(tr,context);
+      cell(tr,stacked(human(r.priority)+(r.stale?" · stale":"")+(r.batch_status==="partial"?" · partial":""),r.reason));
+      cell(tr,stacked(utcLabel(r.retrieved_at),"First seen "+utcLabel(r.first_seen_at)));body.append(tr);
+    }
+    const statuses=$("live-status-rows");clear(statuses);
+    for(const p of data.providers){const tr=node("tr");cell(tr,stacked(p.city,providerLabel(p.provider)+(p.weather_mode?" · "+p.weather_mode:"")));
+      cell(tr,stacked(human(p.last_attempt_status),p.last_error||utcLabel(p.last_attempt_at)));
+      cell(tr,utcLabel(p.snapshot_at));cell(tr,number(p.snapshot_records));
+      cell(tr,pill(!p.snapshot_at?"No data":p.stale?"Stale":p.snapshot_status==="partial"?"Partial":"Fresh",p.snapshot_at&&!p.stale&&p.snapshot_status==="ok"?"green":"amber"));
+      statuses.append(tr);}
+    show("live-results");
+  }catch(e){if(seq===state.liveSeq)set("live-message",e.message);}
 }
 function stopReplay(){if(state.replayTimer!==null){clearInterval(state.replayTimer);state.replayTimer=null;}$("play").textContent="▶ Play";}
 async function loadReplay(){
@@ -207,6 +300,8 @@ function renderSources(){
   const list=$("source-list");clear(list);
   function entry(title,detail,tag,kind){const e=node("div","source-entry");const left=node("div");left.append(node("strong","",title),node("small","",detail));e.append(left,pill(tag,kind));list.append(e);}
   entry("Phase 5 opportunity ranking",r.ranking_id||r.message,r.available?"Verified":"Missing / invalid",r.available?"green":"amber");
+  entry("Phase 10 event scout","Point-in-time semantic verification occurs when opened.",s.event_scout_present?"Present":"Not generated",s.event_scout_present?"neutral":"amber");
+  entry("Phase 10.1 live feed","Separate provider snapshots; read-only verification occurs in Live signals.",s.live_feed_present?"Present":"Not fetched",s.live_feed_present?"neutral":"amber");
   entry("Phase 7 default playbook","Source reconciliation occurs when opened.",s.default_plan_present?"Present":"Not generated",s.default_plan_present?"neutral":"amber");
   entry("Dashboard-generated plans","Persisted in this local workspace",s.saved_runs.length+" saved","neutral");
   for(const rpl of s.replays)entry(rpl.label+" replay","Full ledger reconstruction occurs when opened.",rpl.present?"Present":"Not generated",rpl.present?"neutral":"amber");
@@ -217,6 +312,11 @@ $("plan-form").addEventListener("submit",generatePlan);$("load-plan").addEventLi
 for(const id of ["opp-cutoff","opp-type","opp-city","opp-status"])$(id).addEventListener("change",()=>{state.offset=0;loadOpportunities();});
 $("prev").addEventListener("click",()=>{state.offset=Math.max(0,state.offset-state.limit);loadOpportunities();});
 $("next").addEventListener("click",()=>{state.offset+=state.limit;loadOpportunities();});
+$("event-cutoff").addEventListener("change",loadEvents);$("event-city").addEventListener("change",renderEvents);$("event-priority").addEventListener("change",renderEvents);
+$("live-refresh").addEventListener("click",loadLive);
+for(const id of ["live-city","live-provider"])$(id).addEventListener("change",()=>{state.liveOffset=0;loadLive();});
+$("live-prev").addEventListener("click",()=>{state.liveOffset=Math.max(0,state.liveOffset-state.liveLimit);loadLive();});
+$("live-next").addEventListener("click",()=>{state.liveOffset+=state.liveLimit;loadLive();});
 $("scenario").addEventListener("change",loadReplay);$("replay-slider").addEventListener("input",()=>{stopReplay();renderReplayDay();});$("play").addEventListener("click",playReplay);
 $("refresh-status").addEventListener("click",()=>loadStatus(false));
 window.addEventListener("resize",()=>{if(state.page==="replay")renderReplayDay();});

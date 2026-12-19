@@ -40,3 +40,18 @@ select standard and stress, wait for verification, use the day slider or Play, s
 freeze event on 2026-09-21 and all later new purchases zero. Contrast modeled tail-risk
 target with realized proxy loss. Data & Evidence: show readiness and ranking ID, API
 schema, saved run evidence. No real orders; all outputs are drafts or simulated journals.
+
+Phase 10: scout-events, verify-event-scout. On Event intelligence select 2026-09-29
+and Disruption review. Show Mumbai's synthetic weather announcement, known_at,
+existing factors, overlapping ranked inventory including rejected rows. Compare
+2026-09-28; the weather event is not yet visible. Explain that forecasts are already
+event-aware and remain unchanged; no double adjustment. Show the separate demo
+operator notice absent at Sep 21 midnight, present Sep 22; unverified, no multiplier,
+no order action. Do not present mock notice or simulated weather as real news.
+
+Phase 10.1: run fetch-live-events --city Bengaluru --providers weather --weather-mode demo,
+verify-live-feed and open Live signals. Show fresh real weather rows, UTC ingestion,
+source attribution and missing/not-fetched PredictHQ status; do not pretend events
+were retrieved without token. With configured licensed token run --providers predicthq
+and inspect real provider IDs/revisions. Contrast with historical event widget; no
+forecast or portfolio changes. Discuss live weather review rules vs official warnings.

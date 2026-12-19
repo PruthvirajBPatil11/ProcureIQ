@@ -1,0 +1,33 @@
+PASS: real local dashboard HTTP and independently started worker; empty .env token correctly skipped without external network.
+PASS: worker receipt visible via stored read-only endpoint; no manufactured records.
+Dashboard: http://127.0.0.1:34471 | provider polling every 60 minutes | Ctrl+C stops both
+{
+  "status": "incomplete",
+  "batches": [
+    {
+      "provider": "predicthq",
+      "city": "Bengaluru",
+      "fetched_at": "2026-12-19T13:04:03.116464+00:00",
+      "status": "skipped",
+      "weather_mode": null,
+      "error": "PREDICTHQ_TOKEN not configured",
+      "rejected": 0,
+      "count": 0,
+      "batch_id": 1
+    }
+  ],
+  "forecasts_modified": false,
+  "execution_authorized": false
+}
+INFO:     Started server process [7]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:34471 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40704 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40712 - "GET /api/v1/live-events?city=Bengaluru&provider=predicthq HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7]
+
+PASS: Ctrl+C terminated local supervisor/children and released dashboard port.

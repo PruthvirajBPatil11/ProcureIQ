@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "node": "v24.24.0",
+  "test_runner": "unittest",
+  "ui_smoke": "DOM double with captured actual API payloads; no browser rendering",
+  "test_methods": 214,
+  "windows_phase_10": "pending",
+  "docker_runtime": "unverified",
+  "hosted_ci": "unverified",
+  "ruff": "unavailable"
+}

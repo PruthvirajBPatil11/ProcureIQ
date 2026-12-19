@@ -15,6 +15,8 @@
     <nav aria-label="Main navigation">
       <button class="nav-button active" data-page="planner"><span class="nav-icon">▦</span>Portfolio planner</button>
       <button class="nav-button" data-page="opportunities"><span class="nav-icon">⌕</span>Opportunities</button>
+      <button class="nav-button" data-page="events"><span class="nav-icon">⚑</span>Event intelligence</button>
+      <button class="nav-button" data-page="live"><span class="nav-icon">◉</span>Live signals</button>
       <button class="nav-button" data-page="replay"><span class="nav-icon">◷</span>Market replay</button>
       <button class="nav-button" data-page="sources"><span class="nav-icon">▤</span>Data &amp; evidence</button>
     </nav>
@@ -74,6 +76,35 @@
           <div class="detail" id="forecast-reasons"></div>
           <div class="table-scroll"><table><thead><tr><th>Known cutoff (UTC)</th><th>Lead days</th><th class="num">Demand P10 / P50 / P90</th><th class="num">Quote P10 / P50 / P90</th></tr></thead><tbody id="forecast-history"></tbody></table></div>
         </article>
+      </section>
+      <section class="page hidden" id="page-events" aria-labelledby="events-title">
+        <div class="page-heading"><div><h1 id="events-title">Event intelligence</h1><p>Review announcements visible at a historical cutoff and their overlapping inventory forecasts.</p></div><span class="pill neutral" id="scout-id">Watchlist</span></div>
+        <div class="panel filters"><label>Decision cutoff (UTC)<select id="event-cutoff"></select></label><label>City<select id="event-city"><option value="">All cities</option></select></label><label>Review type<select id="event-priority"><option value="">All reviews</option><option value="surge_review">Surge review</option><option value="disruption_review">Disruption review</option><option value="unverified_notice">Unverified notice</option><option value="monitor">Monitor</option></select></label></div>
+        <div id="event-message" class="panel empty" role="status">Select a cutoff.</div>
+        <div id="event-results" class="hidden">
+          <div class="metrics four" id="event-metrics"></div>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Visible announcements</h2><p id="event-context"></p></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Event / city</th><th>Service interval</th><th>Known at (UTC)</th><th>Review priority</th><th class="num">Matched rows</th><th class="num">Qualified</th><th></th></tr></thead><tbody id="event-rows"></tbody></table></div>
+          </article>
+          <article class="panel hidden" id="event-detail"><div class="panel-head"><div><h2 id="event-title"></h2><p id="event-provenance"></p></div><span id="event-review" class="pill neutral"></span></div>
+            <div class="risk-rows" id="event-facts"></div><p id="event-reason" class="fine-print"></p>
+            <h3>Overlapping forecast rows</h3><p class="fine-print">Existing Phase 5 rankings, not causal event effects or new allocations. Preview is bounded.</p>
+            <div class="table-scroll"><table><thead><tr><th>Inventory</th><th>Service</th><th>Rank</th><th class="num">Demand P50</th><th class="num">Quote P50</th><th>Screen</th></tr></thead><tbody id="event-matches"></tbody></table></div>
+          </article>
+          <p class="fine-print">Scenario multipliers were already inputs to Phase 3–4. Never apply them again to forecasts. Operator notices are assertions, not authenticated market facts. No automatic orders or allocation changes.</p>
+        </div>
+      </section>
+      <section class="page hidden" id="page-live" aria-labelledby="live-title">
+        <div class="page-heading"><div><h1 id="live-title">Live market signals</h1><p>Current provider snapshots for review, separate from historical simulation.</p></div><button class="button secondary" id="live-refresh">Refresh stored feed</button></div>
+        <div class="panel filters"><label>Market<select id="live-city"><option value="">All markets</option></select></label><label>Provider<select id="live-provider"><option value="all">All providers</option><option value="weather">Open-Meteo weather</option><option value="predicthq">PredictHQ events</option></select></label></div>
+        <div class="notification" id="live-message" role="status">Loading stored feed…</div>
+        <div id="live-results" class="hidden">
+          <div class="metrics three" id="live-metrics"></div>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Upcoming provider records</h2><p id="live-upcoming"></p></div><div class="pager"><button id="live-prev" class="button subtle" disabled>‹</button><span id="live-page">—</span><button id="live-next" class="button subtle" disabled>›</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Record / market</th><th>Local service date</th><th>Provider context</th><th>Review</th><th>Retrieved (UTC)</th></tr></thead><tbody id="live-rows"></tbody></table></div></article>
+          <article class="panel table-panel"><div class="panel-head"><div><h2>Provider coverage &amp; freshness</h2><p>Latest attempt and snapshot are separate; empty results do not prove no events exist.</p></div></div><div class="table-scroll"><table><thead><tr><th>Market / provider</th><th>Last attempt</th><th>Snapshot (UTC)</th><th>Records</th><th>Freshness</th></tr></thead><tbody id="live-status-rows"></tbody></table></div></article>
+          <p class="fine-print">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, CC BY 4.0; normalized review rules are ProcureIQ's, not official warnings. PredictHQ event data requires licensed account coverage. No live records alter the historical forecasts or portfolio.</p>
+        </div>
       </section>
       <section class="page hidden" id="page-replay" aria-labelledby="replay-title">
         <div class="page-heading"><div><h1 id="replay-title">Market replay &amp; risk</h1><p>Explore realized synthetic settlements and the simulated freeze control day by day.</p></div><label class="scenario-label">Saved replay<select id="scenario"></select></label></div>

@@ -146,3 +146,73 @@ Cold replay reads took 10.844–25.149 s in one measured run. Actual payload DOM
 smoke and local socket serving passed; wheel includes assets. Browser rendering,
 Windows Phase 9 pytest, Docker runtime, hosted CI, and Ruff not verified. No claims of
 commercial returns or public-service readiness.
+
+## Phase 9 Windows validation (user-reported)
+198 passed, 9 subtests passed in 21.16 s, one Starlette httpx deprecation warning.
+Phase 9 configuration validated (hash 7289d272ba9df9024c618e15e086c2c64415c743ed8ce77a46580e06d3e0e85b).
+Uvicorn served dashboard, CSS/JS, Swagger/OpenAPI, readiness, default plan, filtered
+opportunities, forecast detail and standard replay, all HTTP 200. favicon.ico 404
+minor; clean shutdown. User logs did not demonstrate new POST plan or PDF download
+on Windows; these passed in local Phase 9 tests. Git push not confirmed.
+
+## Phase 10 local evidence
+Point-in-time Event Scout built from world and held-out ranking with explicit
+review thresholds, source IDs, optional unverified operator notice adapter,
+semantic reconstruction and same-origin API/dashboard. 87 cutoffs, 44,226 rows,
+4 distinct synthetic visible events, 136 event-cutoff signals (131 surge, 5 disruption),
+77 cutoffs with announcements, 432 matching-at-cutoff rows and 73 qualified.
+Mumbai weather scenario at Sep 29 affects 18 rows; actual known timestamp
+checked. Fictitious notice imported only after first-seen UTC; no synthetic
+record or forecast altered. 214 local unittest methods, actual payload DOM
+logic test, source corruption/semantic forgery and API cache recheck passed.
+No live event feed/authentication, causal uplift or real transaction claims.
+Browser rendering, Windows Phase 10, Docker runtime, Ruff and hosted CI pending.
+See PHASE_10.md, EVENT_SCOUT_SPEC.md, ADR 0012, evidence/phase_10_*.
+
+## Phase 10.1 local evidence
+Real provider polling: documented PredictHQ Events (token required) and Open-Meteo
+weather (explicit demo/paid mode); SQLite normalized append-only batches with UTC
+retrieval, first-seen, revision, integrity audit and failure state. Separate local
+GET /api/v1/live-events and Live signals UI; foreground optional schedule.
+Actual no-key non-commercial Open-Meteo fetch on Dec 19, 2026 UTC: 15/15 Indian
+markets, 105 daily forecast records, then verified 112 stored observations
+including repeat Bengaluru. 17 batches: 16 successful weather, 1 PredictHQ
+skipped (missing token). Authenticated external event records NOT retrieved, only
+tested with mock provider responses. Latest API pages returned 100 and 5 records;
+historical scout ID unchanged and output execution_authorized/forecasts_modified
+false. Real weather + test evidence in docs/evidence/phase_10_1_*.
+Cumulative 240 local unittest methods (26 new); JS actual API payload logic
+passed. Windows pytest, full browser rendering, Docker, hosted CI and authenticated
+commercial APIs unverified. Demo endpoint non-commercial; license review and
+true point-in-time archived event data needed before calibrated demand impact or
+commercial rollout. No automatic forecast update, supplier orders or public deployment.
+
+## Phase 10.1 Windows receipt and test cleanup hotfix
+User-reported pytest: 237 passed, three temporary SQLite cleanup failures
+(WinError 32), nine subtests passed, one deprecation warning in 31.23 s.
+All three direct SQLite test connections are now explicitly closed after the
+transaction context; runtime storage is unchanged. User's verify-live-feed
+reported 15 successful batches, 105 observations, 105 distinct scoped source
+IDs. A subsequent polling loop retrieved seven Bengaluru weather observations
+and skipped PredictHQ because its token was not configured. The new test fix
+still requires Windows verification. No real authenticated event claim.
+
+## Phase 10.1 Windows success and opt-in automatic worker
+User-reported corrected Windows pytest: 240 passed, nine subtests passed,
+one Starlette deprecation warning in 43.94 s. User's authentic PredictHQ
+Bengaluru request on 2026-12-19T12:58:07.582402Z: batch 21 status ok,
+73 normalized records, zero rejected, forecasts_modified=false,
+execution_authorized=false. No token or raw provider records stored in repo.
+Automatic .env credential loading restricted to two keys, environment
+precedence, no evaluation; opt-in serve-live supervises a separate local
+poller and loopback dashboard. Default Bengaluru/60 min, explicit weather mode.
+Normal Uvicorn remains offline/read-only; no live learning or execution.
+Windows launcher and scheduler/service-manager deployment not independently
+verified. See PHASE_10_1.md and evidence/phase_10_1_auto_*.
+New increment local evidence: 249 unittest methods passed (nine new). Local
+loopback HTTP smoke started the supervised API and worker in an isolated
+temporary root; empty .env correctly produced a skipped receipt, no network
+request and no fabricated events, then Ctrl+C stopped both child processes.
+Mocked provider request verified that .env supplied Authorization without
+secret persistence. The user's earlier authenticated result, not the local
+smoke, demonstrates live PredictHQ success.

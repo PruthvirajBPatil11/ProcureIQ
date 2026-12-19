@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "node": "v24.24.0",
+  "test_runner": "unittest",
+  "test_methods": 240,
+  "real_open_meteo": "105 latest daily records across 15 markets, demo mode",
+  "predicthq": "no token; controlled response tests only",
+  "browser_rendering": "not verified; DOM logic with actual API payloads",
+  "windows_pytest": "pending",
+  "docker_runtime": "unverified",
+  "hosted_ci": "unverified",
+  "ruff": "unavailable"
+}

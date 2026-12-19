@@ -50,3 +50,17 @@ artifact readiness; there is no order execution or authenticated multi-user serv
 | Observability | Standard logging | Structured metrics | OpenTelemetry / Prometheus / Grafana |
 
 Modular monolith first; do not introduce distributed infrastructure without a measured need.
+
+Phase 10 adds the provenance-separated Event Scout: verified world/catalogue + ranked
+snapshot → UTC announcement join → reason-coded event watchlist / matching rows →
+semantic verifier → API and dashboard. Optional operator notices enter only this review
+layer, never Phase 3–8 forecasts or allocations. Live source authentication remains future.
+
+Phase 10.1 adds a separate operator polling process (PredictHQ/Open-Meteo) →
+normalized SQLite snapshots + revision/first-seen ledger → read-only live API/tab.
+The live path never feeds historical preprocessing, forecasts, ranking or MILP.
+
+Opt-in local `serve-live` supervises both the API process and the existing
+foreground provider worker, which reads provider credentials directly from the
+project .env (process environment takes precedence). The API process is not
+given provider secrets by this launcher; ordinary Uvicorn never polls providers.

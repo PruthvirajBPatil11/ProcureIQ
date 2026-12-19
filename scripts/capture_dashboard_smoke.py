@@ -16,6 +16,7 @@ from procure_iq.api.main import create_app
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=Path("data/processed/dashboard/smoke-fixture.json"))
+    parser.add_argument("--event-cutoff", default="2026-09-29")
     args = parser.parse_args()
     if args.out.exists():
         raise FileExistsError("choose a new fixture output path")
@@ -45,6 +46,10 @@ def main():
         replay = get("/api/v1/replays/stress")
         value = dict(status=status, plan=plan, opportunities=opportunities, forecast=forecast,
                      generated=generated, replay=replay)
+        if status.get("event_scout_present"):
+            value["events"] = get("/api/v1/events", params={"as_of":args.event_cutoff})
+        if status.get("live_feed_present"):
+            value["live"] = get("/api/v1/live-events", params={"city":"Bengaluru", "limit":25})
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf-8") as handle:
             json.dump(value, handle, allow_nan=False)

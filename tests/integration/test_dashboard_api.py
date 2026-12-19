@@ -34,7 +34,7 @@ class DashboardAPITests(unittest.TestCase):
 
     def test_missing_artifacts_fail_closed(self):
         health = self.client.get("/health").json()
-        self.assertEqual(health["phase"],9)
+        self.assertEqual(health["phase"],10)
         self.assertFalse(health["planner_available"])
         status = self.client.get("/api/v1/status").json()
         self.assertFalse(status["planner_available"])
@@ -72,3 +72,25 @@ class DashboardAPITests(unittest.TestCase):
             self.assertEqual(self.client.post("/api/v1/plans",json=self.body).status_code,429)
         finally:
             lock.release()
+
+    def test_live_feed_read_without_historical_artifacts(self):
+        from datetime import datetime, timezone
+        from procure_iq.agents.live_feed.contracts import Signal, IST
+        from procure_iq.agents.live_feed.store import append_batch, DB_RELATIVE
+
+        result=self.client.get("/api/v1/live-events",params={"city":"Bengaluru"})
+        self.assertEqual(result.status_code,200,result.text)
+        self.assertEqual(result.json()["status"],"not_initialized")
+        root=self.app.state.artifacts.root
+        now=datetime.now(timezone.utc)
+        item=Signal(provider="predicthq",source_id="fixture1",city="Bengaluru",
+                    title="MOCK fixture",category="conferences",starts=now.astimezone(IST).date(),ends=now.astimezone(IST).date(),
+                    priority="monitor",reason="test fixture only",
+                    source_reference="https://docs.predicthq.com/api/events/search-events")
+        append_batch(root/DB_RELATIVE,"predicthq","Bengaluru",now,"ok",[item])
+        data=self.client.get("/api/v1/live-events",params={"city":"Bengaluru","provider":"predicthq"}).json()
+        self.assertEqual(data["total"],1)
+        self.assertFalse(data["forecasts_modified"])
+        self.assertFalse(data["execution_authorized"])
+        self.assertFalse(self.client.get("/api/v1/status").json()["planner_available"])
+        self.assertEqual(self.client.get("/api/v1/live-events",params={"city":"invalid"}).status_code,404)

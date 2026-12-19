@@ -25,3 +25,11 @@ supports budget/risk/cutoff simulation, ranked opportunity and forecast inspecti
 review-only playbook export, and playback of saved historical journals. It does not
 connect to inventory sellers or execute/refund/approve actual orders. Production
 deployment and security controls are explicitly future gates.
+
+Phase 10 provides historical event intelligence and optional manually supplied source
+notices. It is advisory monitoring only; event review is not a causal forecast update,
+live external ingestion or supplier action. Source verification of external claims is pending.
+
+Phase 10.1 supports real weather forecasting API and authenticated event connector,
+optional operator-driven polling, storage and independent review. No supplier
+execution, current forecast recalibration or claim of provider-wide completeness.

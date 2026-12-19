@@ -2,10 +2,11 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 9 — backend API and interactive decision dashboard.** Includes all earlier
+**Status: Phase 10.1 — live provider fetching and event intelligence.** Includes all earlier
 phases, verified forecasts and rankings, budget-sensitive optimization, human-review
 playbooks, rolling cash/holdings replay and simulated risk freeze. A same-origin FastAPI
-application serves the dashboard and versioned artifact/plan endpoints. Real supplier
+application serves the dashboard and versioned artifact/plan endpoints, with a
+point-in-time event watchlist and optional operator notice import. Real supplier
 connectivity, approval, authentication and public deployment remain pending.
 External benchmark files are not bundled.
 
@@ -226,3 +227,41 @@ Each output destination must be new. Stress date in the example targets the defa
 Artifacts: daily.csv, trades.csv, events.jsonl, decisions.json, summary.json and replay_manifest.json.
 A freeze prevents new commitments, not losses on already-held non-releasable inventory.
 See [Phase 8](docs/PHASE_08.md) and [replay contract](docs/REPLAY_SPEC.md).
+
+## Phase 10 commands
+Keep the existing world and ranking. No retraining required.
+```powershell
+procure-iq scout-events
+procure-iq verify-event-scout
+procure-iq event-preview --as-of 2026-09-29
+python -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000
+```
+Open the Event intelligence tab at http://127.0.0.1:8000. For a separate
+fictitious example notice import, see [Phase 10](docs/PHASE_10.md).
+The external notice adapter is manual and assertions are unverified;
+no live news feed, automatic forecast adjustments or order authority.
+See [event scout specification](docs/EVENT_SCOUT_SPEC.md).
+
+## Phase 10.1 live market feed
+Keep your provider token in the git-ignored project-root `.env` using
+`PREDICTHQ_TOKEN=your_actual_token`. The polling code reads it directly; exported
+environment variables take priority. From the repository root, start the dashboard
+and the automatic live worker together (Bengaluru, hourly, explicit non-commercial demo weather):
+```powershell
+procure-iq serve-live --weather-mode demo
+```
+Use `--city Mumbai` (repeat to select more) or `--all-cities` only after checking
+provider quota. Ctrl+C stops both local child processes. Standard Uvicorn remains
+read-only and does not start a worker. Refresh the Live signals tab to read the
+latest stored snapshot. One-shot commands still work without a manual shell export:
+```powershell
+procure-iq fetch-live-events --city Bengaluru --providers weather --weather-mode demo
+procure-iq live-feed-status --city Bengaluru
+procure-iq verify-live-feed
+```
+Open the Live signals tab at http://127.0.0.1:8000.
+Demo weather endpoint is non-commercial only; an authenticated PredictHQ account
+is required for event records, commercial weather uses a separate endpoint/key.
+See [Phase 10.1](docs/PHASE_10_1.md) for credential setup, optional periodic polling,
+provider terms and measured real weather results. Live data never enters the
+historical model or optimizer automatically. Database is local and git-ignored.

@@ -406,3 +406,68 @@ class RankingPipelineTests(unittest.TestCase):
         with (path/"summary.json").open("ab") as handle:
             handle.write(b"tampered")
         self.assertEqual(client.get("/api/v1/replays/standard").status_code,409)
+
+    def test_event_scout_verified_and_reproducible_without_labels(self):
+        from procure_iq.agents.event_scout.contracts import ScoutSettings
+        from procure_iq.agents.event_scout.storage import publish, verify
+
+        out=self.root/"scout"
+        opened=[]
+        def checked(path):
+            opened.append(path.name)
+            self.assertIn(path.name,("catalog.csv.gz","events.csv.gz","opportunities.csv.gz"))
+            return read_rows(path)
+        with patch("procure_iq.agents.event_scout.scout.read_rows",side_effect=checked), (
+            patch("joblib.load",side_effect=AssertionError("no pickle load"))
+        ):
+            manifest=publish(self.world,self.out,out,ScoutSettings())
+            receipt,snapshots=verify(out,self.world,self.out)
+        self.assertTrue(receipt["semantic_reconciled"])
+        self.assertEqual(receipt["candidate_rows"],self.manifest["candidate_count"])
+        self.assertEqual(len(snapshots),self.manifest["snapshot_count"])
+        self.assertEqual(set(opened),{"catalog.csv.gz","events.csv.gz","opportunities.csv.gz"})
+        other=self.root/"scout-repeat"
+        self.assertEqual(manifest,publish(self.world,self.out,other,ScoutSettings()))
+        with self.assertRaises(FileExistsError):
+            publish(self.world,self.out,out,ScoutSettings())
+
+    def test_event_scout_rejects_rehashed_semantic_forgery(self):
+        from procure_iq.agents.event_scout.contracts import ScoutSettings
+        from procure_iq.agents.event_scout.storage import publish, verify, file_meta
+
+        out=self.root/"scout-forged"
+        manifest=publish(self.world,self.out,out,ScoutSettings())
+        path=out/"watchlist.json"
+        doc=json.loads(path.read_text())
+        doc[min(doc)]["unique_affected_rows"]+=1
+        path.write_text(json.dumps(doc))
+        manifest.pop("scout_id")
+        manifest["files"]=file_meta(out)
+        manifest["scout_id"]=json_digest(manifest)
+        (out/"scout_manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError,"semantic reconciliation"):
+            verify(out,self.world,self.out)
+
+    def test_event_scout_api_cache_and_missing_source_boundary(self):
+        from procure_iq.agents.event_scout.contracts import ScoutSettings
+        from procure_iq.agents.event_scout.storage import publish
+
+        root,client=self.dashboard_workspace("dashboard-events")
+        world=root/"data/synthetic/world-v1"
+        shutil.copytree(self.world,world)
+        out=root/"data/processed/events/scout-v1"
+        rank=root/"data/processed/opportunities/ranking-v1"
+        day=client.get("/api/v1/status").json()["ranking"]["cutoffs"][0]
+        self.assertEqual(client.get("/api/v1/events",params={"as_of":day}).status_code,404)
+        manifest=publish(world,rank,out,ScoutSettings())
+        self.assertTrue(client.get("/api/v1/status").json()["event_scout_present"])
+        response=client.get("/api/v1/events",params={"as_of":day})
+        self.assertEqual(response.status_code,200,response.text)
+        view=response.json()
+        self.assertEqual(view["scout_id"],manifest["scout_id"])
+        self.assertFalse(view["forecasts_modified"])
+        self.assertFalse(view["execution_authorized"])
+        self.assertEqual(client.get("/api/v1/events",params={"as_of":"2000-01-01"}).status_code,404)
+        with (out/"watchlist.json").open("ab") as handle:
+            handle.write(b"tampered")
+        self.assertEqual(client.get("/api/v1/events",params={"as_of":day}).status_code,409)

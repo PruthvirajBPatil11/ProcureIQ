@@ -33,6 +33,7 @@ class OpportunityRow(BaseModel):
     qualified: bool
     reasons: str
     remaining_capacity: int
+    known_event_count: int
     evaluated_units: int
     demand_p10: Decimal
     demand_p50: Decimal

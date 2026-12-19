@@ -42,3 +42,16 @@ $5k plan & verified PDF, restart persistence, source tamper rejection, bounded v
 and semantic reconstruction of all four saved replay variants. DOM-logic smoke uses
 captured actual API payloads, not a browser rendering test. Timings are one local sample,
 not load/latency guarantees. See PHASE_09.md and evidence/phase_09_*.
+
+Phase 10 evaluates event visibility and exact join integrity, not prediction accuracy
+or causal impact. Every ranking row's synthetic known_event_count independently
+reconciles. Full synthetic scan: 87 cutoffs, 44,226 rows, 4 distinct visible events,
+136 event-cutoff signals, 432 affected-at-cutoff rows, 73 qualified overlaps.
+Operator import demo tests late first-seen timestamp and unchanged synthetic records.
+See PHASE_10.md and evidence/phase_10_*.
+
+Phase 10.1 checks live provider contract and retrieval integrity, not forecast skill.
+15/15 actual weather markets, 105 latest daily records, 112 observation history
+including repeat; authenticated PredictHQ missing token explicitly skipped. Controlled
+provider fixtures test duplicate, paging, malformed records, retry, credentials and
+staleness. No event impact fit or real commercial outcome.

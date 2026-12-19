@@ -141,6 +141,44 @@ def main(argv: Sequence[str] | None = None) -> int:
     check_live.add_argument("output", type=Path)
     check_live.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
     check_live.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    scout = commands.add_parser("scout-events", help="publish point-in-time event watchlists")
+    scout.add_argument("--dataset", type=Path, default=Path("data/synthetic/world-v1"))
+    scout.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    scout.add_argument("--out", type=Path, default=Path("data/processed/events/scout-v1"))
+    scout.add_argument("--settings", type=Path, default=Path("configs/event_scout.yaml"))
+    scout.add_argument("--notices", type=Path, help="optional operator-supplied JSON notice array")
+    for name in ("verify-event-scout", "event-preview"):
+        event = commands.add_parser(name)
+        event.add_argument("output", type=Path, nargs="?", default=Path("data/processed/events/scout-v1"))
+        event.add_argument("--dataset", type=Path, default=Path("data/synthetic/world-v1"))
+        event.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+        if name == "event-preview":
+            event.add_argument("--as-of", type=date.fromisoformat)
+    fetch = commands.add_parser("fetch-live-events", help="poll selected real-world event/weather APIs")
+    fetch.add_argument("--city", action="append", help="repeat to restrict configured markets")
+    fetch.add_argument("--providers", nargs="+", choices=("weather","predicthq"),
+                       default=["weather","predicthq"])
+    fetch.add_argument("--weather-mode", choices=("demo","commercial"),
+                       help="demo is non-commercial only; commercial needs API key")
+    fetch.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
+    fetch.add_argument("--interval-minutes", type=int, help="repeat in foreground, 15..1440 minutes")
+    serve = commands.add_parser("serve-live", help="start local dashboard and automatic provider worker")
+    markets = serve.add_mutually_exclusive_group()
+    markets.add_argument("--city", action="append", help="repeat to select markets; default Bengaluru")
+    markets.add_argument("--all-cities", action="store_true", help="poll all configured markets; check quota")
+    serve.add_argument("--providers", nargs="+", choices=("weather", "predicthq"),
+                       default=["weather", "predicthq"])
+    serve.add_argument("--weather-mode", choices=("demo", "commercial"),
+                       help="required when weather is selected; demo is non-commercial only")
+    serve.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
+    serve.add_argument("--interval-minutes", type=int, default=60)
+    serve.add_argument("--port", type=int, default=8000)
+    status = commands.add_parser("live-feed-status", help="read current stored provider snapshots, no network")
+    status.add_argument("--city", default="")
+    status.add_argument("--provider", choices=("all","weather","predicthq"), default="all")
+    status.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
+    status.add_argument("--limit", type=int, default=20)
+    commands.add_parser("verify-live-feed", help="audit local SQLite ingestion history and record digests")
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -375,6 +413,73 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.pipelines.replay import verify_replay
 
             emit(verify_replay(args.output, args.ranking, args.features))
+        elif args.command == "serve-live":
+            from procure_iq.agents.live_feed.contracts import load_settings
+            from procure_iq.agents.live_feed.launcher import launch
+
+            settings = load_settings(args.settings)
+            cities = list(settings.cities) if args.all_cities else (args.city or ["Bengaluru"])
+            if (len(set(cities)) != len(cities) or any(c not in settings.cities for c in cities)
+                    or len(set(args.providers)) != len(args.providers)):
+                raise ValueError("select unique configured cities and providers")
+            if "weather" in args.providers and not args.weather_mode:
+                raise ValueError("select --weather-mode demo (non-commercial) or commercial")
+            if not 15 <= args.interval_minutes <= 1440 or not 1 <= args.port <= 65535:
+                raise ValueError("poll interval must be 15..1440 minutes; port must be 1..65535")
+            return launch(cities, args.providers, args.weather_mode, args.interval_minutes,
+                          args.port, args.settings)
+        elif args.command == "verify-live-feed":
+            import sqlite3
+            from procure_iq.agents.live_feed.store import DB_RELATIVE, verify_history
+
+            try:
+                emit(verify_history(DB_RELATIVE))
+            except sqlite3.Error as exc:
+                raise ValueError("live feed database integrity failure") from exc
+        elif args.command in ("fetch-live-events","live-feed-status"):
+            import time
+            import sqlite3
+            from procure_iq.agents.live_feed.contracts import load_settings
+            from procure_iq.agents.live_feed.ingest import poll
+            from procure_iq.agents.live_feed.store import DB_RELATIVE, latest
+
+            settings = load_settings(args.settings)
+            try:
+                if args.command == "live-feed-status":
+                    emit(latest(DB_RELATIVE,settings,city=args.city,provider=args.provider,
+                                limit=args.limit).model_dump(mode="json"))
+                else:
+                    if args.interval_minutes is not None and not 15<=args.interval_minutes<=1440:
+                        raise ValueError("poll interval must be 15..1440 minutes")
+                    while True:
+                        batches=poll(DB_RELATIVE,settings,args.city or list(settings.cities),
+                                     args.providers,args.weather_mode)
+                        complete=all(b["status"]=="ok" for b in batches)
+                        emit({"status":"completed" if complete else "incomplete",
+                              "batches":batches,"forecasts_modified":False,"execution_authorized":False})
+                        if args.interval_minutes is None:
+                            return 0 if complete else 2
+                        time.sleep(args.interval_minutes*60)
+            except sqlite3.Error as exc:
+                raise ValueError("live feed database unavailable or invalid") from exc
+            except KeyboardInterrupt:
+                return 0
+        elif args.command == "scout-events":
+            from procure_iq.agents.event_scout.contracts import load_settings
+            from procure_iq.agents.event_scout.storage import publish
+
+            result = publish(args.dataset, args.ranking, args.out, load_settings(args.settings), args.notices)
+            emit({k:result[k] for k in ("status","scout_id","ranking_id","dataset_id",
+                                        "execution_authorized","forecasts_modified","summary")}
+                 | {"path":str(args.out)})
+        elif args.command == "verify-event-scout":
+            from procure_iq.agents.event_scout.storage import verify
+
+            emit(verify(args.output,args.dataset,args.ranking)[0])
+        elif args.command == "event-preview":
+            from procure_iq.agents.event_scout.storage import preview
+
+            emit(preview(args.output,args.dataset,args.ranking,args.as_of))
         elif args.command == "replay-preview":
             from procure_iq.data.simulator.stream import replay_stream
 

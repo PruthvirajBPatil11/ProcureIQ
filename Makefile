@@ -57,3 +57,7 @@ live-replay:
 .PHONY: dashboard
 dashboard:
 	$(PYTHON) -m uvicorn procure_iq.api.main:app --host 127.0.0.1 --port 8000
+
+.PHONY: event-scout
+event-scout:
+	$(PYTHON) -m procure_iq.core.cli scout-events

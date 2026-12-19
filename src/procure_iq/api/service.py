@@ -8,10 +8,15 @@ import logging
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import tempfile
 from threading import Lock, RLock
 from uuid import uuid4
 
+from procure_iq.agents.event_scout.contracts import EventView
+from procure_iq.agents.live_feed.contracts import load_settings as load_live_settings
+from procure_iq.agents.live_feed.store import DB_RELATIVE, latest as latest_live_feed
+from procure_iq.agents.event_scout.storage import ARTIFACTS as SCOUT_FILES, WORLD_FILES, verify as verify_scout
 from procure_iq.api.schemas import ForecastView, OpportunityPage, OpportunityRow, PlanRequest, PlanView, ReplayView
 from procure_iq.core.config import load_config
 from procure_iq.opportunity.settings import load_opportunity_settings
@@ -61,6 +66,8 @@ class ArtifactService:
         self.processed = self.root/"data"/"processed"
         self.ranking = self.processed/"opportunities"/"ranking-v1"
         self.features = self.processed/"features-v1"
+        self.world = self.root/"data"/"synthetic"/"world-v1"
+        self.scout = self.processed/"events"/"scout-v1"
         self.runs = runs_dir or self.processed/"dashboard"/"runs"
         if not self.runs.is_absolute():
             self.runs = self.root/self.runs
@@ -107,7 +114,7 @@ class ArtifactService:
                 raise ServiceError(409, "Artifact integrity or source reconciliation failed.") from exc
             self._cache[key] = (before, value)
             # At most one ranking, bounded replay entries, and recent plan views.
-            if len(self._cache) > MAX_RUNS + 6:
+            if len(self._cache) > MAX_RUNS + 7:
                 oldest = next(k for k in self._cache if k != "ranking" and k != key)
                 self._cache.pop(oldest, None)
             return value
@@ -194,6 +201,8 @@ class ArtifactService:
                 "ranking": ranking, "default_plan_present": (p/"plan_manifest.json").is_file()
                 and (pb/"playbook_manifest.json").is_file(),
                 "saved_runs": self.saved_runs(),
+                "event_scout_present": (self.scout/"scout_manifest.json").is_file(),
+                "live_feed_present": (self.root/DB_RELATIVE).is_file(),
                 "replays": [{"id": k, "label": label,
                              "present": (self.processed/"replays"/dirname/"replay_manifest.json").is_file()}
                             for k,(dirname,label) in REPLAYS.items()]}
@@ -288,6 +297,36 @@ class ArtifactService:
         self.plan(run_id)
         _, pb = self.locate_plan(run_id)
         return self.safe(pb/"playbook.pdf")
+
+    def live_signals(self, city, provider, offset, limit):
+        try:
+            settings=load_live_settings(self.safe(self.configs/"live_events.yaml"))
+        except (OSError,ValueError):
+            raise ServiceError(503,"Local live-feed configuration unavailable.") from None
+        if city and city not in settings.cities:
+            raise ServiceError(404,"Unknown live-feed market.")
+        try:
+            return latest_live_feed(self.safe(self.root/DB_RELATIVE),settings,
+                                    city=city,provider=provider,offset=offset,limit=limit)
+        except (OSError,ValueError,KeyError,TypeError,sqlite3.Error):
+            raise ServiceError(409,"Live-feed database or snapshot verification failed.") from None
+
+    def events(self, day):
+        # Hash all fixed world files for consistency; reconstruct only events,
+        # catalogue and ranking. No label/settlement data is parsed by the scout.
+        paths = [self.scout/"scout_manifest.json", *(self.scout/n for n in SCOUT_FILES),
+                 *self.ranking_paths(), self.world/"manifest.json",
+                 *(self.world/n for n in WORLD_FILES)]
+
+        def load():
+            receipt, snapshots = verify_scout(self.scout, self.world, self.ranking)
+            return receipt, snapshots
+
+        receipt, snapshots = self.verified("event-scout", paths, load)
+        if day.isoformat() not in snapshots:
+            raise ServiceError(404, "No event watchlist at that cutoff.")
+        return EventView(scout_id=receipt["scout_id"], ranking_id=receipt["ranking_id"],
+                         dataset_id=receipt["dataset_id"], **snapshots[day.isoformat()])
 
     def replay(self, scenario):
         path = self.processed/"replays"/REPLAYS[scenario][0]

@@ -1,0 +1,29 @@
+# Approximate market search centers, not hotel coordinates. Goa uses Panaji.
+cities:
+  Bengaluru: {latitude: 12.97, longitude: 77.59}
+  Mumbai: {latitude: 19.08, longitude: 72.88}
+  Delhi: {latitude: 28.61, longitude: 77.21}
+  Hyderabad: {latitude: 17.39, longitude: 78.49}
+  Chennai: {latitude: 13.08, longitude: 80.27}
+  Kolkata: {latitude: 22.57, longitude: 88.36}
+  Pune: {latitude: 18.52, longitude: 73.86}
+  Goa: {latitude: 15.49, longitude: 73.83}
+  Jaipur: {latitude: 26.91, longitude: 75.79}
+  Ahmedabad: {latitude: 23.03, longitude: 72.58}
+  Kochi: {latitude: 9.93, longitude: 76.27}
+  Lucknow: {latitude: 26.85, longitude: 80.95}
+  Chandigarh: {latitude: 30.73, longitude: 76.78}
+  Indore: {latitude: 22.72, longitude: 75.86}
+  Bhubaneswar: {latitude: 20.30, longitude: 85.82}
+radius_km: 35
+event_days: 45
+weather_days: 7
+event_page_size: 50
+event_max_pages: 3
+timeout_seconds: 12
+attempts: 3
+weather_stale_hours: 12
+event_stale_hours: 24
+rain_review_mm: 25
+gust_review_kmh: 50
+local_rank_review: 60

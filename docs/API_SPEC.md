@@ -46,3 +46,16 @@ workspace. Docker definition uses read-only prior data and a separate persistent
 named volume for runs. Its runtime is unverified. Never give the application
 untrusted local filesystem or configuration access. Cache keyed by checked stat
 signatures; independent semantic verifiers serve as the source of truth.
+
+## Phase 10 extension
+GET /api/v1/events?as_of=YYYY-MM-DD returns the verified single-cutoff watchlist
+(see EVENT_SCOUT_SPEC.md). /api/v1/status includes event_scout_present (presence
+only); forecast and opportunity rows now include known_event_count. The dashboard
+uses data/processed/events/scout-v1 by default. No external URL requests are
+made and no notice write endpoints are provided. Use local reviewed CLI import.
+
+## Phase 10.1 live extension
+GET /api/v1/live-events (city, provider, offset, limit) reads verified current stored
+provider snapshots; separate from historical /api/v1/events. Status includes
+live_feed_present. See LIVE_FEED_SPEC.md. Fetch is deliberately a local operator CLI,
+not a browser-accessible credential or write endpoint.

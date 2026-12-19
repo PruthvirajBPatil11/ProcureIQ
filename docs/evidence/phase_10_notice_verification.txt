@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "scout_id": "91825552eb6884b8273c64b25de8fc4cedae9d430a0e65f85348461b262a5401",
+  "dataset_id": "9a7e7c489f99c90f716b2ece3ddba940786292c2ccb4a10720d1a2d742f44d77",
+  "ranking_id": "ae525b8308a6c63fab335e3fd6b526d58a8158c873ccec18e440de21b0ffed51",
+  "semantic_reconciled": true,
+  "snapshot_count": 87,
+  "candidate_rows": 44226,
+  "distinct_visible_events": 5,
+  "event_cutoff_signals": 143,
+  "signals_by_priority": {
+    "surge_review": 131,
+    "unverified_notice": 7,
+    "disruption_review": 5
+  },
+  "affected_candidate_rows": 468,
+  "affected_qualified_rows": 73,
+  "cutoffs_with_events": 77
+}

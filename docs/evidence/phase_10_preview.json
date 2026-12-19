@@ -1,0 +1,37 @@
+{
+  "scout_id": "4c26a7b1eaf9580dc799e5bb3558b225e47dfe2941a4ccc38ba19ea1de13cd62",
+  "ranking_id": "ae525b8308a6c63fab335e3fd6b526d58a8158c873ccec18e440de21b0ffed51",
+  "dataset_id": "9a7e7c489f99c90f716b2ece3ddba940786292c2ccb4a10720d1a2d742f44d77",
+  "execution_authorized": false,
+  "forecasts_modified": false,
+  "as_of": "2026-09-20",
+  "lookahead_days": 45,
+  "currency": "USD",
+  "events": [
+    {
+      "event_id": "synthetic:event-0032",
+      "title": "Scheduled Surge",
+      "city": "Delhi",
+      "kind": "scheduled_surge",
+      "starts": "2026-10-22",
+      "ends": "2026-10-24",
+      "known_at": "2026-08-23T00:00:00Z",
+      "published_at": null,
+      "source_url": null,
+      "provenance": "synthetic",
+      "demand_multiplier": "2.8",
+      "price_multiplier": "1.35",
+      "priority": "surge_review",
+      "reason": "Scenario upward multiplier meets surge review threshold.",
+      "affected_rows": 0,
+      "qualified_rows": 0,
+      "hotel_rows": 0,
+      "flight_rows": 0,
+      "preview": [],
+      "confidence": null
+    }
+  ],
+  "unique_affected_rows": 0,
+  "unique_qualified_rows": 0,
+  "candidate_count": 630
+}

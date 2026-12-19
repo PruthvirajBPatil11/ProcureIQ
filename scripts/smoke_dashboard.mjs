@@ -34,7 +34,9 @@ const fill=(id,values,selected)=>{const target=get(id);for(const [value,label] o
 fill("profile",[["balanced","Balanced"],["conservative","Conservative"],["aggressive","Aggressive"]],"balanced");
 fill("opp-type",[["all","All"],["flight","Flights"],["hotel","Hotels"]],"all");
 fill("opp-status",[["qualified","Qualified"],["screened_out","Screened out"],["all","All"]],"qualified");
-const nav=["planner","opportunities","replay","sources"].map(name=>{const n=new Element("button");n.dataset.page=name;return n;});
+fill("event-priority",[["","All"],["surge_review","Surge"],["disruption_review","Disruption"],["unverified_notice","Unverified"],["monitor","Monitor"]],"");
+fill("live-provider",[["all","All"],["weather","Weather"],["predicthq","Events"]],"all");
+const nav=["planner","opportunities","replay","sources","events","live"].map(name=>{const n=new Element("button");n.dataset.page=name;return n;});
 const pages=Array.from(elements.values()).filter(x=>x.id.startsWith("page-"));
 const calls=[];
 const document={getElementById:get,createElement:tag=>new Element(tag),createTextNode:text=>{const e=new Element("text");e.textContent=text;return e;},querySelectorAll:selector=>selector===".nav-button"?nav:pages};
@@ -45,6 +47,8 @@ const ctx={document,Node:Element,location:{hash:"#planner"},window:{devicePixelR
   else if(url==="/api/v1/plans"&&opts.method==="POST")p=payload.generated;
   else if(url.startsWith("/api/v1/opportunities?"))p=payload.opportunities;
   else if(url.startsWith("/api/v1/forecasts?"))p=payload.forecast;
+  else if(url.startsWith("/api/v1/events?"))p=payload.events;
+  else if(url.startsWith("/api/v1/live-events?"))p=payload.live;
   else if(url==="/api/v1/replays/stress")p=payload.replay;
   else throw new Error("Unexpected URL "+url);
   return {ok:true,status:200,json:async()=>p};
@@ -76,3 +80,32 @@ assert(get("replay-date").textContent.includes(payload.replay.summary.freeze_day
 assert(get("day-status").textContent.includes("frozen"));
 assert(get("day-events").textContent.includes("stop loss freeze"));
 console.log("PASS: DOM logic smoke with actual saved API data: initial plan, budget POST, updated position rows, PDF link, ranking rows, forecast quantiles/history, stress replay and day scrubber.");
+
+if(payload.events){
+  get("event-cutoff").value=payload.events.as_of;
+  nav[4].handlers.click();
+  await waitFor(()=>!get("event-results").classList.contains("hidden"));
+  assert.equal(get("event-rows").children.length,payload.events.events.length);
+  assert(get("event-metrics").textContent.includes(String(payload.events.unique_affected_rows)));
+  const weather=payload.events.events.find(e=>e.priority==="disruption_review");
+  assert(weather);
+  get("event-priority").value="disruption_review";
+  get("event-priority").handlers.change();
+  assert.equal(get("event-rows").children.length,payload.events.events.filter(e=>e.priority==="disruption_review").length);
+  assert(get("event-title").textContent.includes(weather.city));
+  assert.equal(get("event-matches").children.length,weather.preview.length);
+  console.log("PASS: event cutoff, visible announcements, disruption filter, provenance and overlapping forecast rows.");
+}
+
+if(payload.live){
+  nav[5].handlers.click();
+  await waitFor(()=>!get("live-results").classList.contains("hidden"));
+  assert.equal(get("live-rows").children.length,payload.live.records.length||1);
+  assert.equal(get("live-status-rows").children.length,payload.live.providers.length);
+  assert(get("live-metrics").textContent.includes(String(payload.live.total)));
+  if(payload.live.records.some(r=>r.provider==="weather"))assert(get("live-rows").textContent.includes("Open-Meteo"));
+  for(const p of payload.live.providers.filter(p=>p.last_error))assert(get("live-status-rows").textContent.includes(p.last_error));
+  await get("live-refresh").handlers.click();
+  await waitFor(()=>!get("live-results").classList.contains("hidden"));
+  console.log("PASS: live stored weather records, missing event credential, provider freshness and refresh.");
+}

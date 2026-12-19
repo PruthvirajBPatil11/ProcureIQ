@@ -1,4 +1,4 @@
-# Limitations after Phase 9
+# Limitations after Phase 10
 Default world and labels are synthetic only; actual benchmark files and TBO schema/data pending.
 Feature inputs use synthetic event multipliers and noisy search counts; no source confidence
 probability, true latent demand, external live weather, FX or production features. Targets are
@@ -60,3 +60,20 @@ Cold replay verification takes time; no latency SLA, load test, or hosted CI/Doc
 validation. The dashboard does not depend on Node or a CDN; Swagger UI can need its
 default remote assets. A JS DOM-logic smoke test with actual API responses passed, but
 interactive rendering/visual QA was unavailable (Chromium binary missing locally).
+
+Phase 10 shows only events visible at exact historical ranking cutoffs. It uses existing
+destination city and service date; no origin/routing effect, event attendance or causal
+lift is estimated. Scenario multipliers were already used in features; no reapplication.
+Operator notices are bounded local assertions with unverified URLs and timestamps;
+no source fetch, immutable ingestion ledger, revision/retraction or authentication.
+Overlapping event counts are deduplicated by row at cutoff but same product/date may
+recur across cutoffs. No event confidence score, live event alert subscriptions or
+new forecast for future current dates. No changes to allocation/risk enforcement.
+
+Phase 10.1 actual live weather fetched in non-commercial mode; paid event token not
+provided, authenticated event connection unverified. Provider dates and relevance
+are assertions, not independent confirmations. Radial scope is not validated
+impact radius; no fuzzy dedup, causal lift calibration or weather outage proof.
+Local append-only application SQLite not immutable/signature-backed; retention,
+quota budgeting, managed scheduler, source SLA/authentication, and pilot terms
+remain work. No live output enters the historical forecasting/optimization path.
