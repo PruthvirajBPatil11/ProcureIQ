@@ -11,7 +11,14 @@ This living record feeds the final PDF. Do not upgrade a claim without linked ev
 | 4 | PHASE_04.md, FORECAST_SPEC.md, MODEL_CHOICES.md, ADR 0006, evidence/phase_04_* | Reproducible trained models, held-out evaluation, interval calibration and artifact integrity |
 | 5 | PHASE_05.md, OPPORTUNITY_SPEC.md, ADR 0007, evidence/phase_05_* | Explainable economic screening, reproducible case-level outcome evaluation, ranked input integrity |
 | 6 | PHASE_06.md, OPTIMIZER_SPEC.md, ADR 0008, evidence/phase_06_* | Sparse integer optimization, bounded solve + feasible fallback, modeled risk constraint, exact accounting, budget sensitivity and independent proxy evaluation |
-| 7–14 | Pending | Pending |
+| 7 | PHASE_07.md, PLAYBOOK_SPEC.md, evidence/phase_07_* | Verified human-review playbook |
+| 8 | PHASE_08.md, REPLAY_SPEC.md, evidence/phase_08_* | Cash ledger, chronological replay and simulated freeze |
+| 9 | PHASE_09.md, API_SPEC.md, evidence/phase_09_* | Local read/plan API and dashboard |
+| 10 / 10.1 | PHASE_10.md, PHASE_10_1.md, evidence/phase_10* | Historical event scout and separate provider polling |
+| 11 | PHASE_11.md, EXPLAINABILITY_SPEC.md, evidence/phase_11_* | Gate explanations, grouped Shapley, sensitivity and constraint audit |
+| 12 | PHASE_12.md, OPERATIONS_RUNBOOK.md, evidence/phase_12_* | Secured local pilot and operational checks |
+| 13 | PHASE_13.md, ProcureIQ_Final_Engineering_Report.pdf | Consolidated documentation and explicit evidence boundaries |
+| 14 | Rehearsal pending | Team presentation and stakeholder review |
 
 Final report sections: executive summary; problem analysis; solution and architecture; technologies
 and alternatives; data engineering; ML experiments; mathematical optimization; risk management;
@@ -263,3 +270,19 @@ pip check and YAML parsing passed. Docker engine, hosted CI, vulnerability
 scan, Prometheus scrape, Windows pytest and browser layout remain to be
 validated. Public/commercial deployment requires the explicit gates in
 OPERATIONS_RUNBOOK.md. See PHASE_12.md, ADR 0014 and phase_12_* evidence.
+
+## Phase 12 Windows receipts (user-reported)
+100 authenticated status requests at concurrency 4: 100 HTTP 200, zero errors,
+p50 183.369 ms, p95 268.397 ms, max 300.765 ms, 21.31 req/s. Backup and
+verification both reported 57 batches and 1,064 observations (639 distinct
+scoped source IDs), 53 successful and four skipped batches. User's log
+shows anonymous 401, planner 200, 73 PredictHQ events and seven demo-mode
+weather records in the latest Bengaluru batches. These are provider snapshots
+and read-only benchmarks, not proof of current supplier prices, commercial
+model validity or full security readiness. Phase 12 Windows pytest was not
+provided in these receipts. See evidence/phase_12_windows_reported.json.
+
+## Phase 13 document delivery
+Consolidates Phases 0-12, including 10.1, source and parameter rationale,
+forecast metrics, economics, risk model, API and operations, user guide and
+remaining deployment gates. No model, system runtime or real-order changes.

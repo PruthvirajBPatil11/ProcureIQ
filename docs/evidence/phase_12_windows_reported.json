@@ -1,0 +1,20 @@
+{
+  "provenance": "user-provided Windows PowerShell receipts and attached server log, 2026-12-19; not an independent re-run",
+  "load_probe": {
+    "endpoint": "/api/v1/status", "warmup_status": 200, "warmup_ms": 81.666,
+    "requests": 100, "concurrency": 4, "status_counts": {"200": 100}, "errors": 0,
+    "p50_ms": 183.369, "p95_ms": 268.397, "max_ms": 300.765, "requests_per_second": 21.31
+  },
+  "backup_and_verify": {
+    "batches": 57, "stored_observations": 1064, "distinct_scoped_source_ids": 639,
+    "batch_status_counts": {"ok": 53, "skipped": 4},
+    "execution_authorized": false, "forecasts_modified": false
+  },
+  "server_log": {
+    "audit_http_requests": 107, "anonymous_root_status": 401, "authenticated_planner_status": 200,
+    "latest_weather_batch": {"batch_id": 56, "city": "Bengaluru", "weather_mode": "demo", "count": 7, "status": "ok"},
+    "latest_predicthq_batch": {"batch_id": 57, "city": "Bengaluru", "count": 73, "status": "ok", "rejected": 0}
+  },
+  "windows_phase_12_pytest": "not supplied in the provided receipt",
+  "limits": "Single laptop, localhost read-only status requests; not an SLA, internet deployment, actual procurement, full browser QA, or restored-service drill."
+}

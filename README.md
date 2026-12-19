@@ -292,3 +292,11 @@ Readiness: /ready; operations metrics: /metrics (planner). For backup and Docker
 see [Phase 12](docs/PHASE_12.md) and [operations runbook](docs/OPERATIONS_RUNBOOK.md).
 The production-engineering profile is not a public deployment; actual Docker,
 hosted CI, security scans and Windows verification remain open.
+
+## Phase 13 - Engineering report and delivery
+
+The documentation-only release includes [the final engineering report](docs/ProcureIQ_Final_Engineering_Report.pdf)
+and [Phase 13 guide](docs/PHASE_13.md). The runtime remains the secured Phase 12
+application. Existing generated data and credentials should be preserved; no
+retraining or reinstall is needed for this documentation-only phase. Next:
+presentation rehearsal and stakeholder review (Phase 14).
