@@ -46,6 +46,7 @@ def main():
         replay = get("/api/v1/replays/stress")
         value = dict(status=status, plan=plan, opportunities=opportunities, forecast=forecast,
                      generated=generated, replay=replay)
+        value["explanation"] = get("/api/v1/explanations/opportunity", params={"row_id":forecast["selected"]["row_id"]})
         if status.get("event_scout_present"):
             value["events"] = get("/api/v1/events", params={"as_of":args.event_cutoff})
         if status.get("live_feed_present"):

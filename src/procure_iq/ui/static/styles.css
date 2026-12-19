@@ -12,3 +12,7 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Long operator source references should remain readable on narrow screens. */
 #event-facts .risk-row strong{min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.explanation-block { margin: 20px 0; padding-top: 12px; border-top: 1px solid #e1e7eb; }
+.explanation-block h3 { margin-top: 18px; }
+.explanation-block .table-scroll { margin-bottom: 16px; }

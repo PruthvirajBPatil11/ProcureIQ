@@ -353,6 +353,40 @@ class RankingPipelineTests(unittest.TestCase):
         self.assertEqual(client.get("/api/v1/opportunities",params={"as_of":snapshot}).status_code,409)
         self.assertFalse(client.get("/api/v1/status").json()["planner_available"])
 
+    def test_grouped_explanation_real_model_and_read_only_api(self):
+        from procure_iq.explain.artifact import calculate, publish, ranking_rows, verify_payload, DEFAULT
+        from decimal import Decimal
+
+        root, client = self.dashboard_workspace("dashboard-explanation")
+        manifest, rows = ranking_rows(self.out)
+        row_id = next(iter(rows))
+        payload = calculate(self.out, self.features, self.forecasts, requested=[row_id], trust=True)
+        self.assertEqual(payload["explanation_id"], calculate(self.out, self.features, self.forecasts,
+                         requested=[row_id], trust=True)["explanation_id"])
+        # Before publishing, decision gates are still available without loading a model.
+        with patch("joblib.load", side_effect=AssertionError("API must never load pickle")):
+            url = "/api/v1/explanations/opportunity"
+            before = client.get(url, params={"row_id":row_id})
+            self.assertEqual(before.status_code,200,before.text)
+            self.assertEqual(before.json()["attribution_status"],"not_generated")
+            publish(root/DEFAULT,payload)
+            ident, entries = verify_payload(root/DEFAULT,manifest,rows)
+            self.assertEqual(ident,payload["explanation_id"])
+            self.assertIn(row_id,entries)
+            after = client.get(url,params={"row_id":row_id})
+            self.assertEqual(after.status_code,200,after.text)
+            doc = after.json()
+            self.assertEqual(doc["attribution_status"],"available")
+            self.assertEqual(set(doc["reasons"]),{g["code"] for g in doc["gates"] if g["status"]=="failed"})
+            self.assertFalse(doc["execution_authorized"])
+            self.assertEqual(client.get(url,params={"row_id":"nonexistent"}).status_code,404)
+            rejected = next(r for r in rows.values() if r["qualified"]=="False")
+            rejected_doc = client.get(url,params={"row_id":rejected["row_id"]}).json()
+            self.assertFalse(rejected_doc["qualified"])
+            self.assertTrue(rejected_doc["reasons"])
+            (root/DEFAULT).write_text("{}")
+            self.assertEqual(client.get(url,params={"row_id":row_id}).status_code,409)
+
     def test_dashboard_generates_real_plan_and_pdf_persists_after_restart(self):
         from decimal import Decimal
         from fastapi.testclient import TestClient
@@ -371,6 +405,7 @@ class RankingPipelineTests(unittest.TestCase):
         self.assertEqual(pb["risk_profile"],"conservative")
         self.assertEqual(Decimal(pb["risk"]["stop_loss_target"]),Decimal(250))
         self.assertFalse(result["execution_authorized"])
+        self.assertTrue(all(Decimal(c["headroom"])>=0 for c in result["explanation"]["constraints"]))
         self.assertLessEqual(Decimal(pb["capital_used"]),Decimal(5000))
         run=root/"data/processed/dashboard/runs"/result["run_id"]
         self.assertEqual(verify_playbook(run/"playbook",run/"plan")["playbook_id"],result["playbook_id"])

@@ -19,6 +19,8 @@ from procure_iq.agents.live_feed.store import DB_RELATIVE, latest as latest_live
 from procure_iq.agents.event_scout.storage import ARTIFACTS as SCOUT_FILES, WORLD_FILES, verify as verify_scout
 from procure_iq.api.schemas import ForecastView, OpportunityPage, OpportunityRow, PlanRequest, PlanView, ReplayView
 from procure_iq.core.config import load_config
+from procure_iq.explain.artifact import DEFAULT as EXPLANATION_FILE, verify_payload
+from procure_iq.explain.decisions import opportunity as explain_opportunity, portfolio as explain_portfolio
 from procure_iq.opportunity.settings import load_opportunity_settings
 from procure_iq.optimize.budget_sweep import with_budget
 from procure_iq.optimize.settings import load_optimizer_settings
@@ -68,6 +70,7 @@ class ArtifactService:
         self.features = self.processed/"features-v1"
         self.world = self.root/"data"/"synthetic"/"world-v1"
         self.scout = self.processed/"events"/"scout-v1"
+        self.explanations = self.root/EXPLANATION_FILE
         self.runs = runs_dir or self.processed/"dashboard"/"runs"
         if not self.runs.is_absolute():
             self.runs = self.root/self.runs
@@ -131,7 +134,7 @@ class ArtifactService:
                 raise ValueError("ranking source scope mismatch")
             groups, history, by_id = defaultdict(list), defaultdict(list), {}
             nullable = {"route", "rate_plan", "rank", "expected_incremental_profit",
-                        "expected_incremental_roi", "loss_weight", "risk_adjusted_roi"}
+                        "expected_incremental_roi", "loss_weight", "risk_adjusted_roi", "median_sell_through"}
             for row in read_rows(self.ranking/"opportunities.csv.gz"):
                 view = OpportunityRow.model_validate({k: (row[k] or None) if k in nullable else row[k]
                                                        for k in OpportunityRow.model_fields})
@@ -229,6 +232,21 @@ class ArtifactService:
         return ForecastView(ranking_id=manifest["ranking_id"], currency=manifest["currency"],
                             selected=selected, history=sorted(prior, key=lambda r:r.observed_at))
 
+    def opportunity_explanation(self, row_id):
+        manifest, _, _, by_id = self.ranking_index()
+        row = by_id.get(row_id)
+        if row is None:
+            raise ServiceError(404, "Unknown forecast row.")
+        attribution = None
+        if self.explanations.exists():
+            _, entries = self.verified("explanations", [self.explanations, *self.ranking_paths()],
+                                       lambda: verify_payload(self.explanations, manifest, by_id))
+            attribution = entries.get(row_id)
+        try:
+            return explain_opportunity(row, manifest, attribution)
+        except (ValueError, KeyError, ArithmeticError) as exc:
+            raise ServiceError(409, "Explanation could not reconcile recorded decision data.") from exc
+
     def plan(self, run_id):
         plan, pb = self.locate_plan(run_id)
         paths = [plan/"plan_manifest.json", *(plan/n for n in PLAN_FILES),
@@ -247,7 +265,8 @@ class ArtifactService:
             return PlanView(run_id=run_id, plan_id=checked["plan_id"], playbook_id=checked["playbook_id"],
                             solver_status=recorded[0]["solver_status"],
                             greedy_expected_incremental_profit=recorded[0]["greedy"]["expected_incremental_profit"],
-                            playbook=doc, download_url=f"/api/v1/plans/{run_id}/playbook.pdf")
+                            playbook=doc, download_url=f"/api/v1/plans/{run_id}/playbook.pdf",
+                            explanation=explain_portfolio(doc))
         return self.verified(f"plan:{run_id}", paths, load)
 
     def generate(self, req: PlanRequest):

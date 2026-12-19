@@ -55,3 +55,12 @@ Phase 10.1 checks live provider contract and retrieval integrity, not forecast s
 including repeat; authenticated PredictHQ missing token explicitly skipped. Controlled
 provider fixtures test duplicate, paging, malformed records, retry, credentials and
 staleness. No event impact fit or real commercial outcome.
+
+## Phase 11 explanation fidelity
+Seven selected held-out rows x three central outputs reproduced the saved
+forecasts within 1e-5 and additive identity within 1e-8. Independent model
+recomputation matched the explanation artifact ID exactly locally. Gate and
+sensitivity scope audit covered all 44,226 ranking rows (37,193 feasible
+minimum lots, 7,033 infeasible). This tests computational fidelity and policy
+traceability, not causal interpretation, business utility, or incremental
+forecast accuracy. No test labels were used to fit new models.

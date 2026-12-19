@@ -77,3 +77,10 @@ impact radius; no fuzzy dedup, causal lift calibration or weather outage proof.
 Local append-only application SQLite not immutable/signature-backed; retention,
 quota budgeting, managed scheduler, source SLA/authentication, and pilot terms
 remain work. No live output enters the historical forecasting/optimization path.
+
+Phase 11: group attributions are exact for the chosen finite interventional
+background and coalition game, not causal or representative global importance.
+Some hybrids are unrealistic; live events do not feed historical model forecasts.
+Scenario shocks hold quantity constant and do not rerun the optimizer.
+Solver headroom is not an individual decision proof. Trusted offline pickle and
+deep verification are required for model recomputation.

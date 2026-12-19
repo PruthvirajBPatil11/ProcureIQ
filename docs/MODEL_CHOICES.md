@@ -20,3 +20,8 @@ Separate calibration applies only to the chosen quantile models. Price bounds ov
 80% target; cancellation improvement is small. Neither demonstrates real-world commercial lift.
 
 Optimization candidates: greedy, newsvendor and scenario MILP/CVaR. No winner selected.
+
+Phase 11 adds model-agnostic grouped interventional Shapley values over final
+net demand P50, market quote P50 and cancellation share. No third-party shap
+package: exact enumeration of eight semantic groups using four matched training
+rows and the public forecast bundle. See PHASE_11.md for parameter rationale.

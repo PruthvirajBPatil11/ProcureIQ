@@ -179,6 +179,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     status.add_argument("--settings", type=Path, default=Path("configs/live_events.yaml"))
     status.add_argument("--limit", type=int, default=20)
     commands.add_parser("verify-live-feed", help="audit local SQLite ingestion history and record digests")
+    explain = commands.add_parser("build-explanations", help="offline grouped Shapley artifact")
+    explain.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    explain.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    explain.add_argument("--forecasts", type=Path, default=Path("data/models/forecast-v1"))
+    explain.add_argument("--out", type=Path, default=Path("data/processed/explanations/explanations-v1.json"))
+    explain.add_argument("--as-of", type=date.fromisoformat)
+    explain.add_argument("--row-id", action="append", help="repeat for 1..32 held-out rows")
+    explain.add_argument("--trust-local-artifact", action="store_true")
+    explain.add_argument("--replace", action="store_true")
+    ev = commands.add_parser("verify-explanations", help="verify explanation artifact and ranking lineage")
+    ev.add_argument("output", type=Path, nargs="?", default=Path("data/processed/explanations/explanations-v1.json"))
+    ev.add_argument("--ranking", type=Path, default=Path("data/processed/opportunities/ranking-v1"))
+    ev.add_argument("--features", type=Path, default=Path("data/processed/features-v1"))
+    ev.add_argument("--forecasts", type=Path, default=Path("data/models/forecast-v1"))
+    ev.add_argument("--deep", action="store_true", help="recompute model contributions offline")
+    ev.add_argument("--trust-local-artifact", action="store_true")
+    xp = commands.add_parser("explain-opportunity", help="inspect decision gates, sensitivities and saved attribution")
+    xp.add_argument("--row-id", required=True)
+    pp = commands.add_parser("explain-plan", help="inspect verified portfolio constraints")
+    pp.add_argument("--run-id", default="default")
     args = parser.parse_args(argv)
     try:
         if args.command == "validate-config":
@@ -413,6 +433,41 @@ def main(argv: Sequence[str] | None = None) -> int:
             from procure_iq.pipelines.replay import verify_replay
 
             emit(verify_replay(args.output, args.ranking, args.features))
+        elif args.command == "build-explanations":
+            from procure_iq.explain.artifact import calculate, publish
+
+            if args.out.exists() and not args.replace:
+                raise ValueError("explanation file already exists; choose --out or explicitly --replace")
+            if args.as_of is not None and args.row_id:
+                raise ValueError("choose --as-of or --row-id, not both")
+            doc = calculate(args.ranking, args.features, args.forecasts, requested=args.row_id or (),
+                            as_of=args.as_of, trust=args.trust_local_artifact)
+            publish(args.out, doc, args.replace)
+            emit({"status":"completed", "explanation_id":doc["explanation_id"],
+                  "rows":len(doc["rows"]), "row_ids":[r["row_id"] for r in doc["rows"]],
+                  "path":str(args.out), "execution_authorized":False})
+        elif args.command == "verify-explanations":
+            from procure_iq.explain.artifact import ranking_rows, verify_payload, calculate
+
+            manifest, rows = ranking_rows(args.ranking)
+            ident, entries = verify_payload(args.output, manifest, rows)
+            if args.deep:
+                recomputed = calculate(args.ranking, args.features, args.forecasts,
+                                       requested=list(entries), trust=args.trust_local_artifact)
+                if recomputed["explanation_id"] != ident:
+                    raise ValueError("independent explanation recomputation differs")
+            emit({"status":"verified", "explanation_id":ident, "rows":len(entries),
+                  "deep_verified":args.deep, "execution_authorized":False})
+        elif args.command in ("explain-opportunity", "explain-plan"):
+            from procure_iq.api.service import ArtifactService, ServiceError
+
+            svc = ArtifactService(Path("."))
+            try:
+                result = (svc.opportunity_explanation(args.row_id) if args.command == "explain-opportunity"
+                          else svc.plan(args.run_id).explanation)
+                emit(result.model_dump(mode="json"))
+            except ServiceError as exc:
+                raise ValueError(exc.message) from exc
         elif args.command == "serve-live":
             from procure_iq.agents.live_feed.contracts import load_settings
             from procure_iq.agents.live_feed.launcher import launch

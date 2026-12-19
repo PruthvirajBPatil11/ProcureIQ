@@ -2,7 +2,7 @@
 # ProcureIQ
 Risk-aware travel inventory planning for TBO hackathon PS2.
 
-**Status: Phase 10.1 — live provider fetching and event intelligence.** Includes all earlier
+**Status: Phase 11 — explainable decision intelligence and live provider fetching.** Includes all earlier
 phases, verified forecasts and rankings, budget-sensitive optimization, human-review
 playbooks, rolling cash/holdings replay and simulated risk freeze. A same-origin FastAPI
 application serves the dashboard and versioned artifact/plan endpoints, with a
@@ -265,3 +265,16 @@ is required for event records, commercial weather uses a separate endpoint/key.
 See [Phase 10.1](docs/PHASE_10_1.md) for credential setup, optional periodic polling,
 provider terms and measured real weather results. Live data never enters the
 historical model or optimizer automatically. Database is local and git-ignored.
+
+## Phase 11 explainable decision intelligence
+```powershell
+procure-iq build-explanations --trust-local-artifact
+procure-iq verify-explanations --deep --trust-local-artifact
+procure-iq explain-plan
+procure-iq serve-live --weather-mode demo
+```
+Opportunities: inspect numeric screening evidence, grouped Shapley explanations
+for the offline-selected rows, and price/demand sensitivity. Portfolio planner:
+inspect exact objective and constraint headroom. The API reads only verified
+artifacts; building attributions requires a trusted local Phase 4 model. See
+[Phase 11](docs/PHASE_11.md) and [explanation spec](docs/EXPLAINABILITY_SPEC.md).

@@ -45,6 +45,10 @@
         <div id="plan-results" class="hidden">
           <div class="result-meta"><div><span class="pill green">Verified draft</span><strong id="plan-context"></strong></div><span id="plan-id" class="code"></span></div>
           <div class="metrics four" id="plan-metrics"></div>
+          <article class="panel"><div class="panel-head"><div><h2>Why this allocation?</h2><p>Verified objective and constraint headroom, not proof of each optimizer choice.</p></div></div>
+            <div id="plan-objective" class="risk-rows"></div>
+            <div class="table-scroll"><table><thead><tr><th>Constraint</th><th class="num">Used</th><th class="num">Limit</th><th class="num">Headroom</th></tr></thead><tbody id="plan-constraints"></tbody></table></div>
+          </article>
           <div class="two-col portfolio-grid">
             <article class="panel">
               <div class="panel-head"><div><h2>Capital allocation</h2><p>Proposed inventory mix and available budget</p></div><span class="pill neutral" id="position-count"></span></div>
@@ -74,6 +78,14 @@
         <article class="panel hidden" id="forecast-panel"><div class="panel-head"><div><h2 id="forecast-title">Forecast detail</h2><p id="forecast-description"></p></div><span class="pill neutral" id="forecast-cancel"></span></div>
           <div class="forecast-grid"><div><h3>Remaining net demand forecast</h3><div class="quantile-bars" id="demand-bars"></div><p class="fine-print">Units of forecast net accepted demand, before accessible-share adjustment.</p></div><div><h3>Future market quote forecast</h3><div class="quantile-bars" id="price-bars"></div><p class="fine-print">Currency per unit, before sale quote multiplier and commission.</p></div></div>
           <div class="detail" id="forecast-reasons"></div>
+          <section class="explanation-block">
+            <h3>Why this opportunity?</h3><p id="explain-message" role="status"></p>
+            <div class="table-scroll"><table><thead><tr><th>Screening gate</th><th class="num">Actual</th><th class="num">Threshold</th><th>Status</th></tr></thead><tbody id="explain-gates"></tbody></table></div>
+            <h3>Forecast drivers · grouped Shapley</h3><p class="fine-print" id="explain-attribution-status"></p>
+            <div class="table-scroll"><table><thead><tr><th>Input group</th><th class="num">Net demand (units)</th><th class="num">Market quote</th><th class="num">Cancellation (% / pp)</th></tr></thead><tbody id="explain-attributions"></tbody></table></div>
+            <h3>Central scenario sensitivity</h3><p class="fine-print">Isolated minimum-lot economics; no reforecast or new allocation.</p>
+            <div class="table-scroll"><table><thead><tr><th>Scenario</th><th class="num">Addressable units</th><th class="num">Sale quote</th><th class="num">Incremental contribution</th></tr></thead><tbody id="explain-sensitivity"></tbody></table></div>
+          </section>
           <div class="table-scroll"><table><thead><tr><th>Known cutoff (UTC)</th><th>Lead days</th><th class="num">Demand P10 / P50 / P90</th><th class="num">Quote P10 / P50 / P90</th></tr></thead><tbody id="forecast-history"></tbody></table></div>
         </article>
       </section>

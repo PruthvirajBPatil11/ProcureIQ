@@ -47,6 +47,7 @@ const ctx={document,Node:Element,location:{hash:"#planner"},window:{devicePixelR
   else if(url==="/api/v1/plans"&&opts.method==="POST")p=payload.generated;
   else if(url.startsWith("/api/v1/opportunities?"))p=payload.opportunities;
   else if(url.startsWith("/api/v1/forecasts?"))p=payload.forecast;
+  else if(url.startsWith("/api/v1/explanations/opportunity?"))p=payload.explanation;
   else if(url.startsWith("/api/v1/events?"))p=payload.events;
   else if(url.startsWith("/api/v1/live-events?"))p=payload.live;
   else if(url==="/api/v1/replays/stress")p=payload.replay;
@@ -59,6 +60,7 @@ await waitFor(()=>!get("plan-results").classList.contains("hidden"));
 const cash=v=>Number(v).toLocaleString("en-US",{style:"currency",currency:payload.plan.playbook.currency,minimumFractionDigits:2});
 assert(get("plan-metrics").textContent.includes(cash(payload.plan.playbook.capital_used)));
 assert.equal(get("positions").children.length,payload.plan.playbook.positions.length);
+if(payload.plan.explanation)assert.equal(get("plan-constraints").children.length,payload.plan.explanation.constraints.length);
 assert.equal(get("download").href,payload.plan.download_url);
 get("budget").value="5000";get("profile").value="balanced";
 await get("plan-form").handlers.submit({preventDefault(){}});
@@ -71,6 +73,12 @@ await waitFor(()=>!get("forecast-panel").classList.contains("hidden"));
 assert(get("opp-message").textContent.includes(String(payload.opportunities.total)));
 assert(get("demand-bars").children.length===3&&get("price-bars").children.length===3);
 assert(get("forecast-history").children.length===payload.forecast.history.length);
+if(payload.explanation){
+  await waitFor(()=>get("explain-gates").children.length===payload.explanation.gates.length);
+  assert.equal(get("explain-sensitivity").children.length,payload.explanation.sensitivity.length||1);
+  if(payload.explanation.attribution)assert.equal(get("explain-attributions").children.length,10);
+  console.log("PASS: recorded screening gates, central-case sensitivity, grouped Shapley drivers and allocation constraints.");
+}
 get("scenario").value="stress";nav[2].handlers.click();
 await waitFor(()=>!get("replay-results").classList.contains("hidden"));
 assert(payload.replay.summary.freeze_day);

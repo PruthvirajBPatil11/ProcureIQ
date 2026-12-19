@@ -33,7 +33,7 @@ def get_json(endpoint, params, headers, settings, *, opener=None, sleep=time.sle
         raise ProviderError("unsupported provider endpoint")
     opener = opener or build_opener(NoRedirect())
     request = Request(ENDPOINTS[endpoint]+"?"+urlencode(params),
-                      headers={"Accept":"application/json","User-Agent":"ProcureIQ/0.11.1",**headers})
+                      headers={"Accept":"application/json","User-Agent":"ProcureIQ/0.12.0",**headers})
     for attempt in range(settings.attempts):
         delay=2**attempt
         try:

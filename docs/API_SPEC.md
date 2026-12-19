@@ -59,3 +59,9 @@ GET /api/v1/live-events (city, provider, offset, limit) reads verified current s
 provider snapshots; separate from historical /api/v1/events. Status includes
 live_feed_present. See LIVE_FEED_SPEC.md. Fetch is deliberately a local operator CLI,
 not a browser-accessible credential or write endpoint.
+
+## Phase 11
+GET /api/v1/explanations/opportunity?row_id=... supplies threshold evidence,
+central-case sensitivity and optional persisted grouped-attribution data.
+Plan responses also include objective and constraint headroom.
+See EXPLAINABILITY_SPEC.md. API never deserializes model files.

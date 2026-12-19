@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from procure_iq.playbook.schema import PlaybookDocument
+from procure_iq.explain.decisions import PortfolioExplanation
 
 Profile = Literal["conservative", "balanced", "aggressive"]
 ReplayName = Literal["standard", "small", "stress", "greedy"]
@@ -35,6 +36,13 @@ class OpportunityRow(BaseModel):
     remaining_capacity: int
     known_event_count: int
     evaluated_units: int
+    min_lot: int
+    max_units: int
+    financed_unit_cost: Decimal
+    salvage_per_unit: Decimal
+    addressable_p50: int
+    sale_p50: Decimal
+    median_sell_through: Decimal | None
     demand_p10: Decimal
     demand_p50: Decimal
     demand_p90: Decimal
@@ -77,6 +85,7 @@ class PlanView(BaseModel):
     playbook: PlaybookDocument
     download_url: str
     execution_authorized: Literal[False] = False
+    explanation: PortfolioExplanation | None = None
 
 
 class ReplayView(BaseModel):

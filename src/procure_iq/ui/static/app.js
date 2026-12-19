@@ -110,6 +110,12 @@ function renderPlan(r){
   clear($("risk-value"));$("risk-value").append(document.createTextNode(money(risk.modeled_cvar_loss)+" "),node("small","","/ "+money(risk.stop_loss_target)));
   set("risk-ratio",percent(ratio));$("risk-bar").style.width=Math.min(100,ratio*100)+"%";
   pairRows("risk-rows",[["Worst modeled regime",money(risk.worst_regime_profit)],["Headroom",money(risk.modeled_headroom)],["Greedy expected contribution",money(r.greedy_expected_incremental_profit)],["Solver",human(r.solver_status)]]);
+  const pe=r.explanation;
+  clear($("plan-constraints"));
+  if(pe){
+    pairRows("plan-objective",[["Expected incremental contribution",money(pe.expected_profit)],["Modeled risk penalty",money(pe.risk_penalty)],["Risk-adjusted objective",money(pe.objective)]]);
+    for(const v of pe.constraints){const tr=node("tr"),fmt=v.unit==="count"?number:money;cell(tr,v.name);cell(tr,fmt(v.used),"num");cell(tr,fmt(v.limit),"num");cell(tr,fmt(v.headroom),"num");$("plan-constraints").append(tr);}
+  }else{clear($("plan-objective"));emptyRow($("plan-constraints"),4,"Allocation explanation unavailable.");}
   const pos=$("positions");clear(pos);
   if(!p.positions.length)emptyRow(pos,7,"No pre-buy inventory selected under these inputs.");
   for(const item of p.positions){
@@ -152,7 +158,34 @@ async function loadForecast(id,scroll=true){
     const body=$("forecast-history");clear(body);
     for(const h of f.history){const tr=node("tr");cell(tr,day(h.observed_at));cell(tr,h.lead_days);cell(tr,[h.demand_p10,h.demand_p50,h.demand_p90].map(v=>number(v,1)).join(" / "),"num");cell(tr,[h.price_p10,h.price_p50,h.price_p90].map(money).join(" / "),"num");body.append(tr);}
     show("forecast-panel");if(scroll)$("forecast-panel").scrollIntoView({block:"nearest"});
+    await loadExplanation(id,seq);
   }catch(e){if(seq!==state.forecastSeq)return;set("opp-message",e.message);}
+}
+async function loadExplanation(id,seq){
+  set("explain-message","Reading recorded screening gates…");
+  set("explain-attribution-status","");
+  for(const key of ["explain-gates","explain-attributions","explain-sensitivity"])clear($(key));
+  try{
+    const x=await api("/explanations/opportunity?"+new URLSearchParams({row_id:id}));
+    if(seq!==state.forecastSeq)return;
+    set("explain-message",x.qualified?"Qualified for review; rank "+x.rank+" at this cutoff (risk-adjusted ROI, then profit).":"Screened out: "+x.reasons.map(human).join(", "));
+    const fmt=(value,unit)=>value==null?"Not evaluated":unit==="fraction"?percent(value):unit==="currency"?money(value):number(value);
+    for(const g of x.gates){const tr=node("tr");cell(tr,g.metric);cell(tr,fmt(g.actual,g.unit),"num");cell(tr,g.operator+" "+fmt(g.threshold,g.unit),"num");cell(tr,pill(human(g.status),g.status==="passed"?"green":g.status==="failed"?"amber":"neutral"));$("explain-gates").append(tr);}
+    if(x.attribution){
+      const a=x.attribution.outputs, keys=["demand_p50","price_p50","cancellation_share"];
+      const formatters=[v=>number(v,3),v=>money(v),v=>number(Number(v)*100,3)+" pp"];
+      const line=(label,values)=>{const tr=node("tr"),level=label==="Reference baseline"||label==="Explained prediction";cell(tr,label);values.forEach((v,i)=>cell(tr,(!level&&Number(v)>0?"+":"")+(level&&i===2?percent(v):formatters[i](v)),"num"));$("explain-attributions").append(tr);};
+      line("Reference baseline",keys.map(k=>a[k].baseline));
+      for(const g of Object.keys(a.demand_p50.contributions))line(human(g),keys.map(k=>a[k].contributions[g]));
+      line("Explained prediction",keys.map(k=>a[k].prediction));
+      set("explain-attribution-status","Exact group attribution for four training references of the same product type and lead. Not causal; current live signals are excluded.");
+    }else{
+      set("explain-attribution-status","No saved model attribution for this row. Generate it offline with build-explanations --row-id and --trust-local-artifact.");
+      emptyRow($("explain-attributions"),4,"No model attribution generated.");
+    }
+    for(const v of x.sensitivity){const tr=node("tr");cell(tr,v.scenario);cell(tr,number(v.addressable_units),"num");cell(tr,money(v.sale_quote),"num");cell(tr,money(v.incremental_profit),"num");$("explain-sensitivity").append(tr);}
+    if(!x.sensitivity.length)emptyRow($("explain-sensitivity"),4,"Infeasible minimum lot; economics not evaluated.");
+  }catch(e){if(seq===state.forecastSeq)set("explain-message",e.message);}
 }
 async function loadEvents(){
   const seq=++state.eventSeq;state.eventWatch=null;show("event-results",false);show("event-detail",false);show("event-message");

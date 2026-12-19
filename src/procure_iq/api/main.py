@@ -1,4 +1,4 @@
-"""Phase 10.1 same-origin local dashboard and versioned simulation-only HTTP API."""
+"""Phase 11 same-origin local dashboard and versioned simulation-only HTTP API."""
 from datetime import date
 import os
 from pathlib import Path
@@ -13,6 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from procure_iq import __version__
 from procure_iq.agents.event_scout.contracts import EventView
 from procure_iq.agents.live_feed.contracts import LiveView
+from procure_iq.explain.decisions import OpportunityExplanation
 from procure_iq.api.schemas import ForecastView, OpportunityPage, PlanRequest, PlanView, ReplayName, ReplayView
 from procure_iq.api.service import ArtifactService, ServiceError
 
@@ -28,7 +29,7 @@ class HealthResponse(BaseModel):
 def health() -> HealthResponse:
     """Process liveness only; readiness is checked separately by /api/v1/status."""
     return HealthResponse(status="ok", service="procure-iq", version=__version__,
-                          phase=10, planner_available=False)
+                          phase=11, planner_available=False)
 
 
 def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
@@ -86,6 +87,10 @@ def create_app(root: Path | None = None, *, test_mode: bool = False) -> FastAPI:
     @api.get("/api/v1/forecasts", response_model=ForecastView)
     def forecasts(row_id: str = Query(min_length=1, max_length=140)):
         return service.forecast(row_id)
+
+    @api.get("/api/v1/explanations/opportunity", response_model=OpportunityExplanation)
+    def explanation(row_id: str = Query(min_length=1, max_length=140)):
+        return service.opportunity_explanation(row_id)
 
     @api.get("/api/v1/plans/{run_id}", response_model=PlanView)
     def plan(run_id: str):

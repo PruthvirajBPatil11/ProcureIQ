@@ -1,0 +1,7 @@
+{
+  "status": "verified",
+  "explanation_id": "a0c867b0eccb64108813d40af080c47f9d49746eea60261a84e973602f303816",
+  "rows": 7,
+  "deep_verified": true,
+  "execution_authorized": false
+}

@@ -55,3 +55,9 @@ source attribution and missing/not-fetched PredictHQ status; do not pretend even
 were retrieved without token. With configured licensed token run --providers predicthq
 and inspect real provider IDs/revisions. Contrast with historical event widget; no
 forecast or portfolio changes. Discuss live weather review rules vs official warnings.
+
+Phase 11: build explanations offline, verify deep, open Opportunities and choose
+the first ranked row at the initial cutoff. Point out baseline plus signed
+group effects equals model prediction; show failed gates on a screened row,
+fixed-lot sensitivity and planner constraint headroom. Explain that only a
+selected cohort has generated attribution; no causal or real-profit claims.

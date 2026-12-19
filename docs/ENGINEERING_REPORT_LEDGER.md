@@ -216,3 +216,25 @@ request and no fabricated events, then Ctrl+C stopped both child processes.
 Mocked provider request verified that .env supplied Authorization without
 secret persistence. The user's earlier authenticated result, not the local
 smoke, demonstrates live PredictHQ success.
+
+## Phase 11 local evidence
+Phase 11 grouped interventional Shapley uses the final public prediction bundle;
+8 groups partition 56 approved inputs, 4 deterministic mature train references
+matched on product type/lead, 256 coalitions (1,024 hybrid rows/candidate).
+No new SHAP package/dependency, no labels read as model inputs or API pickle
+loads. Full-data default sample: seven held-out candidates, three targets each,
+exact additivity and saved prediction reconciliation; independent deep
+recomputation reproduced explanation ID
+a0c867b0eccb64108813d40af080c47f9d49746eea60261a84e973602f303816.
+All 44,226 verified ranking rows passed gate/threshold/reason reconciliation:
+15,709 qualified; 28,517 screened out; 37,193 minimum-lot sensitivity cases,
+7,033 infeasible (no sensitivity/economic evaluation). For the local 1M default
+plan: capital 22,373; expected incremental contribution 19,261.344; modeled risk
+penalty 0; no purchase authorization. These are modeled synthetic values,
+not actual realized profit or risk guarantees. 259 local unittest methods
+passed (10 new). Actual API payload DOM logic smoke passed including explanation
+panels, regenerated 5k plan, prior event/live/replay panels. No historical
+artifact retraining or data alteration. Windows pytest and real-browser layout
+QA, Docker/runtime and hosted CI pending. See PHASE_11.md, EXPLAINABILITY_SPEC.md,
+ADR 0013, and docs/evidence/phase_11_*. Attributions are local to a small chosen
+background; not global/causal features or true demand response to live events.

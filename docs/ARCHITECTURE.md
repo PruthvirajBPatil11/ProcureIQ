@@ -64,3 +64,9 @@ Opt-in local `serve-live` supervises both the API process and the existing
 foreground provider worker, which reads provider credentials directly from the
 project .env (process environment takes precedence). The API process is not
 given provider secrets by this launcher; ordinary Uvicorn never polls providers.
+
+Phase 11: verified feature/model/ranking artifacts → offline exact grouped
+Shapley → verified explanation JSON → read-only API → Opportunities. In parallel,
+ranking manifest and selected row → gate/central-case sensitivity explanation;
+verified playbook → objective and constraint headroom. The API does not load
+pickle, recompute provider signals, or modify procurement decisions.
