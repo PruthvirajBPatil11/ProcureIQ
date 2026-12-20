@@ -61,3 +61,8 @@ the first ranked row at the initial cutoff. Point out baseline plus signed
 group effects equals model prediction; show failed gates on a screened row,
 fixed-lot sensitivity and planner constraint headroom. Explain that only a
 selected cohort has generated attribution; no causal or real-profit claims.
+
+Phase 14: follow MENTOR_DEMO_GUIDE.md and ProcureIQ_Demo_and_Viva_Guide.pdf for
+the complete three-person walkthrough and preflight. Capture real stakeholder
+feedback in MENTOR_FEEDBACK_TEMPLATE.md. Keep existing artifacts and credentials;
+the Phase 12 runtime is unchanged.

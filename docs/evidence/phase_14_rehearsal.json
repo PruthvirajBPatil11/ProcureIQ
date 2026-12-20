@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "provenance": "Phase 14 local repository full saved artifacts; actual TestClient requests then Node DOM double, not actual browser or external provider fetch",
+  "regression": {
+    "framework": "unittest",
+    "tests": 275,
+    "failures": 0,
+    "errors": 0
+  },
+  "draft": {
+    "budget": "5000",
+    "currency": "USD",
+    "capital_used": "4990.98",
+    "unspent_capital": "9.02",
+    "expected_incremental_profit": "4617.392",
+    "execution_authorized": false,
+    "capital_by_type": {
+      "flight": "4559.68",
+      "hotel": "431.30"
+    }
+  },
+  "positions": 6,
+  "replay": {
+    "freeze_day": "2026-09-21",
+    "frozen_days": 89,
+    "stop_loss_target": "500",
+    "max_projected_cvar": "4423.112",
+    "incremental_profit": "-4324.42",
+    "terminal_open_positions": 0,
+    "execution_authorized": false
+  },
+  "post_freeze_new_buys": 0,
+  "explanation_first_row": "f-08-07:2026-10-20:30",
+  "historical_event_review_city": "Mumbai",
+  "stored_local_live_observations": 7,
+  "provider_statuses": [
+    {
+      "provider": "weather",
+      "last_attempt_status": "ok",
+      "snapshot_records": 7
+    },
+    {
+      "provider": "predicthq",
+      "last_attempt_status": "skipped",
+      "snapshot_records": 0
+    }
+  ],
+  "provider_network_requests_during_smoke": 0,
+  "real_browser_qa": "not completed; chromium launcher present but browser binary missing",
+  "mentor_feedback": "not yet collected"
+}

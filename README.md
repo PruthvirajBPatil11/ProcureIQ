@@ -300,3 +300,12 @@ and [Phase 13 guide](docs/PHASE_13.md). The runtime remains the secured Phase 12
 application. Existing generated data and credentials should be preserved; no
 retraining or reinstall is needed for this documentation-only phase. Next:
 presentation rehearsal and stakeholder review (Phase 14).
+
+## Phase 14 - Final presentation and stakeholder handoff
+
+Open [the demo and viva guide](docs/ProcureIQ_Demo_and_Viva_Guide.pdf) for the
+three-person presentation, dashboard workflow and technical questions.
+Use [the editable demo script](docs/MENTOR_DEMO_GUIDE.md) and
+[feedback template](docs/MENTOR_FEEDBACK_TEMPLATE.md) during the mentor meeting.
+See [Phase 14](docs/PHASE_14.md) for validation and outstanding deployment gates.
+The Phase 12 runtime is unchanged; preserve local data and private credentials.

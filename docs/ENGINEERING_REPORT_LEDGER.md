@@ -286,3 +286,18 @@ provided in these receipts. See evidence/phase_12_windows_reported.json.
 Consolidates Phases 0-12, including 10.1, source and parameter rationale,
 forecast metrics, economics, risk model, API and operations, user guide and
 remaining deployment gates. No model, system runtime or real-order changes.
+
+## Phase 14 final rehearsal evidence
+
+275 unittest methods passed locally, including the secured draft/viewer
+checks. Actual saved-artifact TestClient requests generated a six-position
+$5,000 draft with $4,990.98 capital used and $4,617.392 modeled incremental
+contribution, and fetched explanations, replay, historical events and stored
+live signals. Node DOM-double checks passed. Stress replay froze commitments
+on 2026-09-21 and all subsequent buys were zero; final proxy incremental loss
+was $4,324.42. No live provider request or real transaction occurred.
+Real-browser layout QA could not be executed because the installed Chromium
+launcher lacked its executable. The demo/viva PDF, editable mentor script,
+and blank feedback record are included. Mentor review, real-data validation,
+commercial authorization, and target deployment acceptance remain pending.
+No Phase 12 runtime, artifacts or economic parameters were changed.
