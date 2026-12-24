@@ -1,6 +1,0 @@
-# Historical simulation, not a live feed or a purchase authorization.
-stress_start: null
-stress_demand_multiplier: 1
-stress_price_multiplier: 1
-checkpoint_days_before_service: 2
-minimum_proxy_sell_through: 0.60

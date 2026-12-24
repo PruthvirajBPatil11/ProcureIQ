@@ -1,7 +1,0 @@
-PASS: 26 Linux runtime pins match installed versions.
-PASS: YAML syntax: docker-compose.yml
-PASS: YAML syntax: .github/workflows/ci.yml
-PASS: YAML syntax: deploy/monitoring/prometheus.example.yml
-PASS: YAML syntax: deploy/monitoring/alerts.example.yml
-Docker engine, hosted CI, Prometheus scrape and vulnerability audit not executed locally.
-No broken requirements found.

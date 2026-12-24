@@ -1,0 +1,1523 @@
+{
+  "schema_version": 1,
+  "known_at": "2026-12-20",
+  "year_start": 2024,
+  "year_end": 2028,
+  "sources": {
+    "kt_season": {
+      "publisher": "Karnataka Tourism",
+      "url": "https://karnatakatourism.org/en/weather-and-best-time/",
+      "kind": "government",
+      "note": "October-February favorable including Bengaluru."
+    },
+    "mh_season": {
+      "publisher": "Maharashtra Tourism",
+      "url": "https://maharashtratourism.gov.in/faq/",
+      "kind": "government",
+      "note": "State-level Oct-Feb sightseeing guidance; not city demand."
+    },
+    "niti": {
+      "publisher": "NITI Aayog",
+      "url": "https://www.niti.gov.in/sites/default/files/2026-04/Divya-Bharat-A-WIndow-to-the-Soul-of-India-Web.pdf",
+      "kind": "government",
+      "note": "Delhi pages 141-142: Oct-Mar; Goa pages 157 onward: Nov-Mar; city/state visitor guidance."
+    },
+    "hyd_season": {
+      "publisher": "Expedia",
+      "url": "https://www.expedia.co.in/stories/india/hyderabad-tourism-guide/",
+      "kind": "commercial_guide",
+      "note": "Hyderabad cooler Oct-Feb; recommendation, not measured visits."
+    },
+    "chennai_season": {
+      "publisher": "Booking.com",
+      "url": "https://www.booking.com/articles/things-to-know-before-going-to-chennai.en-gb.html",
+      "kind": "commercial_guide",
+      "note": "Nov-Feb travel recommendation; music season mid-Nov-Jan; Pongal Jan."
+    },
+    "wb_season": {
+      "publisher": "Welcome West Bengal",
+      "url": "https://welcomewestbengal.com/destinations/kolkata/",
+      "kind": "destination_guide",
+      "note": "Kolkata Oct-Mar recommended."
+    },
+    "jaipur_season": {
+      "publisher": "Condé Nast Traveller India",
+      "url": "https://www.cntraveller.in/story/the-best-time-to-visit-jaipur/",
+      "kind": "commercial_guide",
+      "note": "October-March preferred; festivals include Teej and Gangaur."
+    },
+    "amd_season": {
+      "publisher": "Trawell",
+      "url": "https://www.trawell.in/gujarat/ahmedabad/best-time-to-visit",
+      "kind": "commercial_guide",
+      "note": "Oct-Mar favorable; Navratri and kite festival noted."
+    },
+    "kl_season": {
+      "publisher": "Kerala Tourism",
+      "url": "https://www.keralatourism.org/faq/20-things-to-know-before-you-visit-kerala",
+      "kind": "government",
+      "note": "State-level Nov-Feb travel window."
+    },
+    "up_season": {
+      "publisher": "Government of India Go Beyond guide",
+      "url": "https://gpaidelhi2023.indiaai.gov.in/pdf/North-India.pdf#page=51",
+      "kind": "government",
+      "note": "Uttar Pradesh Oct-Mar favorable, state-level guidance."
+    },
+    "chd_season": {
+      "publisher": "Chandigarh Tourism",
+      "url": "https://chandigarhtourism.gov.in/page/best-time-to-visit",
+      "kind": "government",
+      "note": "September-April best time."
+    },
+    "idr_season": {
+      "publisher": "Madhya Pradesh Tourism",
+      "url": "https://www.mptourism.com/destination-indore.php",
+      "kind": "government",
+      "note": "October-March recommended."
+    },
+    "bbi_season": {
+      "publisher": "Odisha Tourism",
+      "url": "https://odishatourism.gov.in/en/destinations/bhubaneswar",
+      "kind": "government",
+      "note": "Oct-Mar favorable; local fairs and performance festivals listed."
+    },
+    "kt_karaga": {
+      "publisher": "Karnataka Tourism",
+      "url": "https://karnatakatourism.org/en/experiences/bengaluru-karaga/",
+      "kind": "government",
+      "note": "2026 March 26-April 1 schedule; recurring March-April."
+    },
+    "mh_ganesh": {
+      "publisher": "Maharashtra Tourism",
+      "url": "https://maharashtratourism.gov.in/festivals/ganesh-chaturthi/",
+      "kind": "government",
+      "note": "Maharashtra festival typically Aug-Sep, duration varies."
+    },
+    "hydbonalu": {
+      "publisher": "Hyderabad District Government",
+      "url": "https://hyderabad.telangana.gov.in/festival/bonalu/",
+      "kind": "government",
+      "note": "Recurring July/August."
+    },
+    "tn_culture": {
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/tamil-nadu",
+      "kind": "government",
+      "note": "Pongal state festival; Puthandu mid-April."
+    },
+    "durga": {
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/west-bengal/durga-puja",
+      "kind": "government",
+      "note": "Kolkata focal city; Sep-Oct in article, Oct-Nov in same page metadata; use broad Sep-Nov window pending schedule."
+    },
+    "rj_dates": {
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/FairsandFestivals.pdf",
+      "kind": "government",
+      "note": "Published 2024-2030 festival table, dates subject to confirmation."
+    },
+    "gangaur_local": {
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/fairsandfestivals/gangaurfestival2018.pdf",
+      "kind": "government",
+      "note": "Jaipur procession location; not future dates."
+    },
+    "goa_dates": {
+      "publisher": "Goa Tourism",
+      "url": "https://goatourism.gov.in/wp-content/uploads/2018/12/State-Festival-2026-2027.pdf",
+      "kind": "government",
+      "note": "Tentative 2026-27 state festival calendar."
+    },
+    "goa_carnival26": {
+      "publisher": "Goa Tourism",
+      "url": "https://goatourism.gov.in/wp-content/uploads/2018/12/Carnaval-Entry-Form-2026-DoT.pdf",
+      "kind": "government",
+      "note": "2026 carnival Feb 13-17 scheduled."
+    },
+    "kite_dates": {
+      "publisher": "Gujarat Tourism",
+      "url": "https://ikf.gujarattourism.com/Venues.aspx",
+      "kind": "government",
+      "note": "Ahmedabad Jan 10-15 2027 venue schedule."
+    },
+    "kite_recur": {
+      "publisher": "Gujarat Tourism",
+      "url": "https://ikf.gujarattourism.com/about.html",
+      "kind": "government",
+      "note": "International Kite Festival held in January in Ahmedabad."
+    },
+    "kochi_carnival": {
+      "publisher": "Kerala Tourism",
+      "url": "https://www.keralatourism.org/event/cochin-carnival/114/",
+      "kind": "government",
+      "note": "Fort Kochi recurring during December; no year-specific schedule implied."
+    },
+    "lucknow_fest": {
+      "publisher": "Mahindra Sanatkada Lucknow Festival",
+      "url": "https://mslf.in/",
+      "kind": "organizer",
+      "note": "Organizer advertises 29 Jan-2 Feb 2027; reconfirm before purchase."
+    },
+    "chd_rose": {
+      "publisher": "Chandigarh Tourism",
+      "url": "https://chandigarhtourism.gov.in/pages/event/52",
+      "kind": "government",
+      "note": "Recurring Feb-Mar, dates vary."
+    },
+    "chd_rose26": {
+      "publisher": "Chandigarh Tourism",
+      "url": "https://chandigarhtourism.gov.in/assets-tourism/pdf/E-tender_Food.pdf",
+      "kind": "government",
+      "note": "2026 tender gives Feb 20-22."
+    },
+    "idr_gair": {
+      "publisher": "Madhya Pradesh Tourism",
+      "url": "https://www.mptourism.com/gair-festival-in-indore.html",
+      "kind": "government",
+      "note": "Local Rangpanchami procession after Holi."
+    },
+    "del_republic": {
+      "publisher": "Delhi Tourism",
+      "url": "https://www.delhitourism.gov.in/dt/festivals/republic_day.html",
+      "kind": "government",
+      "note": "Jan 26 annually; Delhi festivities."
+    },
+    "hol2024": {
+      "publisher": "Survey of India",
+      "url": "https://surveyofindia.gov.in/documents/circulars/document-15513-List%20of%20Holidays-2024.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "Chennai central-office calendar; actual celebration dates may vary regionally."
+    },
+    "hol2025": {
+      "publisher": "Comptroller and Auditor General",
+      "url": "https://cag.gov.in/uploads/media/General-Holiday-06772892ddf95f2-81181258.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "2025 central-office calendar; regional variation possible."
+    },
+    "hol2026": {
+      "publisher": "ISRO LPSC",
+      "url": "https://www.lpsc.gov.in/holidaysBangalore2026.html",
+      "kind": "government_holiday_calendar",
+      "note": "2026 Bengaluru calendar; regional variation possible."
+    },
+    "hol2026holi": {
+      "publisher": "GST Karnataka",
+      "url": "https://gstkarnataka.gov.in/media/pdf/notifications/public-notices/2025-12-31_Holiday_List_for_the_year_2026_20251231_120602.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "Holi March 4 2026."
+    },
+    "hol2027": {
+      "publisher": "PIB Kerala",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333136&lang=2&reg=48",
+      "kind": "government_holiday_calendar",
+      "note": "2027 central offices Kerala; published Nov 2026; regional variation and moon-sighting notes."
+    },
+    "dgca_airport": {
+      "publisher": "India Aviation Stats (DGCA-derived)",
+      "url": "https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/airport_monthly.csv",
+      "kind": "derived_public_statistics",
+      "note": "Blob 75ef6426ef0cf5aa14b90ea61015a1cdf5bb40d5; third-party normalized DGCA monthly domestic city-pair workbooks."
+    },
+    "dgca_route": {
+      "publisher": "India Aviation Stats (DGCA-derived)",
+      "url": "https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/domestic_route_monthly.csv",
+      "kind": "derived_public_statistics",
+      "note": "Blob ab2628cfe7610e6dff48ef7d45a908283aef60e2; directed domestic segments, selected endpoints."
+    },
+    "dgca_reporting": {
+      "publisher": "India Aviation Stats (DGCA-derived)",
+      "url": "https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/reporting_status.csv",
+      "kind": "derived_public_statistics",
+      "note": "Blob 9ed1a07d1b730a0b454c6dee0a6bfbb68be3560e; incomplete periods excluded from derived indices."
+    },
+    "dgca_dictionary": {
+      "publisher": "India Aviation Stats",
+      "url": "https://github.com/mkubicek/india-aviation-stats/blob/main/docs/data-dictionary.md",
+      "kind": "derived_public_statistics",
+      "note": "DGCA counts air passenger endpoints and segments, not unique tourists, TBO bookings or room nights."
+    },
+    "wb2024": {
+      "publisher": "West Bengal Administrative Tribunal",
+      "url": "https://wbat.wb.gov.in/Calendar/CALENDAR-2024.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "Durga Puja Chaturthi to Dasami Oct 7-12; government notification for Shashthi Oct 9 checked."
+    },
+    "wb2025": {
+      "publisher": "West Bengal Government",
+      "url": "https://wb.gov.in/pdf/Holiday-2025.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "Shashthi Sep 28 to Dasami Oct 2."
+    },
+    "wb2026": {
+      "publisher": "West Bengal Government",
+      "url": "https://wb.gov.in/pdf/Holiday-2026.pdf",
+      "kind": "government_holiday_calendar",
+      "note": "Saptami Oct 18 through Dasami Oct 21; partial documented core holiday window."
+    },
+    "wb2027": {
+      "publisher": "West Bengal Government notification (mirror)",
+      "url": "https://wbpay.in/wp-content/uploads/2026/12/west-bengal-govt-holiday-list-2027-4418-fp2-wb-holiday-list-2027-4418-fp2.pdf",
+      "kind": "government_document_mirror",
+      "note": "Finance department order 4418-F(P2), Shashthi Oct 5 and Dasami Oct 10; check official updates."
+    },
+    "jlf2027": {
+      "publisher": "Jaipur Literature Festival ticketing",
+      "url": "https://twagateway.com/jlf2027/ticketBookings/GeneralRegistration",
+      "kind": "organizer",
+      "note": "Jan 14-18 2027 at Hotel Clarks Amer, Jaipur."
+    }
+  },
+  "cities": [
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "latitude": 12.97,
+      "longitude": 77.59,
+      "airports": [
+        "BLR"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "kt_season",
+      "season_scope": "city_mentioned"
+    },
+    {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "latitude": 19.08,
+      "longitude": 72.88,
+      "airports": [
+        "BOM",
+        "NMI"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "mh_season",
+      "season_scope": "state_proxy"
+    },
+    {
+      "city": "Delhi",
+      "state": "Delhi",
+      "latitude": 28.61,
+      "longitude": 77.21,
+      "airports": [
+        "DEL"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "niti",
+      "season_scope": "city"
+    },
+    {
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "latitude": 17.39,
+      "longitude": 78.49,
+      "airports": [
+        "HYD"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "hyd_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "latitude": 13.08,
+      "longitude": 80.27,
+      "airports": [
+        "MAA"
+      ],
+      "recommended_months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "chennai_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "latitude": 22.57,
+      "longitude": 88.36,
+      "airports": [
+        "CCU"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "wb_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Pune",
+      "state": "Maharashtra",
+      "latitude": 18.52,
+      "longitude": 73.86,
+      "airports": [
+        "PNQ"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "mh_season",
+      "season_scope": "state_proxy"
+    },
+    {
+      "city": "Goa",
+      "state": "Goa",
+      "latitude": 15.49,
+      "longitude": 73.83,
+      "airports": [
+        "GOI",
+        "GOX"
+      ],
+      "recommended_months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "niti",
+      "season_scope": "state_market"
+    },
+    {
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "latitude": 26.91,
+      "longitude": 75.79,
+      "airports": [
+        "JAI"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "jaipur_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "latitude": 23.03,
+      "longitude": 72.58,
+      "airports": [
+        "AMD"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "amd_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Kochi",
+      "state": "Kerala",
+      "latitude": 9.93,
+      "longitude": 76.27,
+      "airports": [
+        "COK"
+      ],
+      "recommended_months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "season_source": "kl_season",
+      "season_scope": "state_proxy"
+    },
+    {
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "latitude": 26.85,
+      "longitude": 80.95,
+      "airports": [
+        "LKO"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "up_season",
+      "season_scope": "state_proxy"
+    },
+    {
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "latitude": 30.73,
+      "longitude": 76.78,
+      "airports": [
+        "IXC"
+      ],
+      "recommended_months": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "season_source": "chd_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "latitude": 22.72,
+      "longitude": 75.86,
+      "airports": [
+        "IDR"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "idr_season",
+      "season_scope": "city"
+    },
+    {
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "latitude": 20.3,
+      "longitude": 85.82,
+      "airports": [
+        "BBI"
+      ],
+      "recommended_months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "season_source": "bbi_season",
+      "season_scope": "city"
+    }
+  ],
+  "events": [
+    {
+      "key": "new_year",
+      "name": "New Year's Day",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "calendar_holiday",
+      "source": "hol2027",
+      "window": null,
+      "fixed": "01-01",
+      "exact": {},
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Fixed-date calendar signal; local celebration and demand not confirmed."
+    },
+    {
+      "key": "new_year_eve",
+      "name": "New Year's Eve",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "calendar_holiday",
+      "source": "kochi_carnival",
+      "window": null,
+      "fixed": "12-31",
+      "exact": {},
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Fixed-date calendar signal; local celebration and demand not confirmed."
+    },
+    {
+      "key": "republic_day",
+      "name": "Republic Day",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "calendar_holiday",
+      "source": "del_republic",
+      "window": null,
+      "fixed": "01-26",
+      "exact": {},
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Fixed-date calendar signal; local celebration and demand not confirmed."
+    },
+    {
+      "key": "independence_day",
+      "name": "Independence Day",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "calendar_holiday",
+      "source": "hol2024",
+      "window": null,
+      "fixed": "08-15",
+      "exact": {},
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Fixed-date calendar signal; local celebration and demand not confirmed."
+    },
+    {
+      "key": "christmas",
+      "name": "Christmas",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "calendar_holiday",
+      "source": "hol2024",
+      "window": null,
+      "fixed": "12-25",
+      "exact": {},
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Fixed-date calendar signal; local celebration and demand not confirmed."
+    },
+    {
+      "key": "holi",
+      "name": "Holi",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "festival",
+      "source": "hol2027",
+      "window": [
+        2,
+        3
+      ],
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-03-25",
+          "end": "2024-03-25",
+          "source": "hol2024",
+          "status": "official_holiday_calendar"
+        },
+        "2025": {
+          "start": "2025-03-14",
+          "end": "2025-03-14",
+          "source": "hol2025",
+          "status": "official_holiday_calendar"
+        },
+        "2026": {
+          "start": "2026-03-04",
+          "end": "2026-03-04",
+          "source": "hol2026holi",
+          "status": "official_holiday_calendar"
+        },
+        "2027": {
+          "start": "2027-03-23",
+          "end": "2027-03-23",
+          "source": "hol2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "2028 window estimated from customary season; local dates vary."
+    },
+    {
+      "key": "diwali",
+      "name": "Diwali",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "festival",
+      "source": "hol2027",
+      "window": [
+        10,
+        11
+      ],
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-10-31",
+          "end": "2024-10-31",
+          "source": "hol2024",
+          "status": "official_holiday_calendar"
+        },
+        "2025": {
+          "start": "2025-10-20",
+          "end": "2025-10-20",
+          "source": "hol2025",
+          "status": "official_holiday_calendar"
+        },
+        "2026": {
+          "start": "2026-11-08",
+          "end": "2026-11-08",
+          "source": "hol2026",
+          "status": "official_holiday_calendar"
+        },
+        "2027": {
+          "start": "2027-10-29",
+          "end": "2027-10-29",
+          "source": "hol2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Calendar dates vary by regional observance; 2028 dates not confirmed."
+    },
+    {
+      "key": "eid_fitr",
+      "name": "Eid al-Fitr",
+      "cities": [
+        "Bengaluru",
+        "Mumbai",
+        "Delhi",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Goa",
+        "Jaipur",
+        "Ahmedabad",
+        "Kochi",
+        "Lucknow",
+        "Chandigarh",
+        "Indore",
+        "Bhubaneswar"
+      ],
+      "category": "festival",
+      "source": "hol2027",
+      "window": null,
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-04-11",
+          "end": "2024-04-11",
+          "source": "hol2024",
+          "status": "moon_dependent_calendar"
+        },
+        "2025": {
+          "start": "2025-03-31",
+          "end": "2025-03-31",
+          "source": "hol2025",
+          "status": "moon_dependent_calendar"
+        },
+        "2026": {
+          "start": "2026-03-21",
+          "end": "2026-03-21",
+          "source": "hol2026",
+          "status": "moon_dependent_calendar"
+        },
+        "2027": {
+          "start": "2027-03-10",
+          "end": "2027-03-10",
+          "source": "hol2027",
+          "status": "moon_dependent_calendar"
+        }
+      },
+      "local_source": "",
+      "scope": "national_calendar",
+      "note": "Moon sighting and regional calendars vary; no fabricated 2028 date."
+    },
+    {
+      "key": "ganesh",
+      "name": "Ganesh Chaturthi",
+      "cities": [
+        "Mumbai",
+        "Pune"
+      ],
+      "category": "festival",
+      "source": "mh_ganesh",
+      "window": [
+        8,
+        9
+      ],
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-09-07",
+          "end": "2024-09-07",
+          "source": "hol2024",
+          "status": "official_holiday_calendar"
+        },
+        "2025": {
+          "start": "2025-08-27",
+          "end": "2025-08-27",
+          "source": "hol2025",
+          "status": "official_holiday_calendar"
+        },
+        "2026": {
+          "start": "2026-09-14",
+          "end": "2026-09-14",
+          "source": "hol2026",
+          "status": "official_holiday_calendar"
+        },
+        "2027": {
+          "start": "2027-09-04",
+          "end": "2027-09-04",
+          "source": "hol2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "mh_ganesh",
+      "scope": "local",
+      "note": "Calendar day only; local ceremonies may run longer."
+    },
+    {
+      "key": "ugadi",
+      "name": "Ugadi",
+      "cities": [
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "category": "festival",
+      "source": "hol2027",
+      "window": [
+        3,
+        4
+      ],
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-04-09",
+          "end": "2024-04-09",
+          "source": "hol2024",
+          "status": "official_holiday_calendar"
+        },
+        "2025": {
+          "start": "2025-03-30",
+          "end": "2025-03-30",
+          "source": "hol2025",
+          "status": "official_holiday_calendar"
+        },
+        "2026": {
+          "start": "2026-03-19",
+          "end": "2026-03-19",
+          "source": "hol2026holi",
+          "status": "official_holiday_calendar"
+        },
+        "2027": {
+          "start": "2027-04-07",
+          "end": "2027-04-07",
+          "source": "hol2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "",
+      "scope": "regional_calendar",
+      "note": "Regional New Year calendar reference; locality demand not measured."
+    },
+    {
+      "key": "karaga",
+      "name": "Bengaluru Karaga",
+      "cities": [
+        "Bengaluru"
+      ],
+      "category": "festival",
+      "source": "kt_karaga",
+      "window": [
+        3,
+        4
+      ],
+      "fixed": null,
+      "exact": {
+        "2026": {
+          "start": "2026-03-26",
+          "end": "2026-04-01",
+          "source": "kt_karaga",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "bonalu",
+      "name": "Bonalu",
+      "cities": [
+        "Hyderabad"
+      ],
+      "category": "festival",
+      "source": "hydbonalu",
+      "window": [
+        7,
+        8
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "pongal",
+      "name": "Pongal",
+      "cities": [
+        "Chennai"
+      ],
+      "category": "festival",
+      "source": "chennai_season",
+      "window": [
+        1,
+        1
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "tn_culture",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "puthandu",
+      "name": "Tamil New Year",
+      "cities": [
+        "Chennai"
+      ],
+      "category": "festival",
+      "source": "tn_culture",
+      "window": [
+        4,
+        4
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "music",
+      "name": "Chennai Music Season",
+      "cities": [
+        "Chennai"
+      ],
+      "category": "culture",
+      "source": "chennai_season",
+      "window": [
+        11,
+        1
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Recurring season spans November-January; exact programs not included."
+    },
+    {
+      "key": "durga_puja",
+      "name": "Durga Puja",
+      "cities": [
+        "Kolkata"
+      ],
+      "category": "festival",
+      "source": "durga",
+      "window": [
+        9,
+        11
+      ],
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-10-07",
+          "end": "2024-10-12",
+          "source": "wb2024",
+          "status": "official_holiday_calendar"
+        },
+        "2025": {
+          "start": "2025-09-28",
+          "end": "2025-10-02",
+          "source": "wb2025",
+          "status": "official_holiday_calendar"
+        },
+        "2026": {
+          "start": "2026-10-18",
+          "end": "2026-10-21",
+          "source": "wb2026",
+          "status": "official_holiday_calendar"
+        },
+        "2027": {
+          "start": "2027-10-05",
+          "end": "2027-10-10",
+          "source": "wb2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "durga",
+      "scope": "local",
+      "note": "Year-specific regional holiday windows may include different ritual days; 2028 is a broad review window."
+    },
+    {
+      "key": "goa_carnival",
+      "name": "Goa Carnival",
+      "cities": [
+        "Goa"
+      ],
+      "category": "festival",
+      "source": "goa_dates",
+      "window": [
+        2,
+        3
+      ],
+      "fixed": null,
+      "exact": {
+        "2026": {
+          "start": "2026-02-13",
+          "end": "2026-02-17",
+          "source": "goa_carnival26",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": "2027 tentative February schedule in tourism calendar; verify dates."
+    },
+    {
+      "key": "shigmo",
+      "name": "Shigmo",
+      "cities": [
+        "Goa"
+      ],
+      "category": "festival",
+      "source": "goa_dates",
+      "window": [
+        3,
+        4
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "2027 calendar lists March; other years broad recurring review window."
+    },
+    {
+      "key": "sao_joao",
+      "name": "Sao Joao",
+      "cities": [
+        "Goa"
+      ],
+      "category": "festival",
+      "source": "goa_dates",
+      "window": [
+        6,
+        6
+      ],
+      "fixed": null,
+      "exact": {
+        "2026": {
+          "start": "2026-06-24",
+          "end": "2026-06-24",
+          "source": "goa_dates",
+          "status": "tentative_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "gangaur",
+      "name": "Gangaur Fair",
+      "cities": [
+        "Jaipur"
+      ],
+      "category": "festival",
+      "source": "rj_dates",
+      "window": null,
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-04-11",
+          "end": "2024-04-12",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2025": {
+          "start": "2025-03-31",
+          "end": "2025-04-01",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2026": {
+          "start": "2026-03-21",
+          "end": "2026-03-22",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2027": {
+          "start": "2027-04-09",
+          "end": "2027-04-10",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2028": {
+          "start": "2028-03-28",
+          "end": "2028-03-29",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "gangaur_local",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "teej",
+      "name": "Teej Festival",
+      "cities": [
+        "Jaipur"
+      ],
+      "category": "festival",
+      "source": "rj_dates",
+      "window": null,
+      "fixed": null,
+      "exact": {
+        "2024": {
+          "start": "2024-08-07",
+          "end": "2024-08-08",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2025": {
+          "start": "2025-07-27",
+          "end": "2025-07-28",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2026": {
+          "start": "2026-08-14",
+          "end": "2026-08-15",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2027": {
+          "start": "2027-08-04",
+          "end": "2027-08-05",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        },
+        "2028": {
+          "start": "2028-07-24",
+          "end": "2028-07-25",
+          "source": "rj_dates",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "jaipur_season",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "ahm_kite",
+      "name": "International Kite Festival",
+      "cities": [
+        "Ahmedabad"
+      ],
+      "category": "festival",
+      "source": "kite_recur",
+      "window": [
+        1,
+        1
+      ],
+      "fixed": null,
+      "exact": {
+        "2027": {
+          "start": "2027-01-10",
+          "end": "2027-01-15",
+          "source": "kite_dates",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "navratri",
+      "name": "Navratri Garba",
+      "cities": [
+        "Ahmedabad"
+      ],
+      "category": "festival",
+      "source": "amd_season",
+      "window": [
+        9,
+        10
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "onam",
+      "name": "Onam",
+      "cities": [
+        "Kochi"
+      ],
+      "category": "festival",
+      "source": "hol2027",
+      "window": [
+        8,
+        9
+      ],
+      "fixed": null,
+      "exact": {
+        "2027": {
+          "start": "2027-09-11",
+          "end": "2027-09-14",
+          "source": "hol2027",
+          "status": "official_holiday_calendar"
+        }
+      },
+      "local_source": "",
+      "scope": "regional_calendar",
+      "note": "State calendar, not specific Kochi venue."
+    },
+    {
+      "key": "cochin_carnival",
+      "name": "Cochin Carnival",
+      "cities": [
+        "Kochi"
+      ],
+      "category": "festival",
+      "source": "kochi_carnival",
+      "window": [
+        12,
+        12
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Usually second half of December; confirm detailed program."
+    },
+    {
+      "key": "lucknow_sanatkada",
+      "name": "Mahindra Sanatkada Lucknow Festival",
+      "cities": [
+        "Lucknow"
+      ],
+      "category": "culture",
+      "source": "lucknow_fest",
+      "window": null,
+      "fixed": null,
+      "exact": {
+        "2027": {
+          "start": "2027-01-29",
+          "end": "2027-02-02",
+          "source": "lucknow_fest",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "rose",
+      "name": "Rose Festival",
+      "cities": [
+        "Chandigarh"
+      ],
+      "category": "culture",
+      "source": "chd_rose",
+      "window": [
+        2,
+        3
+      ],
+      "fixed": null,
+      "exact": {
+        "2026": {
+          "start": "2026-02-20",
+          "end": "2026-02-22",
+          "source": "chd_rose26",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "key": "gair",
+      "name": "Rangpanchami Gair",
+      "cities": [
+        "Indore"
+      ],
+      "category": "festival",
+      "source": "idr_gair",
+      "window": [
+        3,
+        4
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Relative to Holi; month window only."
+    },
+    {
+      "key": "toshali",
+      "name": "Toshali Craft Mela",
+      "cities": [
+        "Bhubaneswar"
+      ],
+      "category": "culture",
+      "source": "bbi_season",
+      "window": [
+        1,
+        2
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Undated tourism listing; approximate month-level review window."
+    },
+    {
+      "key": "adivasi",
+      "name": "Adivasi Mela",
+      "cities": [
+        "Bhubaneswar"
+      ],
+      "category": "culture",
+      "source": "bbi_season",
+      "window": [
+        1,
+        2
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Undated tourism listing; approximate month-level review window."
+    },
+    {
+      "key": "mukteswar",
+      "name": "Mukteswar Dance Festival",
+      "cities": [
+        "Bhubaneswar"
+      ],
+      "category": "culture",
+      "source": "bbi_season",
+      "window": [
+        1,
+        1
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Undated tourism listing; approximate month-level review window."
+    },
+    {
+      "key": "rajarani",
+      "name": "Rajarani Music Festival",
+      "cities": [
+        "Bhubaneswar"
+      ],
+      "category": "culture",
+      "source": "bbi_season",
+      "window": [
+        1,
+        1
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Undated tourism listing; approximate month-level review window."
+    },
+    {
+      "key": "dhauli",
+      "name": "Dhauli Kalinga Mahotsav",
+      "cities": [
+        "Bhubaneswar"
+      ],
+      "category": "culture",
+      "source": "bbi_season",
+      "window": [
+        2,
+        2
+      ],
+      "fixed": null,
+      "exact": {},
+      "local_source": "",
+      "scope": "local",
+      "note": "Undated tourism listing; approximate month-level review window."
+    },
+    {
+      "key": "jaipur_lit",
+      "name": "Jaipur Literature Festival",
+      "cities": [
+        "Jaipur"
+      ],
+      "category": "culture",
+      "source": "jaipur_season",
+      "window": [
+        1,
+        1
+      ],
+      "fixed": null,
+      "exact": {
+        "2027": {
+          "start": "2027-01-14",
+          "end": "2027-01-18",
+          "source": "jlf2027",
+          "status": "published_schedule"
+        }
+      },
+      "local_source": "jaipur_season",
+      "scope": "local",
+      "note": "January is a general planning window; exact program only for sourced year."
+    }
+  ]
+}

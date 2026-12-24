@@ -1,0 +1,75 @@
+trained gross_units
+trained gross_price_ratio
+trained cancellation_share
+{
+  "seed": 20261223,
+  "training_library": "scikit-learn 1.8.0",
+  "row_counts": {
+    "train": 8955,
+    "validation": 2340,
+    "test": 1530
+  },
+  "date_ranges": {
+    "train": [
+      "2024-01-01",
+      "2025-12-31"
+    ],
+    "validation": [
+      "2026-01-01",
+      "2026-06-30"
+    ],
+    "test": [
+      "2026-07-01",
+      "2026-10-31"
+    ]
+  },
+  "metrics": {
+    "validation": {
+      "gross_units": {
+        "mae_p50": 6.717572,
+        "constant_train_median_mae": 7.851282,
+        "p10_p90_coverage": 0.790598,
+        "mean_pinball_loss": 2.146451
+      },
+      "gross_price_ratio": {
+        "mae_p50": 0.08552,
+        "constant_train_median_mae": 0.088998,
+        "p10_p90_coverage": 0.800855,
+        "mean_pinball_loss": 0.027108
+      },
+      "cancellation_share": {
+        "mae_p50": 0.03066,
+        "constant_train_median_mae": 0.034352,
+        "p10_p90_coverage": 0.788462,
+        "mean_pinball_loss": 0.009675
+      }
+    },
+    "test": {
+      "gross_units": {
+        "mae_p50": 6.398122,
+        "constant_train_median_mae": 7.715033,
+        "p10_p90_coverage": 0.772549,
+        "mean_pinball_loss": 2.035411
+      },
+      "gross_price_ratio": {
+        "mae_p50": 0.089252,
+        "constant_train_median_mae": 0.093047,
+        "p10_p90_coverage": 0.781699,
+        "mean_pinball_loss": 0.027986
+      },
+      "cancellation_share": {
+        "mae_p50": 0.030792,
+        "constant_train_median_mae": 0.033807,
+        "p10_p90_coverage": 0.789542,
+        "mean_pinball_loss": 0.009728
+      }
+    }
+  },
+  "provenance": "synthetic_booking_outcomes_with_public_calendar_and_passenger_proxy",
+  "commercial_forecast_validated": false,
+  "limitations": [
+    "Synthetic labels only; observed calendar snapshot was assembled retrospectively.",
+    "Chronological synthetic holdout is not real-world commercial or point-in-time backtesting.",
+    "Marginal quantiles sorted; no joint calibration or actual festival uplift validation."
+  ]
+}

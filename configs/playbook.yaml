@@ -1,8 +1,0 @@
-# Illustrative review policy, NOT negotiated quote validity or live exit instructions.
-quote_review_hours: 24
-service_buffer_hours: 6
-sales_checkpoint_days_before_service: 2
-minimum_sold_share_by_checkpoint: 0.60
-max_hotel_alternatives: 5
-min_hotel_request_units: 10
-top_up_pace_threshold: 1.0

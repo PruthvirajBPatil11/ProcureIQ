@@ -1,1 +1,0 @@
-"""ProcureIQ ui pages package."""

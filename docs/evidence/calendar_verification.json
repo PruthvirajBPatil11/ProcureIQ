@@ -1,0 +1,40 @@
+{
+  "status": "verified",
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "calendar_coverage": "2024-2028",
+  "provenance": "curated_public_calendar_and_dgca_derived_observations",
+  "counts": {
+    "sources.csv": 44,
+    "cities.csv": 15,
+    "event_calendar.csv": 721,
+    "city_month_seasonality.csv": 180,
+    "airport_monthly_observations.csv": 571,
+    "route_monthly_observations.csv": 7912,
+    "route_month_seasonality.csv": 2376
+  },
+  "date_status_counts": {
+    "fixed_date_rule": 375,
+    "moon_dependent_calendar": 60,
+    "official_holiday_calendar": 141,
+    "published_schedule": 16,
+    "recurring_window": 128,
+    "tentative_schedule": 1
+  },
+  "sha256": {
+    "sources.csv": "f9aa16909a4c0880026bee7877d790107f318e2522896f6c434a83976b7a5fb1",
+    "cities.csv": "0c2d388648357a72f462225054193f583caf09f5261533430919a25b538d9f49",
+    "event_calendar.csv": "31a5800e7aef49b75c902745195308aa2fd47b43e23a8e6850a13d3ae9028f7f",
+    "city_month_seasonality.csv": "c639b73c03e9642e41f1428a4202c0db781fcc49cae6b31ff4ac9804fc69da74",
+    "airport_monthly_observations.csv": "f3628bb079dac2055aa4bc927a4afcf2c8b2bd7b1d01939006a3331b8c2ad549",
+    "route_monthly_observations.csv": "19f44b2fa738f719b4d81d2bb3918d363b8c203d1f663fd96d2a2b4a45a0dea4",
+    "route_month_seasonality.csv": "26f0fa526843a1e56ddae547517b1d263b0dded88e11524d1ce9b048cc91d6d4",
+    "seed.json": "68e3f9c9883c490728cb213c1f33d52bcfddb79d31efdce36ad451992e0d38f3",
+    "upstream/LICENSE.india-aviation-stats.txt": "aef79daefa5a86260319a32ff42491d05251d9a74dd15be050ab7bc9e0fc1c62",
+    "upstream/airport_monthly_subset.csv": "f16ca33356f35280fa8a691f4b36d07b5a037d9bc67d41758b88efff84ef8897",
+    "upstream/reporting_status_subset.csv": "f7d9a7d642599b923ad8407c7a3dbfe9de2acfedbe6c753ef2168bb9beba0681",
+    "upstream/route_monthly_subset.csv": "dbb737b58768d457524f460befb18743d6923892855f5d13f70dded1f66182ae"
+  },
+  "commercial_forecast_validated": false,
+  "execution_authorized": false
+}

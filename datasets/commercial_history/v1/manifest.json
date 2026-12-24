@@ -1,0 +1,50 @@
+{
+  "calendar_visibility": "synthetic notice assumption: national 365d, local 90d, uncertain 30d; source archive retrospective",
+  "commercial_validated": false,
+  "counts": {
+    "checkpoints": 572355,
+    "outcomes": 81765,
+    "test_outcomes": 9717,
+    "train_outcomes": 57749,
+    "validation_outcomes": 14299
+  },
+  "currency": "INR",
+  "end": "2026-10-31",
+  "flight_route_count": 34,
+  "hotel_catalog_hash": "6891f519483155b6c963478b416726a18377493c87be4abb81d3126049478d94",
+  "hotel_count": 45,
+  "leads": [
+    365,
+    180,
+    90,
+    30,
+    7,
+    1,
+    0
+  ],
+  "money_unit": "integer_paise",
+  "price_elasticity_synthetic": -0.8,
+  "product_count": 79,
+  "provenance": "synthetic_commercial_history_not_tbo",
+  "quote_capacity_rule": "mock suppliers share underlying pool; quantities cannot be summed",
+  "schema_version": 1,
+  "seed": 20261223,
+  "sha256": {
+    "checkpoints.csv.gz": "03bf4088f1a01e962882b77bb3bc830f42d7579ba3ff5708d19a235a269466f7",
+    "outcomes.csv.gz": "68c157b0db73fd312c2dc6c2c102406badce9cc9edd4bcf1f2e0bb13a5aba7e8",
+    "products.csv": "da4855536f7f40c6541959bf6fef45df60b23337e38b6fdb16e822a97e55a02a"
+  },
+  "source_market_as_of": "2026-12-20",
+  "source_market_hash": "6757ac9f28d3656e2cca156527f00b9995860f8636f4f8b6285d84e74244c54e",
+  "start": "2024-01-01",
+  "totals": {
+    "booking_requests": 2788563,
+    "bookings": 2633914,
+    "cancellations": 156726,
+    "capacity_rejections": 154649,
+    "ever_sold_out": 19207,
+    "final_confirmed": 2477188,
+    "searches": 19654903,
+    "sold_out_checkpoints": 39855
+  }
+}

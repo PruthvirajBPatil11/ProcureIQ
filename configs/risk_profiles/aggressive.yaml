@@ -1,6 +1,0 @@
-# Illustrative policy assumptions; not validated business limits.
-profile: aggressive
-stop_loss_pct_of_budget: 20
-risk_aversion: 0.5
-min_lot_hotel: 10
-min_lot_flight: 10

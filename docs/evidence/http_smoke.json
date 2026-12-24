@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "http_server": "uvicorn",
+  "markets": 15,
+  "upcoming_signals": 12,
+  "approved_lots": 3,
+  "capital_paise": 4462500,
+  "remaining_cash_paise": 6032500,
+  "realized_paise": 149700,
+  "verified_entries": 6,
+  "legacy_route": "404",
+  "provider_calls": false,
+  "execution_authorized": false
+}

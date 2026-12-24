@@ -1,7 +1,0 @@
-# Deliberate synthetic stress case (date corresponds to default world).
-# After this date, haircut purchase-relative net demand and sale quote proxies.
-stress_start: 2026-09-21
-stress_demand_multiplier: 0.10
-stress_price_multiplier: 0.50
-checkpoint_days_before_service: 2
-minimum_proxy_sell_through: 0.60

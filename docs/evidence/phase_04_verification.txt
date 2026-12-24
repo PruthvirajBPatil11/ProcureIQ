@@ -1,6 +1,0 @@
-{
-  "status": "verified",
-  "forecast_id": "501c735864f0cef04e04a218f0a6d8b741f1170871f3abffb204c55278caeca1",
-  "files": 3,
-  "test_prediction_rows": 44226
-}

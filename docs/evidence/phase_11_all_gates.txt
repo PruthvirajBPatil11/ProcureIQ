@@ -1,2 +1,0 @@
-PASS: every verified ranking row reconciles gate status, threshold, reasons and sensitivity scope.
-{'qualified': 15709, 'sensitivity_available': 37193, 'screened_out': 28517, 'infeasible_no_sensitivity': 7033}

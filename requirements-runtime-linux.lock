@@ -1,28 +1,17 @@
-# Python 3.12 Linux runtime snapshot from the tested local environment.
-# Exact versions, not a wheel-hash lock; CI must resolve and audit.
-annotated-doc==0.0.5
-annotated-types==0.8.0
-anyio==4.14.2
-charset-normalizer==3.5.3
-click==8.4.2
+# Exact tested Python 3.12 runtime versions (not a hash lock).
 fastapi==0.141.1
-h11==0.16.0
-idna==3.18
-joblib==1.5.3
-numpy==2.3.5
-pandas==2.2.3
-pillow==13.0.0
+starlette==1.6.0
+uvicorn==0.52.1
 pydantic==2.13.4
 pydantic-core==2.46.4
-python-dateutil==4.0.0
-pytz==2026.6
-pyyaml==6.0.3
-reportlab==4.4.10
-scikit-learn==1.8.0
+numpy==2.3.5
 scipy==1.17.0
-starlette==1.6.0
-threadpoolctl==3.6.0
+pyyaml==6.0.3
+anyio==4.14.2
+click==8.4.2
+h11==0.16.0
+idna==3.18
+annotated-doc==0.0.5
+annotated-types==0.8.0
 typing-extensions==4.16.0
 typing-inspection==0.4.3
-tzdata==2026.6
-uvicorn==0.52.1

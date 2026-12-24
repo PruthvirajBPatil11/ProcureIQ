@@ -1,57 +1,46 @@
-name: CI
-on:
-  push:
-  pull_request:
-permissions:
-  contents: read
+name: Manager regression
+on: [push, pull_request]
 jobs:
-  verify:
+  tests:
     runs-on: ubuntu-latest
-    env:
-      OMP_NUM_THREADS: "2"
-      OPENBLAS_NUM_THREADS: "2"
-      LOKY_MAX_CPU_COUNT: "2"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
       - run: python -m pip install -r requirements-runtime-linux.lock
-      - run: python -m pip install --no-deps -e .
-      - run: python -m pip install 'pytest>=8,<10' 'ruff>=0.8,<1' 'httpx>=0.27,<1' pip-audit
-      - run: python -m pip check
-      - run: python -m ruff check --select E9,F63,F7,F82 src tests
-      - run: python -m pytest
-      - run: python -m procure_iq.core.cli validate-config
-      - run: python -m compileall -q src tests
-      - name: Audit pinned runtime dependencies
-        run: python -m pip_audit -r requirements-runtime-linux.lock --no-deps --disable-pip
-      - run: docker build -t procure-iq:ci .
-      - name: Verify secured container liveness and access
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m unittest discover -s tests -q
+      - run: python scripts/market_calendar.py verify
+      - run: python scripts/smoke_http.py
+      - run: node --check src/procure_iq/ui/static/manager.js
+      - run: node tests/ui/test_purchase_cards.cjs
+      - run: docker compose config --quiet
+      - run: python scripts/verify_replay.py docs/evidence/h6_replay.json
+      - name: Isolated Docker smoke
+        env:
+          PROCURE_IQ_PORT: '18001'
+          PREDICTHQ_TOKEN: ''
+          GROQ_API_KEY: ''
         run: |
-          python -m procure_iq.core.cli init-access
-          docker run -d --rm --name procure-iq-ci --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8000:8000 -v "$PWD/.private/access.json:/run/secrets/procureiq_access:ro" procure-iq:ci
-          trap 'docker stop procure-iq-ci || true; rm -rf .private' EXIT
+          docker compose -p procureiq-ci up -d --build --wait --wait-timeout 120
+          curl --fail --silent http://127.0.0.1:18001/ready
+          docker compose -p procureiq-ci exec -T api python -m procure_iq.cli verify
+          docker compose -p procureiq-ci restart api
           for i in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8000/health >/dev/null; then break; fi
-            sleep 1
+            if curl --fail --silent http://127.0.0.1:18001/ready; then exit 0; fi
+            sleep 2
           done
-          python - <<'PY'
-          import json, urllib.request, urllib.error, base64
-          base="http://127.0.0.1:8000"
-          assert json.load(urllib.request.urlopen(base+"/health"))["status"]=="ok"
-          def response(path,auth=None):
-              h={} if auth is None else {"Authorization":"Basic "+auth}
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(base+path,headers=h)) as r:
-                      return r.status
-              except urllib.error.HTTPError as e:
-                  return e.code
-          assert response("/ready")==503
-          assert response("/api/v1/status")==401
-          keys=json.load(open(".private/credentials.json"))
-          auth=base64.b64encode(("viewer:"+keys["viewer"]).encode()).decode()
-          assert response("/api/v1/status",auth)==200
-          assert response("/metrics",auth)==403
-          print("Secured container HTTP smoke passed")
-          PY
+          exit 1
+      - name: CI cleanup (CI-only volumes)
+        if: always()
+        run: docker compose -p procureiq-ci down -v
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q

@@ -1,2 +1,0 @@
-budget,currency,risk_profile,positions,capital_used,unspent_capital,expected_incremental_profit,worst_regime_profit,modeled_cvar_loss,stop_loss_target,objective,greedy_expected_incremental_profit,greedy_objective,marginal_expected_profit_per_budget_dollar,solver_status
-1000000,USD,balanced,10,22373.00,977627.00,19261.344,12329.14,0,100000,19261.344,8137.96,8137.96,,solver_gap_target_met

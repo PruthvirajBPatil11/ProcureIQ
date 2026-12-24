@@ -1,8 +1,0 @@
-Python 3.12.16
-pydantic 2.13.4
-PyYAML 6.0.3
-fastapi 0.141.1
-uvicorn 0.52.1
-pytest not installed
-ruff not installed
-Docker: not installed

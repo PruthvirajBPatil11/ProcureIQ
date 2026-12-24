@@ -1,3 +1,2 @@
-"""ProcureIQ: risk-aware travel procurement."""
-
-__version__ = "0.13.0"
+"""ProcureIQ — manager-first travel procurement."""
+__version__ = "2.0.0"

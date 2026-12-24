@@ -1,7 +1,2 @@
-# Consistent text line endings on Windows and Linux, including executable shell scripts.
-* text=auto eol=lf
-*.bat text eol=crlf
-*.cmd text eol=crlf
-*.gz binary
-*.parquet binary
-*.zip binary
+# Preserve exact bytes of checksum-verified dataset artifacts across platforms.
+datasets/** -text

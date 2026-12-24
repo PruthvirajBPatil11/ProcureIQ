@@ -115,12 +115,12 @@ def read_batch(conn,batch):
     return records
 
 
-def latest(path,settings,now=None,city="",provider="all",offset=0,limit=50):
+def latest(path,settings,now=None,city="",provider="all",offset=0,limit=50,*,internal=False):
     now=now or datetime.now(timezone.utc)
     utc_text(now)
     if city and city not in settings.cities:
         raise ValueError("unknown live feed city")
-    if provider not in ("all",*PROVIDERS) or not 1<=limit<=100 or not 0<=offset<=10000:
+    if provider not in ("all",*PROVIDERS) or not 1<=limit<=(10000 if internal else 100) or not 0<=offset<=10000:
         raise ValueError("invalid feed pagination or provider")
     scopes=[(p,c) for c in settings.cities if not city or c==city
             for p in PROVIDERS if provider=="all" or p==provider]

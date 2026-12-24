@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 
-KEYS = ("PREDICTHQ_TOKEN", "OPEN_METEO_API_KEY")
+KEYS = ("PREDICTHQ_TOKEN",)
 MAX_FILE_BYTES = 65536
 
 

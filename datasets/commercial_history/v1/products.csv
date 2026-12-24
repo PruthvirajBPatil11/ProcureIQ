@@ -1,0 +1,80 @@
+product_id,product_type,origin,city,display_name,supplier_a,supplier_b,unit,provenance
+ahmedabad-01,hotel,,Ahmedabad,"Ginger Ahmedabad, Kristar",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+ahmedabad-02,hotel,,Ahmedabad,Ginger Ahmedabad (Satellite),mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+ahmedabad-03,hotel,,Ahmedabad,Ginger Ahmedabad (RTO Circle),mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bengaluru-01,hotel,,Bengaluru,"Keys Select by Lemon Tree Hotels, Hosur Road",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bengaluru-02,hotel,,Bengaluru,"Lemon Tree Hotel, Whitefield, Bengaluru",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bengaluru-03,hotel,,Bengaluru,"Lemon Tree Premier, Ulsoor Lake, Bengaluru",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bhubaneswar-01,hotel,,Bhubaneswar,"The Crown, Bhubaneswar - IHCL SeleQtions",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bhubaneswar-02,hotel,,Bhubaneswar,"Vivanta Bhubaneswar, DN Square",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+bhubaneswar-03,hotel,,Bhubaneswar,Ginger Bhubaneswar,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chandigarh-01,hotel,,Chandigarh,Taj Chandigarh,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chandigarh-02,hotel,,Chandigarh,"Lemon Tree Hotel, Chandigarh",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chandigarh-03,hotel,,Chandigarh,JW Marriott Hotel Chandigarh,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chennai-01,hotel,,Chennai,"Ginger Chennai, OMR",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chennai-02,hotel,,Chennai,"Ginger Chennai, IITM",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+chennai-03,hotel,,Chennai,"Ginger Chennai, Vadapalani",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+delhi-01,hotel,,Delhi,"Ginger Delhi, Chanakyapuri",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+delhi-02,hotel,,Delhi,Ginger East Delhi,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+delhi-03,hotel,,Delhi,"Lemon Tree Premier, Delhi Airport",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+flight-bengaluru-bhubaneswar,flight,Bengaluru,Bhubaneswar,Bengaluru → Bhubaneswar,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-delhi,flight,Bengaluru,Delhi,Bengaluru → Delhi,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-hyderabad,flight,Bengaluru,Hyderabad,Bengaluru → Hyderabad,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-jaipur,flight,Bengaluru,Jaipur,Bengaluru → Jaipur,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-kochi,flight,Bengaluru,Kochi,Bengaluru → Kochi,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-kolkata,flight,Bengaluru,Kolkata,Bengaluru → Kolkata,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-lucknow,flight,Bengaluru,Lucknow,Bengaluru → Lucknow,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-mumbai,flight,Bengaluru,Mumbai,Bengaluru → Mumbai,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-bengaluru-pune,flight,Bengaluru,Pune,Bengaluru → Pune,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-ahmedabad,flight,Delhi,Ahmedabad,Delhi → Ahmedabad,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-bengaluru,flight,Delhi,Bengaluru,Delhi → Bengaluru,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-bhubaneswar,flight,Delhi,Bhubaneswar,Delhi → Bhubaneswar,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-chandigarh,flight,Delhi,Chandigarh,Delhi → Chandigarh,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-chennai,flight,Delhi,Chennai,Delhi → Chennai,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-goa,flight,Delhi,Goa,Delhi → Goa,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-hyderabad,flight,Delhi,Hyderabad,Delhi → Hyderabad,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-indore,flight,Delhi,Indore,Delhi → Indore,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-kolkata,flight,Delhi,Kolkata,Delhi → Kolkata,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-lucknow,flight,Delhi,Lucknow,Delhi → Lucknow,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-mumbai,flight,Delhi,Mumbai,Delhi → Mumbai,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-delhi-pune,flight,Delhi,Pune,Delhi → Pune,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-hyderabad-jaipur,flight,Hyderabad,Jaipur,Hyderabad → Jaipur,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-ahmedabad,flight,Mumbai,Ahmedabad,Mumbai → Ahmedabad,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-bengaluru,flight,Mumbai,Bengaluru,Mumbai → Bengaluru,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-chandigarh,flight,Mumbai,Chandigarh,Mumbai → Chandigarh,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-chennai,flight,Mumbai,Chennai,Mumbai → Chennai,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-delhi,flight,Mumbai,Delhi,Mumbai → Delhi,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-goa,flight,Mumbai,Goa,Mumbai → Goa,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-hyderabad,flight,Mumbai,Hyderabad,Mumbai → Hyderabad,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-indore,flight,Mumbai,Indore,Mumbai → Indore,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-jaipur,flight,Mumbai,Jaipur,Mumbai → Jaipur,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-kochi,flight,Mumbai,Kochi,Mumbai → Kochi,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-kolkata,flight,Mumbai,Kolkata,Mumbai → Kolkata,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+flight-mumbai-lucknow,flight,Mumbai,Lucknow,Mumbai → Lucknow,mock-flight-a,mock-flight-b,seat,synthetic_commercial_history_not_tbo
+goa-01,hotel,,Goa,"Ginger Goa, Candolim",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+goa-02,hotel,,Goa,"Ginger Goa, Arpora",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+goa-03,hotel,,Goa,"Ginger Madgaon, City Center",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+hyderabad-01,hotel,,Hyderabad,"Lemon Tree Premier, HITEC City, Hyderabad",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+hyderabad-02,hotel,,Hyderabad,"Lemon Tree Hotel, Gachibowli, Hyderabad",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+hyderabad-03,hotel,,Hyderabad,"Lemon Tree Hotel, Banjara Hills, Hyderabad",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+indore-01,hotel,,Indore,Ginger Indore,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+indore-02,hotel,,Indore,"Ginger Indore, Nipania",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+indore-03,hotel,,Indore,"Lemon Tree Hotel, Indore",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+jaipur-01,hotel,,Jaipur,ibis Jaipur City Centre,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+jaipur-02,hotel,,Jaipur,Novotel Jaipur Convention Centre,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+jaipur-03,hotel,,Jaipur,Raffles Jaipur,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kochi-01,hotel,,Kochi,"Taj Malabar Resort & Spa, Cochin",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kochi-02,hotel,,Kochi,"Vivanta Ernakulam, Marine Drive",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kochi-03,hotel,,Kochi,"Ginger Kochi, Kalamassery",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kolkata-01,hotel,,Kolkata,"Raajkutir, Kolkata - IHCL SeleQtions",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kolkata-02,hotel,,Kolkata,"Vivanta Kolkata, EM Bypass",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+kolkata-03,hotel,,Kolkata,ibis Kolkata Rajarhat,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+lucknow-01,hotel,,Lucknow,"The Fern Lucknow City Center, Series by Marriott",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+lucknow-02,hotel,,Lucknow,Renaissance Lucknow Hotel,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+lucknow-03,hotel,,Lucknow,Fairfield by Marriott Lucknow,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+mumbai-01,hotel,,Mumbai,"Aurika, Mumbai International Airport",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+mumbai-02,hotel,,Mumbai,"Lemon Tree Premier, Mumbai International Airport",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+mumbai-03,hotel,,Mumbai,"Lemon Tree Hotel, Kalina BKC",mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+pune-01,hotel,,Pune,Novotel Pune Nagar Road,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+pune-02,hotel,,Pune,ibis Pune Viman Nagar,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo
+pune-03,hotel,,Pune,ibis Pune Hinjewadi,mock-hotel-a,mock-hotel-b,room-night,synthetic_commercial_history_not_tbo

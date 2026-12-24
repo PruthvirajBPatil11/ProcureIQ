@@ -1,0 +1,7 @@
+Deterministic smoke run at decision date 2026-12-23; budget INR 100000; Balanced risk; all 15 markets; no existing lots and no learned correction.
+horizon     candidates     eligible_options    selected_lots   capital_paise    expected_contribution_paise    status
+weekly      450            0                   0               0                0                              no_eligible_options
+monthly     300            127                 0               0                0                              no_positive_risk_adjusted_plan
+quarterly   450            266                 2               3202120          1389019                        optimal_within_gap
+yearly      1310           1097                6               9561325          5109139                        time_limit_verified_feasible
+These are modeled outputs, not actual commercial trades or realized profits. Solver time limit may vary by machine. No Docker runtime validation performed.

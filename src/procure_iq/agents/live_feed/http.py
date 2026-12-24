@@ -8,8 +8,6 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ENDPOINTS = {
     "predicthq": "https://api.predicthq.com/v1/events/",
-    "weather_demo": "https://api.open-meteo.com/v1/forecast",
-    "weather_commercial": "https://customer-api.open-meteo.com/v1/forecast",
 }
 MAX_BYTES = 2_000_000
 
@@ -33,7 +31,7 @@ def get_json(endpoint, params, headers, settings, *, opener=None, sleep=time.sle
         raise ProviderError("unsupported provider endpoint")
     opener = opener or build_opener(NoRedirect())
     request = Request(ENDPOINTS[endpoint]+"?"+urlencode(params),
-                      headers={"Accept":"application/json","User-Agent":"ProcureIQ/0.13.0",**headers})
+                      headers={"Accept":"application/json","User-Agent":"ProcureIQ/2.0.0",**headers})
     for attempt in range(settings.attempts):
         delay=2**attempt
         try:

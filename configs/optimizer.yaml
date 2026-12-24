@@ -1,6 +1,0 @@
-# Illustrative synthetic portfolio limits; not negotiated supplier terms.
-max_supplier_share: 0.25
-max_route_share: 0.25
-solver_time_limit_seconds: 30
-mip_relative_gap: 0.001
-budget_multipliers: [0.25, 0.5, 0.75, 1, 1.5, 2, 3]

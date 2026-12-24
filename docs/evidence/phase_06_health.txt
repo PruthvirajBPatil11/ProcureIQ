@@ -1,2 +1,0 @@
-HTTP 200 GET /health
-{"status":"ok","service":"procure-iq","version":"0.7.0","phase":6,"planner_available":false}

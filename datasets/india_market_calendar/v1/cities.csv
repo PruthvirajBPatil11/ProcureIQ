@@ -1,0 +1,16 @@
+city,state,latitude,longitude,airport_iata,location_scope
+Bengaluru,Karnataka,12.97,77.59,BLR,market_center
+Mumbai,Maharashtra,19.08,72.88,BOM;NMI,market_center
+Delhi,Delhi,28.61,77.21,DEL,market_center
+Hyderabad,Telangana,17.39,78.49,HYD,market_center
+Chennai,Tamil Nadu,13.08,80.27,MAA,market_center
+Kolkata,West Bengal,22.57,88.36,CCU,market_center
+Pune,Maharashtra,18.52,73.86,PNQ,market_center
+Goa,Goa,15.49,73.83,GOI;GOX,state_market_Panaji
+Jaipur,Rajasthan,26.91,75.79,JAI,market_center
+Ahmedabad,Gujarat,23.03,72.58,AMD,market_center
+Kochi,Kerala,9.93,76.27,COK,market_center
+Lucknow,Uttar Pradesh,26.85,80.95,LKO,market_center
+Chandigarh,Chandigarh,30.73,76.78,IXC,market_center
+Indore,Madhya Pradesh,22.72,75.86,IDR,market_center
+Bhubaneswar,Odisha,20.3,85.82,BBI,market_center

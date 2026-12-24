@@ -1,0 +1,185 @@
+{
+  "approval_verified": true,
+  "approved_capital_paise": 33870040,
+  "as_of": "2026-12-23T08:00:00+00:00",
+  "budget_paise": 100000000,
+  "execution_authorized": false,
+  "horizons": [
+    {
+      "candidate_count": 450,
+      "capital_paise": 0,
+      "cvar_paise": 0,
+      "deferred_product_count": 0,
+      "expected_contribution_paise": 0,
+      "horizon": "weekly",
+      "review_counts": {
+        "buy_now_lots": 0,
+        "economic_rejected": 946,
+        "lot_size_rejected": 404,
+        "quoted_products": 450,
+        "unquoted_products": 0,
+        "wait_lots": 0
+      },
+      "selected_lots": 0,
+      "solver_status": "no_eligible_options"
+    },
+    {
+      "candidate_count": 300,
+      "capital_paise": 0,
+      "cvar_paise": 0,
+      "deferred_product_count": 0,
+      "expected_contribution_paise": 0,
+      "horizon": "monthly",
+      "review_counts": {
+        "buy_now_lots": 0,
+        "economic_rejected": 633,
+        "lot_size_rejected": 267,
+        "quoted_products": 300,
+        "unquoted_products": 0,
+        "wait_lots": 0
+      },
+      "selected_lots": 0,
+      "solver_status": "no_eligible_options"
+    },
+    {
+      "candidate_count": 450,
+      "capital_paise": 0,
+      "cvar_paise": 0,
+      "deferred_product_count": 59,
+      "expected_contribution_paise": 0,
+      "horizon": "quarterly",
+      "review_counts": {
+        "buy_now_lots": 0,
+        "economic_rejected": 878,
+        "lot_size_rejected": 413,
+        "quoted_products": 450,
+        "unquoted_products": 0,
+        "wait_lots": 59
+      },
+      "selected_lots": 0,
+      "solver_status": "no_eligible_options"
+    },
+    {
+      "candidate_count": 1310,
+      "capital_paise": 33870040,
+      "cvar_paise": 3993584,
+      "deferred_product_count": 638,
+      "expected_contribution_paise": 16913207,
+      "horizon": "yearly",
+      "review_counts": {
+        "buy_now_lots": 340,
+        "economic_rejected": 1687,
+        "lot_size_rejected": 1214,
+        "quoted_products": 1310,
+        "unquoted_products": 0,
+        "wait_lots": 689
+      },
+      "selected_lots": 12,
+      "solver_status": "optimal_within_gap"
+    }
+  ],
+  "other_engines": [
+    {
+      "capital_paise": 0,
+      "counts": {
+        "buy_now_lots": 0,
+        "economic_rejected": 31,
+        "lot_size_rejected": 13,
+        "quoted_products": 15,
+        "unquoted_products": 5,
+        "wait_lots": 1
+      },
+      "engine": "simulation",
+      "selected_lots": 0
+    },
+    {
+      "capital_paise": 0,
+      "counts": {
+        "buy_now_lots": 0,
+        "economic_rejected": 29,
+        "lot_size_rejected": 13,
+        "quoted_products": 15,
+        "unquoted_products": 5,
+        "wait_lots": 3
+      },
+      "engine": "ml",
+      "selected_lots": 0
+    }
+  ],
+  "provenance": "synthetic-trained ML and mock quotes, not commercial results",
+  "selected_example": {
+    "ask_paise": 838171,
+    "product": "Simulated Delhi \u2192 Ahmedabad seat",
+    "purchase_strategy": {
+      "buy_now": {
+        "cvar_paise": 201426,
+        "expected_contribution_paise": 1316409,
+        "objective_twice_paise": 2229966
+      },
+      "calibrated": false,
+      "decision": "buy_now_candidate",
+      "execution_authorized": false,
+      "max_acquisition_paise": 641447,
+      "price_factor_pct": 100,
+      "price_trials": [
+        {
+          "ask_paise": 796262,
+          "cvar_paise": 254274,
+          "eligible": true,
+          "expected_contribution_paise": 1124753,
+          "expected_sold_units": 4.95,
+          "objective_twice_paise": 1740958,
+          "price_factor_pct": 95
+        },
+        {
+          "ask_paise": 838171,
+          "cvar_paise": 201426,
+          "eligible": true,
+          "expected_contribution_paise": 1316409,
+          "expected_sold_units": 4.95,
+          "objective_twice_paise": 2229966,
+          "price_factor_pct": 100
+        },
+        {
+          "ask_paise": 880079,
+          "cvar_paise": 465659,
+          "eligible": true,
+          "expected_contribution_paise": 1468734,
+          "expected_sold_units": 4.9,
+          "objective_twice_paise": 2006150,
+          "price_factor_pct": 105
+        }
+      ],
+      "quote_expires_at": "2026-12-23T08:30:00+00:00",
+      "recommended_ask_paise": 838171,
+      "version": "h4-quote-timing-price-v1",
+      "wait": {
+        "available_scenarios": 8,
+        "cvar_paise": 0,
+        "expected_contribution_paise": 649564,
+        "objective_twice_paise": 1299128,
+        "review_date": "2027-01-06",
+        "status": "comparison"
+      }
+    },
+    "service_date": "2027-07-15",
+    "supplier_quote": {
+      "available_units": 5,
+      "currency": "INR",
+      "expires_at": "2026-12-23T08:30:00+00:00",
+      "issued_at": "2026-12-23T08:00:00+00:00",
+      "lot_step": 5,
+      "minimum_units": 5,
+      "product_key": "flight|Delhi|Ahmedabad|2027-07-15",
+      "provenance": "simulated_quote_not_supplier_inventory",
+      "provider": "mock",
+      "quote_id": "50668a0d76a1a18643a83b9e694c095c330aad6424e43404603a0164be647c9c",
+      "service_date": "2027-07-15",
+      "supplier": "Simulation Flight Ahmedabad 3",
+      "unit_cost_paise": 503343,
+      "version": "mock-supplier-v1"
+    },
+    "unit_cost_paise": 503343,
+    "units": 5
+  }
+}

@@ -1,0 +1,45 @@
+source_id,publisher,url,kind,note,retrieved_on
+amd_season,Trawell,https://www.trawell.in/gujarat/ahmedabad/best-time-to-visit,commercial_guide,Oct-Mar favorable; Navratri and kite festival noted.,2026-12-20
+bbi_season,Odisha Tourism,https://odishatourism.gov.in/en/destinations/bhubaneswar,government,Oct-Mar favorable; local fairs and performance festivals listed.,2026-12-20
+chd_rose,Chandigarh Tourism,https://chandigarhtourism.gov.in/pages/event/52,government,"Recurring Feb-Mar, dates vary.",2026-12-20
+chd_rose26,Chandigarh Tourism,https://chandigarhtourism.gov.in/assets-tourism/pdf/E-tender_Food.pdf,government,2026 tender gives Feb 20-22.,2026-12-20
+chd_season,Chandigarh Tourism,https://chandigarhtourism.gov.in/page/best-time-to-visit,government,September-April best time.,2026-12-20
+chennai_season,Booking.com,https://www.booking.com/articles/things-to-know-before-going-to-chennai.en-gb.html,commercial_guide,Nov-Feb travel recommendation; music season mid-Nov-Jan; Pongal Jan.,2026-12-20
+del_republic,Delhi Tourism,https://www.delhitourism.gov.in/dt/festivals/republic_day.html,government,Jan 26 annually; Delhi festivities.,2026-12-20
+dgca_airport,India Aviation Stats (DGCA-derived),https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/airport_monthly.csv,derived_public_statistics,Blob 75ef6426ef0cf5aa14b90ea61015a1cdf5bb40d5; third-party normalized DGCA monthly domestic city-pair workbooks.,2026-12-20
+dgca_dictionary,India Aviation Stats,https://github.com/mkubicek/india-aviation-stats/blob/main/docs/data-dictionary.md,derived_public_statistics,"DGCA counts air passenger endpoints and segments, not unique tourists, TBO bookings or room nights.",2026-12-20
+dgca_reporting,India Aviation Stats (DGCA-derived),https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/reporting_status.csv,derived_public_statistics,Blob 9ed1a07d1b730a0b454c6dee0a6bfbb68be3560e; incomplete periods excluded from derived indices.,2026-12-20
+dgca_route,India Aviation Stats (DGCA-derived),https://github.com/mkubicek/india-aviation-stats/blob/main/data/processed/domestic_route_monthly.csv,derived_public_statistics,"Blob ab2628cfe7610e6dff48ef7d45a908283aef60e2; directed domestic segments, selected endpoints.",2026-12-20
+durga,Incredible India,https://www.incredibleindia.gov.in/en/festivals-and-events/west-bengal/durga-puja,government,"Kolkata focal city; Sep-Oct in article, Oct-Nov in same page metadata; use broad Sep-Nov window pending schedule.",2026-12-20
+gangaur_local,Rajasthan Tourism,https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/fairsandfestivals/gangaurfestival2018.pdf,government,Jaipur procession location; not future dates.,2026-12-20
+goa_carnival26,Goa Tourism,https://goatourism.gov.in/wp-content/uploads/2018/12/Carnaval-Entry-Form-2026-DoT.pdf,government,2026 carnival Feb 13-17 scheduled.,2026-12-20
+goa_dates,Goa Tourism,https://goatourism.gov.in/wp-content/uploads/2018/12/State-Festival-2026-2027.pdf,government,Tentative 2026-27 state festival calendar.,2026-12-20
+hol2024,Survey of India,https://surveyofindia.gov.in/documents/circulars/document-15513-List%20of%20Holidays-2024.pdf,government_holiday_calendar,Chennai central-office calendar; actual celebration dates may vary regionally.,2026-12-20
+hol2025,Comptroller and Auditor General,https://cag.gov.in/uploads/media/General-Holiday-06772892ddf95f2-81181258.pdf,government_holiday_calendar,2025 central-office calendar; regional variation possible.,2026-12-20
+hol2026,ISRO LPSC,https://www.lpsc.gov.in/holidaysBangalore2026.html,government_holiday_calendar,2026 Bengaluru calendar; regional variation possible.,2026-12-20
+hol2026holi,GST Karnataka,https://gstkarnataka.gov.in/media/pdf/notifications/public-notices/2025-12-31_Holiday_List_for_the_year_2026_20251231_120602.pdf,government_holiday_calendar,Holi March 4 2026.,2026-12-20
+hol2027,PIB Kerala,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333136&lang=2&reg=48,government_holiday_calendar,2027 central offices Kerala; published Nov 2026; regional variation and moon-sighting notes.,2026-12-20
+hyd_season,Expedia,https://www.expedia.co.in/stories/india/hyderabad-tourism-guide/,commercial_guide,"Hyderabad cooler Oct-Feb; recommendation, not measured visits.",2026-12-20
+hydbonalu,Hyderabad District Government,https://hyderabad.telangana.gov.in/festival/bonalu/,government,Recurring July/August.,2026-12-20
+idr_gair,Madhya Pradesh Tourism,https://www.mptourism.com/gair-festival-in-indore.html,government,Local Rangpanchami procession after Holi.,2026-12-20
+idr_season,Madhya Pradesh Tourism,https://www.mptourism.com/destination-indore.php,government,October-March recommended.,2026-12-20
+jaipur_season,Condé Nast Traveller India,https://www.cntraveller.in/story/the-best-time-to-visit-jaipur/,commercial_guide,October-March preferred; festivals include Teej and Gangaur.,2026-12-20
+jlf2027,Jaipur Literature Festival ticketing,https://twagateway.com/jlf2027/ticketBookings/GeneralRegistration,organizer,"Jan 14-18 2027 at Hotel Clarks Amer, Jaipur.",2026-12-20
+kite_dates,Gujarat Tourism,https://ikf.gujarattourism.com/Venues.aspx,government,Ahmedabad Jan 10-15 2027 venue schedule.,2026-12-20
+kite_recur,Gujarat Tourism,https://ikf.gujarattourism.com/about.html,government,International Kite Festival held in January in Ahmedabad.,2026-12-20
+kl_season,Kerala Tourism,https://www.keralatourism.org/faq/20-things-to-know-before-you-visit-kerala,government,State-level Nov-Feb travel window.,2026-12-20
+kochi_carnival,Kerala Tourism,https://www.keralatourism.org/event/cochin-carnival/114/,government,Fort Kochi recurring during December; no year-specific schedule implied.,2026-12-20
+kt_karaga,Karnataka Tourism,https://karnatakatourism.org/en/experiences/bengaluru-karaga/,government,2026 March 26-April 1 schedule; recurring March-April.,2026-12-20
+kt_season,Karnataka Tourism,https://karnatakatourism.org/en/weather-and-best-time/,government,October-February favorable including Bengaluru.,2026-12-20
+lucknow_fest,Mahindra Sanatkada Lucknow Festival,https://mslf.in/,organizer,Organizer advertises 29 Jan-2 Feb 2027; reconfirm before purchase.,2026-12-20
+mh_ganesh,Maharashtra Tourism,https://maharashtratourism.gov.in/festivals/ganesh-chaturthi/,government,"Maharashtra festival typically Aug-Sep, duration varies.",2026-12-20
+mh_season,Maharashtra Tourism,https://maharashtratourism.gov.in/faq/,government,State-level Oct-Feb sightseeing guidance; not city demand.,2026-12-20
+niti,NITI Aayog,https://www.niti.gov.in/sites/default/files/2026-04/Divya-Bharat-A-WIndow-to-the-Soul-of-India-Web.pdf,government,Delhi pages 141-142: Oct-Mar; Goa pages 157 onward: Nov-Mar; city/state visitor guidance.,2026-12-20
+rj_dates,Rajasthan Tourism,https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/FairsandFestivals.pdf,government,"Published 2024-2030 festival table, dates subject to confirmation.",2026-12-20
+tn_culture,Incredible India,https://www.incredibleindia.gov.in/en/tamil-nadu,government,Pongal state festival; Puthandu mid-April.,2026-12-20
+up_season,Government of India Go Beyond guide,https://gpaidelhi2023.indiaai.gov.in/pdf/North-India.pdf#page=51,government,"Uttar Pradesh Oct-Mar favorable, state-level guidance.",2026-12-20
+wb2024,West Bengal Administrative Tribunal,https://wbat.wb.gov.in/Calendar/CALENDAR-2024.pdf,government_holiday_calendar,Durga Puja Chaturthi to Dasami Oct 7-12; government notification for Shashthi Oct 9 checked.,2026-12-20
+wb2025,West Bengal Government,https://wb.gov.in/pdf/Holiday-2025.pdf,government_holiday_calendar,Shashthi Sep 28 to Dasami Oct 2.,2026-12-20
+wb2026,West Bengal Government,https://wb.gov.in/pdf/Holiday-2026.pdf,government_holiday_calendar,Saptami Oct 18 through Dasami Oct 21; partial documented core holiday window.,2026-12-20
+wb2027,West Bengal Government notification (mirror),https://wbpay.in/wp-content/uploads/2026/12/west-bengal-govt-holiday-list-2027-4418-fp2-wb-holiday-list-2027-4418-fp2.pdf,government_document_mirror,"Finance department order 4418-F(P2), Shashthi Oct 5 and Dasami Oct 10; check official updates.",2026-12-20
+wb_season,Welcome West Bengal,https://welcomewestbengal.com/destinations/kolkata/,destination_guide,Kolkata Oct-Mar recommended.,2026-12-20

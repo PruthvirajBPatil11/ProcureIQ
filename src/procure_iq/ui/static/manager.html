@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ProcureIQ</title>
+<link rel="stylesheet" href="/assets/manager.css">
+<script src="/assets/india-boundary.js" defer></script>
+<script src="/assets/manager.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="/#home" class="brand" aria-label="ProcureIQ home"><span class="brand-sign"><i></i><i></i><i></i></span><strong>Procure<span>IQ</span></strong></a>
+  <nav aria-label="Main navigation">
+    <button data-page="home" class="active">Home</button>
+    <button data-page="inventory">Inventory &amp; Pricing</button>
+    <button data-page="buying">Buying</button>
+    <button data-page="audit">Audit Log</button>
+    <button data-page="performance">Performance &amp; Insights</button>
+  </nav>
+  <div class="top-right"><span class="demo"><i></i> Simulation</span><span id="user-role" class="avatar" title="Signed-in role">M</span></div>
+</header>
+<main class="workspace">
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div id="load-error" class="notice error" role="alert" hidden></div>
+  <section class="page" id="page-home">
+    <div class="heading"><div><p id="clock" class="eyebrow">India · INR</p><h1>Procurement overview</h1><p>Know what you have, what you own and what to buy next.</p></div><button data-go="buying" class="primary">Plan a purchase <span>↗</span></button></div>
+    <form id="budget-form" class="panel budget-setup" hidden>
+      <div><h2>Set your budget</h2><p>Enter your available capital to get started.</p></div>
+      <label>Opening budget (₹)<input name="budget" inputmode="decimal" placeholder="1000000" required pattern="[0-9]+([.][0-9]{1,2})?"></label>
+      <button type="submit" class="primary requires-planner">Set budget</button>
+    </form>
+    <div class="home-metrics">
+      <article class="money-card dark-card"><span>Remaining budget</span><strong id="available">—</strong><div class="money-foot"><small>Opening budget <b id="opening">—</b></small><button data-go="buying" class="quiet dark-link">Start buying ↗</button></div></article>
+      <article class="money-card"><span>Invested amount</span><strong id="outstanding">—</strong><small>Capital held in unsold inventory</small></article>
+      <article class="money-card"><span>Remaining inventory</span><strong id="unsold">—</strong><small id="inventory-breakdown">Rooms and seats</small></article>
+    </div>
+    <div class="home-grid">
+      <article class="panel stock-panel"><div class="panel-heading"><h2>Your inventory</h2><button data-go="inventory" class="quiet">Manage ↗</button></div>
+      <div class="stock-row"><span class="stock-icon">H</span><div><strong>Hotel rooms</strong><small id="hotel-units">—</small></div><b id="hotel-cost">—</b></div>
+      <div class="stock-row"><span class="stock-icon flight-icon">✈</span><div><strong>Flight seats</strong><small id="flight-units">—</small></div><b id="flight-cost">—</b></div>
+      <div class="expiry-callout"><span>◷</span><div><strong id="expiry-review">—</strong><small>Stock with service dates within seven days or already passed</small></div><button data-go="inventory" class="quiet">Review ↗</button></div>
+      </article>
+      <article class="panel home-events"><div class="panel-heading"><div><h2>Upcoming events</h2><p id="home-event-status">Checking the next month…</p></div><button data-go="buying" class="quiet">Explore ↗</button></div><div id="home-event-list" aria-live="polite" class="event-list"></div></article>
+    </div>
+  </section>
+  <section class="page" id="page-inventory" hidden>
+    <div class="heading"><div><h1>Inventory &amp; Pricing</h1><p>Manage unsold rooms and seats, update asking prices and record completed sales.</p></div><button class="primary" data-go="buying">Buy inventory ↗</button></div>
+    <article class="panel"><div class="panel-heading"><div><h2>Inventory</h2><p id="inventory-count">Loading…</p></div><div class="filters"><select id="inventory-kind" aria-label="Inventory type"><option value="all">All types</option><option value="hotel">Hotels</option><option value="flight">Flights</option></select><select id="inventory-status" aria-label="Inventory status"><option value="active">Unsold</option><option value="all">All purchases</option><option value="closed">Closed</option></select></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Inventory / market</th><th>Travel date</th><th>Units left</th><th>Buy price / unit</th><th>Asking price</th><th>Invested</th><th>Status</th><th></th></tr></thead><tbody id="inventory-rows"></tbody></table></div>
+      <div class="pager"><button id="inventory-prev" class="secondary">Previous</button><span id="inventory-page"></span><button id="inventory-next" class="secondary">Next</button></div>
+    </article>
+  </section>
+  <section class="page" id="page-buying" hidden>
+    <div class="heading"><div><h1>Buying</h1><p>Find the best modeled opportunities for your budget and upcoming travel dates.</p></div><span id="buying-cash" class="cash-label">Available —</span></div>
+    <article class="panel planner"><div class="panel-heading"><h2>Plan your next purchase</h2><span id="window-dates" class="muted">Choose a period</span></div>
+      <div id="horizon-buttons" class="periods" role="group" aria-label="Buying period"><button data-horizon="weekly">Next week</button><button data-horizon="monthly" class="selected" aria-pressed="true">Next month</button><button data-horizon="quarterly">Next 3 months</button><button data-horizon="yearly">Next year</button></div>
+      <form id="buying-form" class="plan-form">
+        <label>Budget (₹)<input name="budget" id="plan-budget" inputmode="decimal" placeholder="100000" required pattern="[0-9]+([.][0-9]{1,2})?"></label>
+        <label>Destination<select id="calendar-city"><option value="all">All 15 cities</option></select></label>
+        <label>Risk preference<select name="profile" id="plan-profile"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select></label>
+        <button id="generate-buying" class="primary requires-planner" type="submit">Find purchases ↗</button>
+      </form>
+      <div id="focus-chip" class="focus-chip" hidden><span id="focus-label"></span><button id="clear-focus" type="button" class="quiet">Remove ×</button></div>
+      <p id="risk-caption" class="muted">Balanced: tail-loss limit is 10% of new budget and separately 10% of the whole planning envelope.</p>
+      <div class="automatic-planning">
+        <strong>History-based ML</strong>
+        <span>Demand forecasting · Supplier timing &amp; pricing · Portfolio risk checks</span>
+      </div>
+      <p class="disclosure">Forecasts use synthetic booking, search, stockout, cancellation, price and calendar history. Supplier offers are simulated. Fresh matching events are automatically tested for up to 10% assumed demand upside, not measured uplift; the plan must also pass risk and economic checks without this upside. No live booking snapshot or confirmed supplier quote.</p>
+      <details class="details"><summary>Preselected hotel catalog · 45 properties</summary><p class="muted">Real names and localities only. No commercial integration, real availability or rates.</p><div id="hotel-catalog" class="hotel-catalog"></div></details>
+      <p id="buying-status" class="status" role="status" aria-live="polite"></p>
+    </article>
+    <article class="panel recommendation" id="buying-result" hidden>
+      <div class="plan-hero">
+        <div class="panel-heading"><div><h2>Recommended purchases</h2><p id="plan-context"></p></div><span class="pill" id="plan-status"></span></div>
+        <div class="plan-metrics" id="plan-metrics"></div>
+        <p id="plan-why" class="insight-line"></p>
+      </div>
+      <div class="plan-list-heading">
+        <div><h3>Purchase lots <span id="plan-count"></span></h3><p id="explain-status" class="muted" role="status"></p></div>
+        <button type="button" class="secondary" id="toggle-reasons" aria-controls="plan-rows" aria-expanded="false" hidden>Expand all reasoning</button>
+      </div>
+      <div class="purchase-grid" id="plan-rows" aria-label="Recommended purchase lots"></div>
+      <p id="event-comparison" class="insight-line" hidden></p>
+      <section id="portfolio-panel" hidden>
+        <div class="panel-heading"><div><h2>Whole portfolio risk</h2><p id="portfolio-scope"></p></div><span class="pill" id="portfolio-status"></span></div>
+        <div class="plan-metrics" id="portfolio-metrics"></div>
+        <p id="portfolio-alert" class="insight-line" hidden></p>
+        <details class="details"><summary>Combined exposure limits and existing holdings</summary>
+          <p class="muted">Existing inventory is assessed across all destinations and dates, even outside the selected planning period. Limits use existing cost plus the entered new-spending budget.</p>
+          <div class="table-scroll"><table><thead><tr><th>Exposure</th><th>Existing</th><th>New purchases</th><th>Combined</th><th>Limit</th></tr></thead><tbody id="portfolio-exposure"></tbody></table></div>
+          <h3>Existing lots with largest stressed losses</h3><p id="portfolio-valuation" class="muted"></p>
+          <div class="table-scroll"><table><thead><tr><th>Inventory / service date</th><th>Unsold units</th><th>Outstanding cost</th><th>Recovery assumption</th><th>Worst stressed loss</th></tr></thead><tbody id="portfolio-holdings"></tbody></table></div>
+        </details>
+      </section>
+      <section id="supplier-panel" hidden>
+        <p id="quote-summary" class="insight-line" role="status"></p>
+        <details class="details" id="supplier-details"><summary>Supplier quotes, timing &amp; selling prices</summary>
+          <p class="muted">Mock quotes are not real inventory. The price-response and wait scenarios are unvalidated policy assumptions. All amounts are INR; the recommended ask is gross before fees.</p>
+          <div class="table-scroll"><table><thead><tr><th>Inventory</th><th>Quote / availability</th><th>Buy-by (quote expiry)</th><th>Max buy price / unit</th><th>Suggested selling price</th><th>Buy now vs wait</th></tr></thead><tbody id="supplier-rows"></tbody></table></div>
+          <h3>Wait &amp; recheck watchlist</h3><p id="wait-summary" class="muted"></p>
+          <div class="table-scroll"><table><thead><tr><th>Inventory / travel date</th><th>Lot</th><th>Expected now</th><th>Expected if waiting</th><th>Recheck on</th></tr></thead><tbody id="wait-rows"></tbody></table></div>
+          <p class="source-note">Watchlist rows are not reserved, purchased or automatically scheduled. They passed lot-level checks, not a combined portfolio approval. Other lot sizes of the same product can still be buy-now candidates.</p>
+        </details>
+      </section>
+      <details class="details" id="opportunities-panel" hidden><summary>Ranked opportunities and evidence</summary>
+        <p id="rank-status" class="muted"></p>
+        <div class="table-scroll"><table><thead><tr><th>Rank / inventory</th><th>Travel date</th><th>Lot</th><th>Modeled contribution</th><th>Downside</th><th>Scarcity / availability</th><th>Event sensitivity</th></tr></thead><tbody id="opportunity-rows"></tbody></table></div>
+        <p class="source-note">Rank is a review aid, not the portfolio optimizer. All prices and archived inventory evidence are synthetic; no supplier booking is authorized.</p>
+      </details>
+      <details class="details"><summary>Risk and calculation details</summary><div id="plan-risk-detail"></div></details>
+      <div class="approval-bar"><label class="check"><input type="checkbox" id="confirm-buying"> I reviewed the costs and risks and confirm this simulated purchase.</label><button class="primary requires-planner" id="approve-buying" disabled>Confirm purchase ↗</button></div>
+      <div id="approval-status" class="status" role="status"></div>
+    </article>
+    <div class="buying-grid">
+      <article class="panel map-panel"><div class="panel-heading"><div><h2>India demand map</h2><p id="map-status">Loading…</p></div><button id="refresh-calendar" class="quiet">Refresh ↻</button></div>
+        <svg id="india-map" viewBox="0 0 520 560" role="group" aria-label="India-viewpoint territorial outline with 15 market city markers and seasonal route alerts"></svg>
+        <div class="legend"><span><i class="route-dot"></i> Seasonal peak route</span><span><i class="event-dot"></i> Event to review</span><span><i class="city-dot"></i> City</span></div>
+        <p id="market-readout" class="muted">Select a city to view its routes and events.</p>
+        <p class="source-note">Historical passenger patterns, not current booking volume. Natural Earth · India-viewpoint outline (claimed extent; illustrative only).</p>
+      </article>
+      <article class="panel signals-panel"><div class="panel-heading"><div><h2>Upcoming demand signals</h2><p id="event-status">Checking calendar and live events…</p></div></div>
+        <h3>Events and festivals</h3><div id="event-list" class="event-list" aria-live="polite"></div>
+        <div class="pager compact"><button id="events-prev" class="secondary">Previous</button><span id="events-page"></span><button id="events-next" class="secondary">Next</button></div>
+        <div class="signal-divider"></div><h3>Seasonal flight routes</h3><div id="route-watch" class="route-watch"></div>
+        <p id="signal-source" class="source-note"></p>
+      </article>
+    </div>
+  </section>
+  <section class="page" id="page-audit" hidden>
+    <div class="heading"><div><h1>Audit Log</h1><p>Every purchase, price adjustment and completed sale in one place.</p></div><button class="secondary" id="verify-journal">Verify records ↗</button></div>
+    <article class="panel"><div class="panel-heading"><div><h2>Purchase history</h2><p id="audit-count">Loading…</p></div><select id="audit-filter" aria-label="Transaction type"><option value="purchase">Purchases</option><option value="all">All activity</option><option value="price_adjustment">Price changes</option><option value="settle_sale">Recorded sales</option><option value="expire">Expired stock</option><option value="initialize">Opening budget</option></select></div>
+    <div class="table-scroll"><table><thead><tr><th>Date &amp; time</th><th>Action</th><th>Purchase details</th><th>Cash change</th><th>Profit / loss</th><th>By</th></tr></thead><tbody id="audit-rows"></tbody></table></div><div class="pager"><button id="audit-prev" class="secondary">Previous</button><span id="audit-page"></span><button id="audit-next" class="secondary">Next</button></div></article>
+  </section>
+  <section class="page" id="page-performance" hidden>
+    <div class="heading"><div><h1>Performance &amp; Insights</h1><p>See what earned or lost money, and make smarter future purchases.</p></div><button id="refresh-performance" class="secondary">Refresh ↻</button></div>
+    <div id="performance-metrics" class="three-metrics"></div>
+    <p id="performance-status" class="status" role="status"></p>
+    <details class="panel" id="validation-reference"><summary>Historical synthetic validation (not recorded profit)</summary>
+      <p id="validation-note" class="muted">Open to review the held-out reference comparison.</p>
+      <div class="table-scroll"><table><thead><tr><th>Horizon</th><th>No buy</th><th>Seasonal</th><th>Simulation</th><th>History ML</th></tr></thead><tbody id="validation-rows"></tbody></table></div>
+      <p id="validation-stress" class="source-note"></p>
+    </details>
+    <div id="performance-evidence" hidden>
+      <div class="performance-grid"><article class="panel"><div class="panel-heading"><h2>Profit &amp; loss over time</h2></div><strong id="trend-total" class="big-value">—</strong><svg id="profit-chart" viewBox="0 0 700 210" role="img" aria-label="Realized profit over time"></svg><div class="two-stats"><div><small>Margin on recorded sales</small><b id="settled-contribution">—</b></div><div><small>Loss from expired stock</small><b id="expiry-cost">—</b></div></div></article>
+      <article class="panel"><div class="panel-heading"><h2>What to buy next time</h2></div><p id="learning-support" class="muted"></p><p class="source-note">Event- and price/timing-adjusted lots remain in accounting but do not train the original downside correction.</p><div id="learning-cohorts" class="advice-list"></div><button data-go="buying" class="primary">Plan next purchase ↗</button></article></div>
+      <article class="panel"><div class="panel-heading"><div><h2>Results by market and route</h2><p>Completed purchases only, after the travel date.</p></div></div>
+      <div class="table-scroll"><table><thead><tr><th>Market / route</th><th>Sold / bought</th><th>Expired</th><th>Sales margin</th><th>Expiry cost</th><th>Net profit / loss</th></tr></thead><tbody id="attribution-rows"></tbody></table></div>
+      <details class="details"><summary>Expected versus recorded results</summary><div class="two-stats"><div><small>Expected profit</small><b id="forecast-expected">—</b></div><div><small>Recorded profit</small><b id="forecast-actual">—</b></div></div><p id="forecast-support" class="muted"></p></details></article>
+    </div>
+  </section>
+  <footer>ProcureIQ <span>·</span> Buying decisions and simulated records in INR. No real orders are sent.</footer>
+</main>
+<dialog id="lot-dialog">
+  <form id="lot-form">
+    <div class="panel-heading"><div><h2 id="dialog-title">Manage inventory</h2><p id="dialog-subtitle"></p></div><button type="button" id="dialog-close" class="secondary" aria-label="Close">×</button></div>
+    <div class="periods dialog-tabs" role="group"><button type="button" data-action="price">Change price</button><button type="button" data-action="settlement">Record sale</button><button type="button" data-action="expire">Mark expired</button></div>
+    <div id="price-fields" class="dialog-fields"><label>New asking price (₹)<input name="new_ask" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?"></label><p class="muted">Only changes the listed price, not your cash balance.</p></div>
+    <div id="settlement-fields" class="dialog-fields" hidden><label>Units sold<input name="settled_units" type="number" min="1" step="1"></label><label>Actual sale price per unit (₹)<input name="unit_revenue" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,2})?"></label><label>Total fees (₹)<input name="fees" inputmode="decimal" value="0.00" pattern="[0-9]+([.][0-9]{1,2})?"></label><p class="muted">Record a completed simulated sale. Net proceeds return to your budget.</p></div>
+    <div id="expiry-fields" hidden><p class="disclosure">After the travel date, write off remaining stock at its buy cost. Record known sales first.</p></div>
+    <label>Reason / reference<input name="reason" maxlength="180" required placeholder="Why are you making this change?"></label>
+    <p id="dialog-error" class="notice error" hidden role="alert"></p>
+    <div class="approval-bar"><button type="button" id="dialog-cancel" class="secondary">Cancel</button><button type="submit" id="dialog-submit" class="primary">Confirm</button></div>
+  </form>
+</dialog>
+</body>
+</html>

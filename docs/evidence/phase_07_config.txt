@@ -1,9 +1,0 @@
-{
-  "status": "valid",
-  "phase": 7,
-  "currency": "USD",
-  "budget": "1000000",
-  "stop_loss_target": "100000",
-  "config_hash": "b9be428cbfab4ea7a8c9642af4664cb473818037c7ca06bda109aa9744c94087",
-  "note": "Configuration validated; optimizer and playbook run offline on verified artifacts; API not ready."
-}

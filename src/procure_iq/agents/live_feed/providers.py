@@ -1,4 +1,4 @@
-"""Documented PredictHQ and Open-Meteo adapters; input contract validation."""
+"""PredictHQ event adapter; input contract validation."""
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 
@@ -8,7 +8,6 @@ from procure_iq.agents.live_feed.http import ProviderError, get_json
 EVENT_CATEGORIES=("conferences","expos","concerts","festivals","performing-arts","community",
                   "sports","public-holidays","observances","academic")
 EVENT_REF="https://docs.predicthq.com/api/events/search-events"
-WEATHER_REF="https://open-meteo.com/en/docs"
 
 
 @dataclass
@@ -86,45 +85,3 @@ def fetch_events(city, settings, now, token, *, request=get_json):
         if page+1==settings.event_max_pages:
             partial=True
     return FetchResult(list(records.values()),partial or rejected>0,rejected)
-
-
-def fetch_weather(city, settings, now, mode, key=None, *, request=get_json):
-    center=settings.cities[city]
-    params={"latitude":center.latitude,"longitude":center.longitude,
-            "timezone":"Asia/Kolkata","forecast_days":settings.weather_days,
-            "daily":"weather_code,precipitation_sum,wind_gusts_10m_max",
-            "precipitation_unit":"mm","wind_speed_unit":"kmh"}
-    if mode=="commercial":
-        params["apikey"]=key
-    data=request("weather_"+mode,params,{},settings)
-    daily,units=data.get("daily"),data.get("daily_units")
-    names=("time","weather_code","precipitation_sum","wind_gusts_10m_max")
-    if (not isinstance(daily,dict) or not isinstance(units,dict)
-            or units.get("precipitation_sum")!="mm" or units.get("wind_gusts_10m_max")!="km/h"
-            or any(not isinstance(daily.get(n),list) for n in names)):
-        raise ProviderError("invalid Open-Meteo daily schema or units")
-    length=len(daily["time"])
-    if length==0 or length>settings.weather_days or any(len(daily[n])!=length for n in names):
-        raise ProviderError("invalid Open-Meteo daily array lengths")
-    if data.get("utc_offset_seconds")!=19800:
-        raise ProviderError("unexpected Open-Meteo timezone offset")
-    today=now.astimezone(IST).date()
-    records=[]
-    rejected=0
-    seen=set()
-    for d,code,rain,gust in zip(*(daily[n] for n in names),strict=True):
-        try:
-            day=date.fromisoformat(d)
-            if day in seen or not today<=day<today+timedelta(days=settings.weather_days):
-                raise ValueError("duplicate or out-of-range day")
-            seen.add(day)
-            heavy=float(rain)>=settings.rain_review_mm or float(gust)>=settings.gust_review_kmh or int(code) in (95,96,99)
-            records.append(Signal(provider="weather",source_id=f"{city}:{day}",city=city,
-                title="Daily weather forecast",category="weather",starts=day,ends=day,
-                priority="weather_review" if heavy else "monitor",
-                reason="Weather forecast meets illustrative review rule; not an official warning." if heavy
-                       else "Weather forecast below illustrative review thresholds.",
-                weather_code=code,precipitation_mm=rain,gust_kmh=gust,source_reference=WEATHER_REF))
-        except (ValueError,TypeError,OverflowError):
-            rejected+=1
-    return FetchResult(records,length!=settings.weather_days or rejected>0,rejected)

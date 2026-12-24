@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "provenance": "illustrative_INR_native_simulation_not_supplier_quotes",
+  "lot_sizes": [5, 10, 20],
+  "max_positions": 12,
+  "city_cap_pct": 35,
+  "supplier_cap_pct": 25,
+  "type_cap_pct": 75,
+  "fees_pct": 3,
+  "risk_profiles": {
+    "conservative": {"limit_pct": 5, "penalty": 2},
+    "balanced": {"limit_pct": 10, "penalty": 1},
+    "aggressive": {"limit_pct": 20, "penalty": 0.5}
+  },
+  "hotel_cost_rupees": [1800, 4200],
+  "flight_cost_rupees": [2600, 6200],
+  "gross_quote_markup_pct": [120, 145],
+  "base_addressable_units": [16, 34],
+  "proxy_clamp_pct": [80, 120],
+  "scenario_demand_factors_pct": [15, 35, 48, 58, 66, 73, 80, 86, 92, 97, 103, 108, 112, 117, 122, 128, 135, 142, 150, 160],
+  "scenario_price_factors_pct": [65, 75, 82, 86, 89, 92, 94, 96, 98, 100, 100, 101, 103, 104, 106, 108, 110, 112, 115, 120],
+  "scenario_cancellation_pct": [22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 10, 9, 9, 8, 8, 7, 6, 5, 5, 4],
+  "lead_spread_pct_per_30_days": 2,
+  "lead_spread_max_pct": 20,
+  "solver_time_seconds": 5
+}

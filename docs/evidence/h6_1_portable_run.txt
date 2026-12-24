@@ -1,0 +1,6 @@
+H1/H2 binding: verified_portable_content
+yearly: buy_none=0.00 INR, seasonal_greedy=233,074.35 INR, simulation=78,272.02 INR, history_ml=180,418.55 INR
+quarterly: buy_none=0.00 INR, seasonal_greedy=272,727.39 INR, simulation=190,102.97 INR, history_ml=266,611.36 INR
+monthly: buy_none=0.00 INR, seasonal_greedy=112,172.25 INR, simulation=271,786.34 INR, history_ml=11,219.33 INR
+weekly: buy_none=0.00 INR, seasonal_greedy=0.00 INR, simulation=284,305.71 INR, history_ml=0.00 INR
+Report: /tmp/h6-portable-report.json

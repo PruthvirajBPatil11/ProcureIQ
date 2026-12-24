@@ -1,9 +1,0 @@
-{
-  "status": "verified",
-  "plan_id": "9da2f4b2ac2f432efe65e990dc245aae2ec610b36cef875dcf7c2fddf03ebcb4",
-  "files": 3,
-  "plan_count": 7,
-  "snapshot_rows": 630,
-  "deep_verified": true,
-  "optimality_rechecked": false
-}

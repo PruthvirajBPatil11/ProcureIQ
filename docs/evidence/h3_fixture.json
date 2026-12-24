@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-23T08:00:00+00:00",
+  "budget_paise": 100000000,
+  "candidate_count": 5,
+  "capital_paise": 7657945,
+  "city": "Chandigarh",
+  "cvar_paise": 2387436,
+  "eligible_option_count": 14,
+  "event_matches": 1,
+  "execution_authorized": false,
+  "expected_contribution_paise": 3022609,
+  "focus_date": "2027-01-28",
+  "no_event_cvar_paise": 2387436,
+  "no_event_same_lots_expected_contribution_paise": 3022609,
+  "provenance": "offline synthetic provider fixture, not a live event or commercial result",
+  "ranked_opportunity_count": 5,
+  "selected": [
+    {
+      "event_uplift_pct": 10,
+      "opportunity_rank": 1,
+      "product": "Simulated Delhi \u2192 Chandigarh seat",
+      "stockout_probability": 0.615668,
+      "units": 5
+    },
+    {
+      "event_uplift_pct": 10,
+      "opportunity_rank": 2,
+      "product": "Simulated Mumbai \u2192 Chandigarh seat",
+      "stockout_probability": 0.458408,
+      "units": 5
+    },
+    {
+      "event_uplift_pct": 10,
+      "opportunity_rank": 3,
+      "product": "JW Marriott Hotel Chandigarh \u00b7 room-night",
+      "stockout_probability": 0.043285,
+      "units": 5
+    }
+  ],
+  "selected_lots": 3,
+  "simulated_approval_verified": true,
+  "solver_status": "optimal_within_gap"
+}

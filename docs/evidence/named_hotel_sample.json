@@ -1,0 +1,121 @@
+{
+  "verification": "isolated simulation; no external provider credentials used",
+  "catalog_count": 45,
+  "solver_status": "optimal_within_gap",
+  "metrics": {
+    "capital_paise": 3630000,
+    "remaining_budget_paise": 96370000,
+    "expected_contribution_paise": 1176065,
+    "cvar_paise": 843827,
+    "risk_limit_paise": 10000000,
+    "worst_loss_paise": 1687653,
+    "scenario_profits_paise": [
+      -1687653,
+      105285,
+      453910,
+      653120,
+      802535,
+      951950,
+      1051555,
+      1151165,
+      1250765,
+      1350385,
+      1350385,
+      1400185,
+      1499785,
+      1549590,
+      1649200,
+      1748805,
+      1848420,
+      1948025,
+      2097435,
+      2346455
+    ],
+    "position_count": 2,
+    "exposure": [
+      {
+        "group": "city_cap_pct",
+        "name": "Goa",
+        "capital_paise": 3630000,
+        "limit_paise": 35000000
+      },
+      {
+        "group": "supplier_cap_pct",
+        "name": "Simulated: Ginger Madgaon, City Center",
+        "capital_paise": 1310500,
+        "limit_paise": 25000000
+      },
+      {
+        "group": "supplier_cap_pct",
+        "name": "Simulation Flight Goa 3",
+        "capital_paise": 2319500,
+        "limit_paise": 25000000
+      },
+      {
+        "group": "type_cap_pct",
+        "name": "flight",
+        "capital_paise": 2319500,
+        "limit_paise": 75000000
+      },
+      {
+        "group": "type_cap_pct",
+        "name": "hotel",
+        "capital_paise": 1310500,
+        "limit_paise": 75000000
+      }
+    ],
+    "objective_paise": 332238
+  },
+  "positions": [
+    {
+      "product": "Simulated Delhi → Goa seat",
+      "service_date": "2026-12-25",
+      "units": 5,
+      "capital_paise": 2319500,
+      "explanation": [
+        {
+          "section": "season",
+          "text": "December falls within the recommended travel season for Goa (Nov–Mar), based on state/destination visitor guidance from NITI Aayog. The historical route passenger traffic index is 116.7 (100 = usual average; 16.7% above average). This is a travel proxy, not property occupancy or a flight-booking forecast."
+        },
+        {
+          "section": "festival",
+          "text": "Christmas (2026-12-25; fixed calendar date; overlapping; national calendar; local celebration not confirmed). New Year's Eve (2026-12-31; fixed calendar date; same month, different date; national calendar; local celebration not confirmed). Review potential demand before buying; event-driven demand increases have not been measured or added to the forecast."
+        },
+        {
+          "section": "economics",
+          "text": "Buy 5 units at ₹4,639.00 each (₹23,195.00 total). Across 20 assumed scenarios, the model averages 4.9 sold units and ₹7,201.31 net contribution. Modeled net selling price spans ₹4,094.84–₹7,559.71; all offer numbers are simulated."
+        },
+        {
+          "section": "risk",
+          "text": "Worst modeled loss on this lot: ₹10,910.48. The portfolio is checked against its budget, concentration and modeled downside limits. Actual losses can exceed these scenarios."
+        }
+      ]
+    },
+    {
+      "product": "Ginger Madgaon, City Center · room-night",
+      "service_date": "2026-12-25",
+      "units": 5,
+      "capital_paise": 1310500,
+      "explanation": [
+        {
+          "section": "season",
+          "text": "December falls within the recommended travel season for Goa (Nov–Mar), based on state/destination visitor guidance from NITI Aayog. The historical city air arrivals index is 113.8 (100 = usual average; 13.8% above average). This is a travel proxy, not property occupancy or a flight-booking forecast."
+        },
+        {
+          "section": "festival",
+          "text": "Christmas (2026-12-25; fixed calendar date; overlapping; national calendar; local celebration not confirmed). New Year's Eve (2026-12-31; fixed calendar date; same month, different date; national calendar; local celebration not confirmed). Review potential demand before buying; event-driven demand increases have not been measured or added to the forecast."
+        },
+        {
+          "section": "economics",
+          "text": "Buy 5 units at ₹2,621.00 each (₹13,105.00 total). Across 20 assumed scenarios, the model averages 4.9 sold units and ₹4,559.34 net contribution. Modeled net selling price spans ₹2,379.65–₹4,393.20; all offer numbers are simulated."
+        },
+        {
+          "section": "risk",
+          "text": "Worst modeled loss on this lot: ₹5,966.05. The portfolio is checked against its budget, concentration and modeled downside limits. Actual losses can exceed these scenarios. This demo is not connected to the named hotel and has no verified TBO contract; confirm inventory and rates independently."
+        }
+      ]
+    }
+  ],
+  "ledger_verified": "verified",
+  "execution_authorized": false
+}

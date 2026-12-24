@@ -1,0 +1,8 @@
+H7 verification environment
+Python 3.12 source regression: passed 111 unittest tests on Linux.
+Loopback Uvicorn HTTP integration and restart drill: passed, isolated temporary state.
+Node JavaScript syntax check: passed.
+Compose and GitHub Actions YAML syntax parsed successfully.
+Docker engine/target container runtime and browser visual acceptance: not exercised in this workspace.
+Windows native tests and CI workflow: configured; target execution remains pending.
+No real TBO bookings or external supplier transactions used.

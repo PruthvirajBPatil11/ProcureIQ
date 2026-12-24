@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "restart_verified": true,
+  "backup_verified": true,
+  "backup_sha256": "a4e0238d14050835f4427a397874d3de4dd658d648bfe703c81037128732df3d",
+  "operations_status": "ready",
+  "metrics_verified": true,
+  "historical_reference_verified": true,
+  "http_server": "uvicorn",
+  "markets": 15,
+  "upcoming_signals": 12,
+  "approved_lots": 2,
+  "capital_paise": 3191000,
+  "remaining_cash_paise": 7304000,
+  "realized_paise": 67000,
+  "verified_entries": 5,
+  "legacy_route": "404",
+  "provider_calls": false,
+  "execution_authorized": false
+}

@@ -1,0 +1,46 @@
+hotel_id,city,hotel_name,locality,source_url,source_checked_on
+bengaluru-01,Bengaluru,"Keys Select by Lemon Tree Hotels, Hosur Road",Hosur Road,https://www.lemontreehotels.com/bengaluru-hotels,2026-12-20
+bengaluru-02,Bengaluru,"Lemon Tree Hotel, Whitefield, Bengaluru",Whitefield,https://www.lemontreehotels.com/bengaluru-hotels,2026-12-20
+bengaluru-03,Bengaluru,"Lemon Tree Premier, Ulsoor Lake, Bengaluru",Ulsoor Lake,https://www.lemontreehotels.com/bengaluru-hotels,2026-12-20
+mumbai-01,Mumbai,"Aurika, Mumbai International Airport",Airport area,https://blog.lemontreehotels.com/new-year-2027-hotels-delhi-mumbai,2026-12-20
+mumbai-02,Mumbai,"Lemon Tree Premier, Mumbai International Airport",Andheri East,https://blog.lemontreehotels.com/new-year-2027-hotels-delhi-mumbai,2026-12-20
+mumbai-03,Mumbai,"Lemon Tree Hotel, Kalina BKC",Kalina,https://blog.lemontreehotels.com/new-year-2027-hotels-delhi-mumbai,2026-12-20
+delhi-01,Delhi,"Ginger Delhi, Chanakyapuri",Chanakyapuri,https://www.gingerhotels.com/destinations/hotels-in-new-delhi,2026-12-20
+delhi-02,Delhi,Ginger East Delhi,Vivek Vihar,https://www.gingerhotels.com/destinations/hotels-in-new-delhi,2026-12-20
+delhi-03,Delhi,"Lemon Tree Premier, Delhi Airport",Aerocity,https://blog.lemontreehotels.com/new-year-2027-hotels-delhi-mumbai,2026-12-20
+hyderabad-01,Hyderabad,"Lemon Tree Premier, HITEC City, Hyderabad",HITEC City,https://www.lemontreehotels.com/hyderabad-hotel,2026-12-20
+hyderabad-02,Hyderabad,"Lemon Tree Hotel, Gachibowli, Hyderabad",Gachibowli,https://www.lemontreehotels.com/hyderabad-hotel,2026-12-20
+hyderabad-03,Hyderabad,"Lemon Tree Hotel, Banjara Hills, Hyderabad",Banjara Hills,https://www.lemontreehotels.com/hyderabad-hotel,2026-12-20
+chennai-01,Chennai,"Ginger Chennai, OMR",Navalur,https://www.gingerhotels.com/destinations/hotels-in-chennai,2026-12-20
+chennai-02,Chennai,"Ginger Chennai, IITM",Tharamani,https://www.gingerhotels.com/destinations/hotels-in-chennai,2026-12-20
+chennai-03,Chennai,"Ginger Chennai, Vadapalani",Vadapalani,https://www.gingerhotels.com/destinations/hotels-in-chennai,2026-12-20
+kolkata-01,Kolkata,"Raajkutir, Kolkata - IHCL SeleQtions",Kankurgachi,https://www.tajhotels.com/en-in/destination/hotels-in-kolkata,2026-12-20
+kolkata-02,Kolkata,"Vivanta Kolkata, EM Bypass",Rajdanga,https://www.tajhotels.com/en-in/destination/hotels-in-kolkata,2026-12-20
+kolkata-03,Kolkata,ibis Kolkata Rajarhat,Rajarhat,https://all.accor.com/hotel/9115/index.en.shtml,2026-12-20
+pune-01,Pune,Novotel Pune Nagar Road,Nagar Road,https://all.accor.com/a/en/destination/city/hotels-pune-v178276/eco-certified.html,2026-12-20
+pune-02,Pune,ibis Pune Viman Nagar,Viman Nagar,https://all.accor.com/a/en/destination/city/hotels-pune-v178276/eco-certified.html,2026-12-20
+pune-03,Pune,ibis Pune Hinjewadi,Hinjewadi,https://all.accor.com/a/en/destination/city/hotels-pune-v178276/eco-certified.html,2026-12-20
+goa-01,Goa,"Ginger Goa, Candolim",Candolim,https://www.gingerhotels.com/destinations/hotels-in-goa,2026-12-20
+goa-02,Goa,"Ginger Goa, Arpora",Arpora,https://www.gingerhotels.com/destinations/hotels-in-goa,2026-12-20
+goa-03,Goa,"Ginger Madgaon, City Center",Margao,https://www.gingerhotels.com/destinations/hotels-in-goa,2026-12-20
+jaipur-01,Jaipur,ibis Jaipur City Centre,Civil Lines area,https://all.accor.com/a/en/destination/city/hotels-jaipur-v5212.html,2026-12-20
+jaipur-02,Jaipur,Novotel Jaipur Convention Centre,Jaipur Convention Centre area,https://all.accor.com/a/en/destination/city/hotels-jaipur-v5212.html,2026-12-20
+jaipur-03,Jaipur,Raffles Jaipur,Jaipur market,https://all.accor.com/a/en/destination/city/hotels-jaipur-v5212.html,2026-12-20
+ahmedabad-01,Ahmedabad,"Ginger Ahmedabad, Kristar",Thaltej,https://www.gingerhotels.com/destinations/hotels-in-ahmedabad,2026-12-20
+ahmedabad-02,Ahmedabad,Ginger Ahmedabad (Satellite),Satellite,https://www.gingerhotels.com/destinations/hotels-in-ahmedabad,2026-12-20
+ahmedabad-03,Ahmedabad,Ginger Ahmedabad (RTO Circle),RTO Circle,https://www.gingerhotels.com/destinations/hotels-in-ahmedabad,2026-12-20
+kochi-01,Kochi,"Taj Malabar Resort & Spa, Cochin",Willingdon Island,https://www.tajhotels.com/en-in/destination/hotels-in-cochin,2026-12-20
+kochi-02,Kochi,"Vivanta Ernakulam, Marine Drive",Marine Drive,https://www.tajhotels.com/en-in/destination/hotels-in-cochin,2026-12-20
+kochi-03,Kochi,"Ginger Kochi, Kalamassery",South Kalamassery,https://www.tajhotels.com/en-in/destination/hotels-in-cochin,2026-12-20
+lucknow-01,Lucknow,"The Fern Lucknow City Center, Series by Marriott",Central Lucknow,https://www.marriott.com/en-us/destinations/india/lucknow.mi,2026-12-20
+lucknow-02,Lucknow,Renaissance Lucknow Hotel,Gomti Nagar,https://www.marriott.com/en-us/destinations/india/lucknow.mi,2026-12-20
+lucknow-03,Lucknow,Fairfield by Marriott Lucknow,Gomti Nagar,https://www.marriott.com/en-us/destinations/india/lucknow.mi,2026-12-20
+chandigarh-01,Chandigarh,Taj Chandigarh,Sector 17A,https://www.tajhotels.com/en-in/destination/hotels-in-chandigarh,2026-12-20
+chandigarh-02,Chandigarh,"Lemon Tree Hotel, Chandigarh",Industrial Area Phase I,https://www.lemontreehotels.com/lemon-tree-hotel/chandigarh/hotel-chandigarh,2026-12-20
+chandigarh-03,Chandigarh,JW Marriott Hotel Chandigarh,Sector 35,https://www.marriott.com/en-us/hotels/ixcjw-jw-marriott-hotel-chandigarh/overview/,2026-12-20
+indore-01,Indore,Ginger Indore,Chhoti Khajrani,https://www.gingerhotels.com/destinations/hotels-in-indore,2026-12-20
+indore-02,Indore,"Ginger Indore, Nipania",Nipania,https://www.gingerhotels.com/destinations/hotels-in-indore,2026-12-20
+indore-03,Indore,"Lemon Tree Hotel, Indore",RNT Marg,https://www.lemontreehotels.com/lemon-tree-hotel/indore/hotel-indore,2026-12-20
+bhubaneswar-01,Bhubaneswar,"The Crown, Bhubaneswar - IHCL SeleQtions",Nayapalli,https://www.tajhotels.com/en-in/destination/hotels-in-bhubaneswar,2026-12-20
+bhubaneswar-02,Bhubaneswar,"Vivanta Bhubaneswar, DN Square",Patrapada,https://www.tajhotels.com/en-in/destination/hotels-in-bhubaneswar,2026-12-20
+bhubaneswar-03,Bhubaneswar,Ginger Bhubaneswar,Jayadev Vihar,https://www.tajhotels.com/en-in/destination/hotels-in-bhubaneswar,2026-12-20

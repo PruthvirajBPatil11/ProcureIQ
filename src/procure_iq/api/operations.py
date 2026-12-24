@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import ipaddress
 import logging
+import os
 import re
 import sys
 from threading import Lock
@@ -16,7 +17,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 MAX_BODY = 4096
-PLAN_LIMIT = 5
+PLAN_LIMIT = 0  # Local planner: unlimited plan requests by default.
 FAILURE_LIMIT = 20
 WINDOW = 60
 LOG = logging.getLogger("procure_iq.audit")
@@ -32,18 +33,17 @@ def configure_audit():
 
 
 def route_label(path):
-    if path in ("/","/health","/ready","/metrics","/docs","/redoc","/openapi.json","/docs/oauth2-redirect",
-                "/api/v1/status","/api/v1/opportunities","/api/v1/forecasts","/api/v1/explanations/opportunity",
-                "/api/v1/plans","/api/v1/live-events","/api/v1/events"):
+    if path in ("/","/health","/ready","/metrics","/api/v2/operations","/api/v2/validation"):
         return path
+    if path in ("/manager", "/api/v2/summary", "/api/v2/inventory", "/api/v2/audit",
+                "/api/v2/hotel-catalog", "/api/v2/signals", "/api/v2/calendar", "/api/v2/market-context", "/api/v2/live-context", "/api/v2/buying/plans", "/api/v2/budget", "/api/v2/verify", "/api/v2/performance"):
+        return path
+    if re.fullmatch(r"/api/v2/buying/plans/[^/]+(/approve|/explain)?", path):
+        return "/api/v2/buying/plans/{plan_id}"+("/"+path.rsplit("/",1)[1] if path.endswith(("/approve","/explain")) else "")
+    if re.fullmatch(r"/api/v2/inventory/[^/]+/(price|settlements|expire)", path):
+        return "/api/v2/inventory/{lot_id}/"+path.rsplit("/",1)[1]
     if path.startswith("/assets/"):
         return "/assets/{file}"
-    if re.fullmatch(r"/api/v1/plans/[^/]+/playbook\.pdf",path):
-        return "/api/v1/plans/{run_id}/playbook.pdf"
-    if re.fullmatch(r"/api/v1/plans/[^/]+",path):
-        return "/api/v1/plans/{run_id}"
-    if re.fullmatch(r"/api/v1/replays/[^/]+",path):
-        return "/api/v1/replays/{scenario}"
     return "other"
 
 
@@ -96,7 +96,12 @@ class OperationsMiddleware:
     def __init__(self, app, access, telemetry, test_mode=False):
         self.app, self.access, self.telemetry = app, access, telemetry
         self.test_mode = test_mode
-        self.plans = Limiter(PLAN_LIMIT)
+        # A zero limit disables only purchase-plan throttling. Authentication,
+        # request size, role checks and concurrency controls are unchanged.
+        configured_limit = int(os.environ.get("PROCURE_IQ_PLAN_LIMIT", str(PLAN_LIMIT)))
+        if not 0 <= configured_limit <= 1000:
+            raise ValueError("PROCURE_IQ_PLAN_LIMIT must be between 0 and 1000")
+        self.plans = Limiter(configured_limit) if configured_limit else None
         self.failures = Limiter(FAILURE_LIMIT)
 
     async def __call__(self, scope, receive, send):
@@ -179,7 +184,7 @@ class OperationsMiddleware:
                         break
                 if len(body)!=declared:
                     return await reject(400,"Content-Length mismatch.")
-                if self.access.mode=="required" and path=="/api/v1/plans" and not self.plans.allow():
+                if self.access.mode=="required" and path == "/api/v2/buying/plans" and self.plans is not None and not self.plans.allow():
                     return await reject(429,"Plan request limit reached.",{"Retry-After":str(WINDOW)})
                 replayed = False
                 async def replay():

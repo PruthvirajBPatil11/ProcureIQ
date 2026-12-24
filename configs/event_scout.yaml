@@ -1,7 +1,0 @@
-# Review policy, not estimated event probabilities or new demand forecasts.
-lookahead_days: 45
-surge_demand_ratio: 1.5
-surge_price_ratio: 1.2
-disruption_demand_ratio: 0.75
-disruption_price_ratio: 0.9
-preview_rows: 8

@@ -1,0 +1,9 @@
+ml weekly candidates 150 positions 5 capital 73525.0 expected 23246.21 cvar 9538.97 optimal_within_gap seconds 6.83
+ml monthly candidates 300 positions 5 capital 90315.0 expected 29049.44 cvar 9968.89 optimal_within_gap seconds 0.54
+ml quarterly candidates 450 positions 5 capital 90315.0 expected 29049.44 cvar 9968.89 optimal_within_gap seconds 0.71
+ml yearly candidates 1310 positions 5 capital 90315.0 expected 29049.44 cvar 9968.89 optimal_within_gap seconds 2.73
+simulation weekly candidates 150 positions 3 capital 59605.0 expected 17403.89 cvar 9269.84 optimal_within_gap seconds 0.31
+simulation monthly candidates 300 positions 3 capital 56545.0 expected 18640.99 cvar 9873.28 optimal_within_gap seconds 0.49
+simulation quarterly candidates 450 positions 3 capital 56545.0 expected 18640.99 cvar 9873.28 optimal_within_gap seconds 0.68
+simulation yearly candidates 1310 positions 3 capital 56545.0 expected 18640.99 cvar 9873.28 optimal_within_gap seconds 2.45
+All eight drafts passed budget and modeled CVaR checks; no purchases recorded.

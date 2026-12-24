@@ -1,0 +1,10 @@
+{
+  "status": "reconciled",
+  "strategies": 4,
+  "horizons": 4,
+  "cohorts_per_horizon": 9,
+  "decision_records": 144,
+  "settled_lots": 247,
+  "commercial_validated": false,
+  "execution_authorized": false
+}

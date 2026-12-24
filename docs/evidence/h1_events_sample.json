@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "booking": 2897,
+    "cancellation": 162,
+    "capacity_rejected_searches": 224,
+    "search": 22868
+  },
+  "dataset_manifest_sha256": "ed3f8429dbadc2306fa6c3cdb2116f27781da18a2fcc21e0532d1cdeec25d8bd",
+  "event_rows": 25927,
+  "note": "Reconstructed individual synthetic events, no personal/customer data; full export may be large.",
+  "ordering": "service-date/product/checkpoint/sequence; events within interval; cancel before new bookings",
+  "provenance": "synthetic_commercial_history_not_tbo",
+  "service_end": "2026-01-01",
+  "service_start": "2026-01-01",
+  "sha256": "6c4d7303d9d48f10467bdc4e8f45771fe24aec7876a5430ce25f6b14384876ce",
+  "status": "generated_and_reconciled",
+  "timestamp_timezone": "UTC"
+}

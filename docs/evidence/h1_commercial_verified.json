@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "checkpoints": 572355,
+    "outcomes": 81765,
+    "test_outcomes": 9717,
+    "train_outcomes": 57749,
+    "validation_outcomes": 14299
+  },
+  "products": 79,
+  "provenance": "synthetic_commercial_history_not_tbo",
+  "schema_version": 1,
+  "status": "verified",
+  "totals": {
+    "booking_requests": 2788563,
+    "bookings": 2633914,
+    "cancellations": 156726,
+    "capacity_rejections": 154649,
+    "ever_sold_out": 19207,
+    "final_confirmed": 2477188,
+    "searches": 19654903,
+    "sold_out_checkpoints": 39855
+  }
+}
