@@ -1,12 +1,25 @@
-.venv/
-__pycache__/
-.pytest_cache/
-*.egg-info/
+# Private environment, authentication and application state
 .env
+.env.*
+!.env.example
 .private/
 data/
 migration/
+*.sqlite3*
+
+# Virtual environments, dependencies and local caches
+.venv*/
+venv/
 wheelhouse/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging and generated builds
 dist/
 build/
-*.sqlite3*

@@ -1,138 +1,262 @@
-# H7.3 — Simplified manager buying workflow (current)
-
-The Buying page exposes only period, INR budget, destination and risk preference. Every manager-generated plan automatically runs History-based ML, mock supplier quote/timing/price optimization, the bounded event-sensitivity assessment and whole-portfolio risk checks. An eligible fresh event may add up to 10% assumed favorable-scenario demand; the no-event gate still applies. Earlier engines are retained in the technical API and historical comparison, not offered as manager controls. The purchase cards retain full verified reasoning, quote expiry and suggested gross asking price. No-buy and watchlist-only outcomes are legitimate. Explicit simulated purchase approval is mandatory. No model retraining, data changes or real execution.
-
-The preceding phase notes below describe their historical release behavior.
-
-# H7 — Manager operations and final pilot verification
-
-**Merge-only update to H6/H6.1.** Preserves the five-page interface, all demand engines, quote/risk controls, historical data, state and credentials. Adds verified online ledger backup and offline verification, operational component status, protected metrics, bounded container logs, H6 reference (collapsed under Performance & Insights), expanded cross-platform CI and restart/backup acceptance. See [production pilot runbook](docs/PRODUCTION_RUNBOOK.md). No real supplier execution or commercial validation. H7 Docker startup and browser review must be verified locally.
-
-# H6 — Held-out historical procurement replay
-
-**Merge-only offline validation update to H5.** Compare buy-none, historical seasonal greedy, original simulator (neutral historical index), and History-based ML on identical synthetic held-out service dates at four leads. Retains H4 quote/lot/price checks, H5 cash/exposure/risk controls, reconstructs point-in-time features and independently settles simulated inventory. No dashboard or ledger changes, no automatic purchases, no new packages. Run `python scripts/replay_procurement.py`; see [H6 replay methodology and limitations](docs/HISTORICAL_REPLAY.md). No claim of commercial performance.
-
-# H5 — Whole portfolio and existing inventory risk
-
-**Merge-only update to H4.** All new purchase plans now include every open inventory lot, even outside the selected city and horizon. The solver keeps existing new-budget/exposure limits, adds combined no-event CVaR and severe-stress limits, blocks preexisting breaches and independently revalidates the portfolio at approval. No new dependencies, dataset generation, schema change or real supplier transactions. Existing approved receipts remain readable; regenerate drafts made before H5. See [H5 design and run instructions](docs/PORTFOLIO_RISK.md).
-
-# H4 — Supplier quotes, timing and selling price intelligence
-
-**Merge-only update for H3.** The Buying page enables mock supplier quotes, lot/expiry checks, three bounded gross selling-price alternatives, a no-event acquisition ceiling, and a buy-now versus conditional wait watchlist. Earlier ML, H2, original simulation and H3 optional event sensitivity remain available. Confirmed simulated purchases use the chosen quote and recommended ask; no real transaction or automatic supplier repricing. No new dependencies or data generation. See [H4 design and instructions](docs/SUPPLIER_TIMING_PRICING.md).
-
-# H3 — Opportunity ranking and live-event sensitivity
-
-**Merge-only update for H2.** Buying now ranks product/date opportunities by expected return, downside and synthetic-trained scarcity, with historical quote headroom as a penalty, not real availability. A separate, off-by-default History-based ML checkbox can test up to 10% provisional demand upside from fresh, exact matched provider events. Unchanged adverse scenarios, no-event risk-adjusted gates, source revalidation and an independent approval audit keep the workflow simulated. No new dependencies, models, or dataset downloads. See [H3 design and run instructions](docs/OPPORTUNITY_INTELLIGENCE.md).
-
-# H2 — History-based probabilistic demand forecasting
-
-**Merge-only update.** The Buying page now defaults to **History-based ML (demo)**. Earlier ML and Original simulation remain available. The new model uses H1 archived synthetic commercial records: booking/search patterns, look-to-book, cancellation/stockout signals, indicative prices and calendar features. It returns demand and price quantiles, an indicative procurement cost, a cancellation proxy and a future stockout/blocked-demand score. All models still feed the same INR portfolio constraints and manual simulated approval. No retraining or new runtime dependencies are needed.
-
-Read [H2 design and results](docs/ADVANCED_FORECASTING.md). This is a synthetic-trained forecast, not live TBO demand or supplier availability. A plan may correctly be empty. Do not delete your old files, database, credentials or Docker volumes.
-
-# H1 — Hackathon commercial data foundation
-
-This merge-only update adds verified synthetic commercial history with searches, booking requests, cancellations, sold-out observations, retail prices and mock supplier quotes for the existing 15 markets. It also supports deterministic individual synthetic event exports. H1 itself left the Buying UI and models unchanged; H2 now adds a separate forecasting engine. Read [the completion plan](docs/HACKATHON_COMPLETION_PLAN.md) and [the commercial history guide](docs/COMMERCIAL_HISTORY.md).
-
-Verify the H1 data with `python scripts/commercial_history.py verify`; if you used the small local-generator patch, follow docs/H1_LOCAL_GENERATOR.md to generate it first. H2's pre-trained artifact can run without regenerating H1. No real supplier or TBO commercial records are included.
-
-# ML forecasting update — Clean Manager
-
-**Merge-only patch for the existing named-hotels/Groq clean manager project.** No old Phase 0–14 dependencies or extra pages. Keep your existing Docker Compose, .env, .git, state and volumes. The earlier ML remains selectable; choose **Original simulation** to use the original forecasting rules. All modes use the same risk optimizer, audit and confirmation controls.
-
-After copying the patch into the existing clean folder, run `docker compose up -d --build`. No additional training or packages are required to use the bundled model.
-
-See [the ML model guide](docs/ML_FORECASTING.md) for the dataset, training parameters, held-out metrics, reproducible retraining and limitations.
-
-# Named hotel catalog and Groq explanation update
-
-This update retains the five manager pages, INR, existing SQLite accounts and manual confirmation. It replaces generic hotel offers with 45 preselected, real named properties (three per market), expands calendar-based travel-date choices, and provides a plain-language explanation for every new proposed purchase.
-
-**Run:** copy the ZIP contents into the existing clean project. Keep your existing `.env`, `.git`, `wheelhouse/`, local state, and Docker volumes. Add the following optional lines to `.env` (do not commit the key):
-
-```dotenv
-GROQ_API_KEY=
-GROQ_MODEL=llama-3.3-70b-versatile
-PROCURE_IQ_PORT=8000
-```
-
-If the previous project is already using port 8000, set `PROCURE_IQ_PORT=8001`. Keep the PredictHQ token if configured. Start/rebuild with `docker compose up -d --build`. See [catalog and explanation design](docs/NAMED_HOTELS_AND_GROQ.md) for provenance, limitations, and test guidance.
-
 # ProcureIQ
 
-**A manager-first travel procurement workspace.** One application, five pages, INR throughout.
+**Data-driven travel inventory procurement for the TBO VoyageHack challenge.**
 
-This is a **standalone replacement**, not another overlay. It does not use the old USD artifact pipeline, historical replay dashboard, old simulations, optional LLM server, or old phase CLI. Do not merge it into the old folder.
+ProcureIQ helps a travel procurement manager decide which hotel room-nights and flight seats to pre-buy, how many to buy, when to buy them, and how much to pay. It combines historical demand forecasting, market and event intelligence, supplier-offer evaluation and risk-aware budget allocation in one manager workspace.
 
-## Start (Windows Docker Desktop)
+**Status:** Working, locally deployable decision-support prototype. Commercial booking history and supplier offers are simulated; no real purchases, reservations, payments or supplier price updates are executed.
 
-1. Keep your existing `E:\ProcureIQ` folder as a backup. If its containers are running, stop them from that folder using `docker compose down` (do not use `-v`). If an old Uvicorn terminal still occupies port 8000, stop it with Ctrl+C.
-2. Extract this ZIP to a **new folder** such as `E:\ProcureIQ-Clean`. Open PowerShell in the folder containing `docker-compose.yml`.
-3. Optional: if you want live events, copy `.env.example` to `.env` and privately enter the existing PredictHQ token. Read the provider quota note below. Never put credentials in source control.
-4. Run one command:
+## What it solves
 
-```powershell
-docker compose up -d --build
+Buying inventory too early ties up capital; buying too little can leave potential demand unserved. ProcureIQ evaluates both the opportunity and the downside before recommending a purchase. A manager can set a maximum INR budget, choose a planning period and risk preference, and review the proposed inventory with an explanation before approving a simulated purchase.
+
+| Hackathon objective | How ProcureIQ addresses it |
+| --- | --- |
+| Predict demand | History-based quantile gradient boosting estimates remaining booking requests, prices and cancellation share; a separate classifier estimates future sold-out or blocked-demand signals. |
+| Identify opportunities | Evaluates hotels and flight routes by destination, travel date, scarcity, expected return and risk; highlights seasonal patterns and relevant events. |
+| Optimize investments | Mixed-integer optimization selects feasible quantities within capital, supplier, city and inventory-type limits. It can recommend spending less than the budget. |
+| Maximize profitability | Compares indicative acquisition quotes, feasible lots, buy-now versus wait options and candidate selling prices, accounting for demand response and selling fees. |
+| Manage risk | Evaluates 20 modeled scenarios and separate severe stress cases, includes existing unsold inventory, and independently checks constraints before approval. |
+
+## Quick start
+
+### Requirements
+
+- Git and Docker Desktop (Windows/macOS), or Docker Engine with the Compose plugin (Linux).
+- Internet access on the first build for container images and dependencies, unless a compatible local wheel cache is available.
+- Python 3.12 is needed only for local development, offline evaluation or retraining.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/PruthvirajBPatil11/ProcureIQ.git
+cd ProcureIQ
 ```
 
-Open **http://localhost:8000**. The Home page is the default. No model-training commands, data generation or legacy artifacts are required for inference.
+Already have the latest source? Open a terminal in its root directory (the folder with `docker-compose.yml`).
 
-The first start generates a unique persistent local login, rather than a hardcoded password. Retrieve it once:
+### 2. Configure the environment
+
+On Windows PowerShell:
 
 ```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+On macOS/Linux:
+
+```bash
+test -f .env || cp .env.example .env
+```
+
+The default configuration is sufficient for a local demonstration. Edit `.env` privately if you have authorized API credentials.
+
+| Variable | Purpose |
+| --- | --- |
+| `PROCURE_IQ_PORT` | Local browser port, default `8000`. Set to `8001` if another app uses port 8000. |
+| `PREDICTHQ_TOKEN` | Optional. Enables live event collection, subject to provider access, quota and coverage. |
+| `GROQ_API_KEY` | Optional. Enables rewriting of verified purchase explanations in simpler language. |
+| `GROQ_MODEL` | Model used for optional explanation rewriting (see `.env.example`). |
+| `PROCURE_IQ_PLAN_LIMIT` | Requests per 60 seconds per process. Default `0` means no purchase-plan rate limit; other safeguards remain active. |
+
+Never commit `.env`, passwords, live API keys or local ledger databases.
+
+### 3. Run the application
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Open **[http://localhost:8000](http://localhost:8000)**, or **[http://localhost:8001](http://localhost:8001)** if you configured port 8001.
+
+The API container must be healthy. The `event-worker` container runs separately; the calendar works even when live provider access is unavailable.
+
+### 4. Sign in
+
+```bash
 docker compose exec api python -m procure_iq.cli credentials
 ```
 
-Enter the printed planner username and password into your browser's login prompt. The app is bound to localhost only. Your login and transactions persist through restarts; do not delete the Docker volumes. To stop: `docker compose down`. For status: `docker compose ps`.
+Use the displayed planner username and password in the browser. The first startup creates persistent local credentials; there is no shared default password. Keep these credentials private.
 
-If Docker's PyPI connection is unreliable, copy your already downloaded **Linux Python 3.12** wheelhouse directory from the previous build into this new folder. The Dockerfile attempts that wheelhouse, then uses TLS-verified package downloads if the cache is absent or incomplete. Do not copy a Windows virtual environment. No old Docker image or compose override is required.
+No separate frontend server, model training or historical dataset generation is required for the bundled demonstration.
 
-## The manager's workflow
+### 5. Stop or restart
 
-| Page | What to do |
-|---|---|
-| Home | Set opening budget once. Check available cash, committed inventory cost and unsold rooms/seats. Review upcoming event alerts. |
-| Buying | Pick next week, next month, next 3 months or next year; select city and risk preference, enter budget, and find purchases. History-based ML, mock supplier timing/price optimization, and bounded event sensitivity run automatically. Review the card justification, downside and price/timing, then explicitly confirm the simulated purchase. For a dated event, click Plan to focus on its travel date. A broad or stale event record uses only the selected period. Earlier engines remain for technical evaluation, not manager selection. |
-| Inventory & Pricing | Manage unsold rooms/seats; change asking prices, record completed simulated sales and write off remaining inventory after service date. The app does not operate a real sales channel. |
-| Audit Log | Historical purchases by default; switch filter to see price changes, sales, expiry or the full transaction log. |
-| Performance & Insights | See realized profit/loss, expiry costs and actual net cash receipts. Read market-specific next-purchase suggestions. |
+```bash
+docker compose down
+docker compose up -d
+```
 
-A recommendation **does not spend money**. Confirming the recommendation commits simulated purchase quantities and reduces the available cash. Recorded sales return net proceeds. Asking-price edits are audited but are not sales. Expiry writes off unsold cost. The system learns conservatively from comparable completed optimized purchases when enough evidence exists.
+Named volumes retain inventory, ledger history and credentials. **Do not use `docker compose down -v` on data-bearing installations.** The Compose project name is fixed; copies of the project may share volumes and should not be started together without deliberate isolation.
 
-The map shows the 15 markets; red lines indicate elevated *historical monthly passenger seasonality*, not live flight demand. Orange circles indicate local calendar/provider events to review. Selecting a map city filters the plan. Sources and estimated/unconfirmed dates are labeled.
+## Manager workspace
 
-### Data and live events
+| Page | Workflow |
+| --- | --- |
+| **Home** | Set the opening budget on an empty ledger, view remaining cash, invested cost, unsold inventory and upcoming event alerts. |
+| **Buying** | Choose next week, next month, next three months or next year; select a destination, budget and risk profile. Generate recommendations, examine the purchase cards, timing, suggested price, and portfolio checks. Approve only if appropriate for the simulation. |
+| **Inventory & Pricing** | View open purchases, change an asking price, record simulated sales and fees, and write off expired stock after its service date. |
+| **Audit Log** | Review and verify purchase approvals, price changes, sales and expiry actions. |
+| **Performance & Insights** | Compare expected and recorded contribution, review expiry and receipts, examine historical validation and next-buy suggestions. |
 
-Bundled, hash-verified calendar (2024–2028) and DGCA-derived historical passenger observations. No TBO private booking, inventory or quote data has been provided. All actual recommended supplier offers are generated simulations in INR. A dated event focus chooses that service date. The ML mode uses overlapping calendar categories whose effects are learned from synthetic bookings; the original simulation uses the date as context only. Neither validates real festival uplift.
+The Buying page also provides a market map, event-focused planning and historical seasonal route signals. Red route lines represent elevated historical passenger seasonality, not live traffic or confirmed supplier demand.
 
-The event-worker checks all 15 configured markets every six hours **only if a PredictHQ token is present**. Provider request count can multiply by pages/retries; confirm your API quota, contract and usage permissions first. Failed, incomplete, stale or unavailable feeds are identified; the calendar remains available. Live provider lookup covers a limited 45-day window, not a guarantee that every event is captured. On-screen event information refreshes every minute while Home/Buying is open. There is no external email, push or SMS service. No weather collector or weather dashboard runs.
+For a fresh demo ledger, initialize an opening budget of `1000000` (₹10 lakh), then try **Next year → All 15 cities → Balanced**, using a budget within available cash. Actual results vary with date, inventory, provider freshness and the model. A valid no-buy result is part of the workflow.
 
-Add/change token privately in `.env`, then run `docker compose up -d --build` again. Never share your token or generated credentials.
+## How the system works
 
-### Existing inventory
-Fresh installations start empty. The old folder and its Docker volume are not modified by this release. To carry over **only the new INR manager ledger**, follow [docs/MIGRATION.md](docs/MIGRATION.md). Do not import old USD generated artifacts. The import refuses to overwrite a populated ledger.
+```mermaid
+flowchart TD
+    A[Manager: period, destination, INR budget, risk] --> B[Candidate hotels, routes and travel dates]
+    C[Archived commercial features and calendar] --> D[History-based demand and price forecasts]
+    B --> D
+    E[Public market context and optional live events] --> F[Opportunity screening]
+    D --> F
+    F --> G[Mock supplier quotes, lot sizes, timing and price search]
+    G --> H[Budget and portfolio risk optimization]
+    I[Existing inventory and cash ledger] --> H
+    H --> J[Reviewable purchase recommendation or no-buy]
+    J --> K{Manager approves?}
+    K -->|Yes, simulation only| L[Inventory and append-only journal]
+    K -->|No| M[No stock or money committed]
+    L --> N[Performance and next-buy insights]
+```
 
-### Verification for development
+The **history-based ML engine runs automatically** in the manager UI. Earlier simulation and ML engines remain in the technical code for controlled comparisons, not selectable manager options. Fresh, exact-matched provider events may affect favorable modeled scenarios within a bounded sensitivity rule; no-event economics and risk checks must still pass. Groq may simplify explanations but never decides quantities, prices or risk limits.
+
+### Risk policy
+
+| Profile | Modeled new-budget tail-loss limit |
+| --- | ---: |
+| Conservative | 5% |
+| Balanced | 10% |
+| Aggressive | 20% |
+
+The 90% conditional value at risk (CVaR) is the average of the two worst nonnegative modeled losses across 20 scenarios. The portfolio also checks existing open lots, concentration, severe adverse demand/price scenarios and the combined planning envelope. These are model assumptions, not guarantees of a maximum actual loss.
+
+## Data and forecasting
+
+| Input | Scope and provenance |
+| --- | --- |
+| Product catalog | 15 Indian markets, 45 named hotel examples, 34 directed simulated flight products. Names are used for demonstration; properties are not integrated suppliers. |
+| Commercial history | 2024-01-01 to 2026-10-31; 572,355 synthetic point-in-time checkpoints and 81,765 service-date outcomes. Includes bookings, searches, look-to-book, blocked requests, sold-outs, cancellations and indicative prices. |
+| Calendar and public market context | 2024–2028 festival calendar, sourced tourism guidance and archived airport/route passenger observations. Retrospective passenger indices provide context, not direct point-in-time H2 training features. |
+| Live signals | Optional PredictHQ integration; freshness, scope and limitations are labeled. No token or unavailable feed does not prevent calendar-based planning. |
+| Model | 22 features; histogram gradient boosting with P10/P50/P90 estimates for demand, retail quote, acquisition quote and cancellation share, plus a stockout classifier. Portable verified numeric inference artifacts are bundled. |
+
+See the [dataset catalog](datasets/README.md) and [advanced forecasting guide](docs/ADVANCED_FORECASTING.md) for source lineage, feature definitions, training, time-aware holdout splits and limitations.
+
+## Evaluation evidence
+
+The archived forecast comparison contains 59,408 matched synthetic holdout decisions. Median remaining-request MAE is **4.07** for History-based ML versus **4.11** for the mature seasonal baseline. This is error in units, not a percentage accuracy claim.
+
+The held-out procurement replay reconciled 144 decisions and 247 settled lots across four independent horizons and four strategies:
+
+| Horizon | Seasonal greedy | Simulator | History-based ML |
+| --- | ---: | ---: | ---: |
+| Yearly | ₹2,33,074 | ₹78,272 | ₹1,80,419 |
+| Quarterly | ₹2,72,727 | ₹1,90,103 | ₹2,66,611 |
+| Monthly | ₹1,12,172 | ₹2,71,786 | ₹11,219 |
+| Weekly | ₹0 | ₹2,84,306 | ₹0 |
+
+These rounded amounts are synthetic prepaid-channel contribution, not actual profit or evidence of real availability uplift. Buy-none contributed zero in every horizon. The ML policy did not outperform the best comparator in any horizon; weekly ML abstained. Real commercial validation is required before deployment to TBO's purchasing operations.
+
+- [Forecast comparison](docs/evidence/h2_baseline_comparison.json)
+- [Historical replay methodology and results](docs/HISTORICAL_REPLAY.md)
+- [Operations verification and release gates](docs/PRODUCTION_RUNBOOK.md)
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Interface | HTML, CSS, JavaScript |
+| API and validation | Python 3.12, FastAPI, Uvicorn, Pydantic |
+| Forecast training | scikit-learn histogram gradient boosting |
+| Runtime forecast and optimization | NumPy, SciPy / HiGHS mixed-integer solver |
+| Persistence | SQLite with transactional accounting and journal verification |
+| External signals and explanations | PredictHQ and optional Groq |
+| Deployment and quality | Docker Compose, pytest, unittest, GitHub Actions |
+
+## Repository structure
+
+```text
+ProcureIQ/
+├── .github/workflows/      # Automated regression and Docker checks
+├── configs/                # Buying policy and live-event configuration
+├── datasets/               # Versioned inputs, trained models and validation reference
+│   ├── commercial_history/
+│   ├── hotel_catalog/
+│   ├── india_market_calendar/
+│   ├── manager_forecast/
+│   └── validation/
+├── docs/                   # Architecture, method guides and evidence
+│   └── evidence/
+├── scripts/                # Data tools, training, replay and smoke tests
+├── src/procure_iq/         # Application package
+│   ├── agents/live_feed/   # Provider collection and storage
+│   ├── api/                # HTTP routes, access and operations
+│   ├── manager/            # Forecasts, buying, risk, ledger and insights
+│   ├── ui/static/          # Dashboard, map, styles and browser logic
+│   └── cli.py              # Local operational commands
+├── tests/                  # Unit, integration and UI regression
+├── .env.example            # Safe configuration template
+├── .gitignore              # Keep private state out of version control
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml
+├── requirements-runtime-linux.lock
+├── CHANGELOG.md
+└── README.md
+```
+
+See the [complete code map](docs/PROJECT_STRUCTURE.md) for which module to edit for each feature.
+
+## Development and verification
+
+From a fresh Windows PowerShell session:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
-python -m unittest discover -s tests -q
+python -m pytest -q
 python scripts/market_calendar.py verify
+python scripts/commercial_history.py verify
 python scripts/smoke_http.py
+python scripts/verify_replay.py docs/evidence/h6_replay.json
 ```
 
-The HTTP smoke test runs against isolated temporary state, no API token or commercial provider calls. For a non-Docker local server, run:
+The HTTP smoke test uses isolated temporary state without provider credentials. To reproduce the historical evaluation, run `python scripts/replay_procurement.py` then `python scripts/verify_replay.py data/replay/h6-report.json`.
+
+Optional non-Docker local server: `python -m uvicorn procure_iq.api.main:create_app --factory --host 127.0.0.1 --port 8000`. Use `python -m procure_iq.cli credentials` after startup. Local runtime state is written under ignored `data/manager/`; Docker uses named volumes.
+
+For readiness and ledger verification:
 
 ```powershell
-python -m uvicorn procure_iq.api.main:create_app --factory --host 127.0.0.1 --port 8000
+Invoke-RestMethod http://127.0.0.1:8000/ready
+docker compose exec api python -m procure_iq.cli verify
 ```
 
-In another terminal use `python -m procure_iq.cli credentials` and open the same URL. Local state is stored in ignored `data/manager/`; Docker state is stored in a separate named volume.
+Substitute the configured host port. Ready does not establish live-provider freshness or commercial authorization.
 
-## Scope and safety
+### Troubleshooting
 
-Risk limits, estimated profit and loss scenarios are **models**, not real-world guarantees. The feedback engine corrects assumptions using manager-recorded simulated outcomes; it is not calibrated against real TBO sales. No actual supplier bookings, payments, automatic pricing execution or authenticated TBO integrations. There is no separate LLM requirement: the reasoning is deterministic from the verified plan and accounting facts. This is a functional local pilot, not a validated commercial procurement deployment.
+| Issue | What to check |
+| --- | --- |
+| Browser refuses connection | Run `docker compose ps`; check the mapped host port and API health. |
+| Port already allocated | Stop the competing app, or change `PROCURE_IQ_PORT` in `.env` and recreate the containers. |
+| Dependency download fails | Check Docker Desktop network access and TLS configuration. If you already have a complete Linux Python 3.12 wheelhouse, copy it into `wheelhouse/` at the project root; the Dockerfile can use it. Do not copy a Windows venv or disable TLS verification. |
+| Live events unavailable | Inspect the event-worker logs privately. Verify token, provider scope and quota; the bundled calendar remains usable. |
+| No recommended purchases | Review the model and risk explanations. No feasible purchase is a valid result, not automatically a software error. |
 
-Read [docs/ENGINEERING.md](docs/ENGINEERING.md) for data/algorithm choices, validation, limitations and the clean code layout.
+See [the runbook](docs/PRODUCTION_RUNBOOK.md) for backups, recovery, access controls and troubleshooting.
+
+## Documentation
+
+Start at the [documentation index](docs/README.md) for engineering decisions, detailed algorithms, supplier pricing, risk, validation and operations. See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Scope and next steps
+
+ProcureIQ can demonstrate the decision and approval workflow with verified synthetic inputs. It is not an authorized supplier booking system, and its model estimates, event sensitivities and risk limits are not real-market guarantees. A commercial deployment requires authorized TBO booking and search records, real inventory and supplier offer integration, prospective independent performance validation, security and operating reviews, and approved execution controls.

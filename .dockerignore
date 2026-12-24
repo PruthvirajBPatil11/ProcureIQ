@@ -1,13 +1,23 @@
+# Prevent local secrets and state from entering the image/build context
 .git
-.venv
-**/__pycache__
-.pytest_cache
 .env
+.env.*
 .private
 data
 migration
+**/*.sqlite3*
+.venv*
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
 tests
 docs
 dist
 build
 *.zip
+# The optional Linux wheelhouse is intentionally not excluded.
